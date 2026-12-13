@@ -111,7 +111,7 @@ export function SuitPortrait({ look, ref, zoom, before, split = 50, onMode }: Pr
     }
   }
 
-  const description = before ? "Comparing " + describeLook(before) + " with " + describeLook(look) : describeLook(look);
+  const description = before ? `On the left, ${describeLook(before)}. On the right, ${describeLook(look)}.` : describeLook(look);
   return (
     <div ref={frame} className="suit-portrait" data-renderer={mode} data-zoom={!!zoom} role="img"
       aria-label={ready ? description : "Midnight navy jacket with a claret tie and pocket square"}

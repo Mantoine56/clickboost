@@ -20,8 +20,29 @@ export function parseLook(value: unknown): string {
   return typeof value === "string" && /^[0-5]{3}[0-2]$/.test(value) ? value : presets[0].code;
 }
 
+function lookColours(code: string) {
+  return parts.map(({ colours }, i) => colours[Number(code[i])]);
+}
+
 export function describeLook(code: string) {
-  return parts.map(({ label, colours }, i) => colours[Number(code[i])] + " " + label.toLowerCase()).join(", ");
+  return lookColours(code).map((colour, i) => colour + " " + parts[i].label.toLowerCase()).join(", ");
+}
+
+export function summarizeLook(code: string) {
+  const [jacket, tie, square, shirt] = lookColours(code);
+  return `${jacket} · ${tie} tie · ${square} square · ${shirt} shirt`;
+}
+
+export function labelForLook(code: string) {
+  return presets.find(preset => preset.code === code)?.name ?? lookColours(code).slice(0, 2).join(" · ");
+}
+
+export function compareBaseline(active: string) {
+  return active === presets[0].code ? presets[1].code : presets[0].code;
+}
+
+export function swapLooks(reference: string, active: string) {
+  return { reference: active, active: reference };
 }
 
 export function material(dyes: Uint8ClampedArray, code: string) {
