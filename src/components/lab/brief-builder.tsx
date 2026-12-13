@@ -1,137 +1,201 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState } from "react";
-import { ArrowRight, Check, Download, FileCheck2, Pencil, RotateCcw } from "lucide-react";
-import { briefs, buildPlan, classifyRequest, cutoffHint, roleHint, roles, type Brief, type Role } from "@/lib/brief-model";
+import { Check, CircleCheck, ClipboardCheck, Copy, Download, Inbox, LockKeyhole, Pencil } from "lucide-react";
+import { inquiries, triage, type Decisions } from "@/lib/brief-model";
 import styles from "./brief-builder.module.css";
 
-export default function BriefBuilder() {
-  const [request, setRequest] = useState<string>(briefs[0].example);
-  const [override, setOverride] = useState<Brief>();
-  const [actor, setActor] = useState<Role>();
-  const [cutoff, setCutoff] = useState<string>();
-  const [signed, setSigned] = useState(false);
-  const [missing, setMissing] = useState(false);
-  const heading = useRef<HTMLHeadingElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const guess = classifyRequest(request);
-  const brief = override ?? guess?.brief;
-  const role = actor ?? roleHint(request);
-  const rule = brief?.rules.find(r => r.label === cutoff) ?? cutoffHint(request, brief);
-  const plan = brief && role && rule && request.trim() ? buildPlan(brief, role, rule) : null;
-  const gap = !request.trim() ? "Enter a request first." : !brief ? "Choose the type of change." : !role ? "Choose who can do it." : !rule ? "Choose when the change closes." : "";
+type Review = NonNullable<ReturnType<typeof triage>>;
 
-  function revise(text: string) {
-    setRequest(text);
-    setOverride(undefined);
-    setActor(undefined);
-    setCutoff(undefined);
-    setMissing(false);
-    setSigned(false);
-  }
-  function finish() {
-    if (!plan) {
-      setMissing(true);
-      const target = !request.trim() ? "#demo-request" : !brief ? "#draft-topic" : !role ? "#draft-actor" : "#draft-cutoff";
-      document.querySelector<HTMLElement>(target)?.focus();
-      return;
+function download(brief: string) {
+  const file = new Blob([brief], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "ottawa-inbox-brief.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function Reply({ result }: { result: Review }) {
+  const { language, reply, handoff, brief } = result;
+  const [copy, setCopy] = useState<"draft" | "copying" | "copied" | "manual">("draft");
+  const approval = useRef<HTMLButtonElement>(null);
+  const confirmation = useRef<HTMLParagraphElement>(null);
+  const fallback = useRef<HTMLTextAreaElement>(null);
+  const approved = copy === "copied" || copy === "manual";
+
+  async function approve() {
+    if (!brief || copy === "copying") return;
+    setCopy("copying");
+    try {
+      await navigator.clipboard.writeText(reply);
+      setCopy("copied");
+    } catch {
+      setCopy("manual");
     }
-    setSigned(true);
     requestAnimationFrame(() => {
-      heading.current?.focus({ preventScroll: true });
-      panel.current?.scrollIntoView({ block: "nearest" });
+      if (document.activeElement !== approval.current) return;
+      if (fallback.current) {
+        fallback.current.focus();
+        fallback.current.select();
+      } else {
+        confirmation.current?.focus();
+      }
     });
-  }
-  function download() {
-    if (!plan || !brief || !signed) return;
-    const file = new Blob([["ClickBoost Lab · Reviewed brief", brief.title, ...plan].join("\n\n")], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(file);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "reviewed-" + brief.id + "-brief.txt";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
   return (
-    <div className={styles.board} data-lab="brief-builder">
-      <div className={styles.source}>
+    <div className={styles.output}>
+      <h3><span>3</span>{approved ? "Approved reply" : "Reply draft"}</h3>
+      <div className={styles.draft}>
         <div className={styles.row}>
-          <span className={styles.label}>01 / The request</span>
-          <button type="button" onClick={() => revise(briefs[0].example)}><RotateCcw size={15} aria-hidden="true"/>Reset</button>
+          <strong>{language === "FR" ? "French reply" : "English reply"}</strong>
+          {approved && <span className={styles.ready}><CircleCheck size={17} aria-hidden="true"/>Approved</span>}
         </div>
-        <div className={styles.examples} role="group" aria-label="Example requests">
-          {briefs.map(item => <button key={item.id} type="button" aria-pressed={item.example === request} onClick={() => revise(item.example)}>{item.name}</button>)}
-        </div>
-        <label htmlFor="demo-request">Try an example or edit the request</label>
-        <textarea id="demo-request" rows={5} value={request} onChange={e => revise(e.target.value)} maxLength={400} spellCheck={false}
-          readOnly={signed} aria-describedby="demo-caution" />
-        <p className={styles.hint} id="demo-caution">Edit freely. The text never leaves this page.</p>
-        <div className={styles.model}>
-          <Image src="/studio/ai.webp" alt="" width={96} height={81} unoptimized/>
-          <div>
-            <p className={styles.label}>Local classifier</p>
-            <p role="status">{guess ? <><strong>{guess.brief.name}</strong> · matched {guess.evidence.map(w => "“" + w + "”").join(", ")}</> : "No clear match. Choose a topic or try another request."}</p>
-          </div>
-        </div>
-        <details><summary>How this works</summary>
-          <p>A small Naive Bayes classifier learns three topics from 18 example sentences. Word patterns suggest the reviewer and cutoff. Your choices fill a template. No external model or service sees your text.</p>
-        </details>
-      </div>
-      <div className={styles.paper} ref={panel}>
-        {signed && plan && brief ? (
-          <>
-            <span className={styles.verified}><FileCheck2 size={19} aria-hidden="true"/> Approved</span>
-            <h2 ref={heading} tabIndex={-1}>{brief.title}</h2>
-            <p className={styles.requirement}>{plan[0]}</p>
-            <h3>Build in this order</h3>
-            <ol><li>{plan[1]}</li><li>{plan[2]}</li></ol>
-            <div className={styles.test}><h3>Acceptance test</h3><p>{plan[3]}</p></div>
-            <div className={styles.resultButtons}>
-              <button type="button" className="action action-blue" onClick={download}>Save brief <Download aria-hidden="true"/></button>
-              <button type="button" className="action action-link" onClick={() => {
-                setSigned(false);
-                requestAnimationFrame(() => document.getElementById("draft-topic")?.focus());
-              }}>Edit decisions <Pencil aria-hidden="true"/></button>
-            </div>
-          </>
+        {copy === "manual" ? (
+          <label>Copy the approved reply manually
+            <textarea ref={fallback} readOnly rows={7} lang={language.toLowerCase()} value={reply}/>
+          </label>
         ) : (
-          <>
-            <div className={styles.row}>
-              <span className={styles.label}>02 / Human review</span>
-              <span className={styles.status}>{plan ? "Ready to check" : "Decision needed"}</span>
-            </div>
-            <h2>Check the draft.</h2>
-            <div className={styles.fields}>
-              <label htmlFor="draft-topic">What’s changing?
-                <select id="draft-topic" value={brief?.id ?? ""} onChange={e => {
-                  setOverride(briefs.find(item => item.id === e.target.value)); setCutoff(undefined); setMissing(false);
-                }}>
-                  <option value="" disabled>Choose a change…</option>
-                  {briefs.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
-                </select>
-              </label>
-              <label htmlFor="draft-actor">Who can do it?
-                <select id="draft-actor" value={role ?? ""} onChange={e => { setActor(roles.find(v => v === e.target.value)); setMissing(false); }}>
-                  <option value="" disabled>Choose who can act…</option>
-                  {roles.map(r => <option key={r} value={r}>{r}</option>)}
-                </select>
-              </label>
-              <label htmlFor="draft-cutoff">{brief?.question ?? "When does the change close?"}
-                <select id="draft-cutoff" disabled={!brief} value={rule?.label ?? ""} onChange={e => { setCutoff(e.target.value); setMissing(false); }}>
-                  <option value="" disabled>Choose a cutoff…</option>
-                  {brief?.rules.map(r => <option key={r.label} value={r.label}>{r.label}</option>)}
-                </select>
-              </label>
-            </div>
-            <div className={styles.question} role={missing && gap ? "alert" : "status"}>
-              {plan ? <><Check aria-hidden="true"/><p>{plan[0]}</p></> : <><ArrowRight aria-hidden="true"/><p>{gap} The draft stays open until you approve it.</p></>}
-            </div>
-            <button className="action action-blue" type="button" onClick={finish}>Approve brief <ArrowRight aria-hidden="true"/></button>
-          </>
+          <p lang={language.toLowerCase()} aria-live="polite" aria-atomic="true">{reply}</p>
         )}
       </div>
+
+      <h4><ClipboardCheck size={20} aria-hidden="true"/>Staff handoff</h4>
+      <dl className={styles.checklist}>
+        <div><dt>Owner</dt><dd>{handoff.owner}</dd></div>
+        <div><dt>Next step</dt><dd>{handoff.next}</dd></div>
+        <div><dt>Verification check</dt><dd>{handoff.verify}</dd></div>
+      </dl>
+
+      <div className={styles.actions}>
+        <button ref={approval} type="button" className={styles.approve} onClick={approve}
+          disabled={!brief} aria-disabled={copy === "copying"} aria-describedby="review-status">
+          {brief ? <Copy size={18} aria-hidden="true"/> : <LockKeyhole size={18} aria-hidden="true"/>}
+          <span>{approved ? "Copy reply again" : "Approve & copy reply"}</span>
+        </button>
+        <button type="button" disabled={!approved} onClick={() => brief && approved && download(brief)}>
+          <Download size={18} aria-hidden="true"/><span>Download brief (.txt)</span>
+        </button>
+      </div>
+      <p className={styles.feedback} role="status" ref={confirmation} tabIndex={-1}>
+        {copy === "copied" && "Approved and copied to your clipboard."}
+        {copy === "manual" && "Approved. Select and copy the reply above or download the brief."}
+        {copy === "copying" && "Copying reply…"}
+        {copy === "draft" && (brief ? "Approve the reply to download the staff brief." : "Resolve the remaining decisions to approve the reply.")}
+      </p>
     </div>
+  );
+}
+
+function ApprovalGate({ result, choose }: { result: Review; choose: (rule: string, value: string) => void }) {
+  const remaining = result.pending.length;
+  return (
+    <div className={styles.gate}>
+      <div className={styles.row}>
+        <h3><span>2</span>Human approval</h3>
+        <span id="review-status" role="status" className={remaining ? styles.waiting : styles.ready}>
+          {remaining ? <><LockKeyhole size={15} aria-hidden="true"/>{remaining} {remaining === 1 ? "decision" : "decisions"} left</>
+            : <><CircleCheck size={17} aria-hidden="true"/>Both decisions set</>}
+        </span>
+      </div>
+      {result.review.map(({ label, choices, reason, selected }, index) => (
+        <fieldset key={label} aria-describedby={"decision-" + index}>
+          <legend>
+            {selected ? <Check size={17} aria-hidden="true"/> : <span className={styles.flag} aria-hidden="true"/>}
+            {label}
+          </legend>
+          <p id={"decision-" + index}>{reason}</p>
+          <div className={styles.choices}>
+            {choices.map(choice => (
+              <label key={choice.label}>
+                <input type="radio" name={label} value={choice.label} checked={selected === choice}
+                  onChange={() => choose(label, choice.label)}/>
+                <span>{choice.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+    </div>
+  );
+}
+
+export default function BriefBuilder() {
+  const [message, setMessage] = useState(inquiries[0].message);
+  const [editing, setEditing] = useState(false);
+  const [decisions, setDecisions] = useState<Decisions>({});
+  const editor = useRef<HTMLTextAreaElement>(null);
+  const result = triage(message, decisions);
+
+  function revise(value: string) {
+    setMessage(value);
+    setDecisions({});
+  }
+
+  function toggleEditor() {
+    if (editing && !result) {
+      editor.current?.focus();
+      return;
+    }
+    setEditing(!editing);
+    if (!editing) requestAnimationFrame(() => editor.current?.focus());
+  }
+
+  return (
+    <section className={styles.board} data-lab="brief-builder">
+      <div className={styles.header}>
+        <h2><Inbox size={28} aria-hidden="true"/>Bilingual Ottawa inbox triage studio</h2>
+        <p>Every reply needs your approval.</p>
+      </div>
+      <div className={styles.examples} role="group" aria-label="Ottawa inquiries">
+        {inquiries.map(item => (
+          <button key={item.name} type="button" aria-pressed={message === item.message} onClick={() => {
+            revise(item.message);
+            setEditing(false);
+          }}>
+            <span>{item.language}</span> {item.name}
+          </button>
+        ))}
+      </div>
+
+      <div className={styles.workspace}>
+        <div className={styles.inbox}>
+          <div className={styles.row}>
+            <h3><span>1</span>Incoming message</h3>
+            <button type="button" className={styles.edit} onClick={toggleEditor} aria-expanded={editing}>
+              {editing ? <Check size={16} aria-hidden="true"/> : <Pencil size={16} aria-hidden="true"/>}
+              {editing ? "Done editing" : "Edit message"}
+            </button>
+          </div>
+          {editing ? (
+            <div className={styles.editor}>
+              <label htmlFor="demo-request">Type or paste an inquiry in English or French</label>
+              <textarea id="demo-request" ref={editor} value={message} rows={5} maxLength={600}
+                onChange={event => revise(event.target.value)} spellCheck={false} aria-describedby="message-count"/>
+              <p id="message-count">{message.length} / 600</p>
+            </div>
+          ) : (
+            <p className={styles.message} lang={result?.language.toLowerCase()}>
+              {result?.highlights.map(({ text, kind }, index) => kind ?
+                <mark className={styles[kind]} key={index}>{text}</mark> : text)}
+            </p>
+          )}
+          {result ? (
+            <>
+              <dl className={styles.extracted}>
+                <div><dt>Language</dt><dd>{result.language}</dd></div>
+                <div><dt>Intent</dt><dd>{result.intent}</dd></div>
+                <div><dt>Urgency</dt><dd>{result.urgency}</dd></div>
+              </dl>
+              <ApprovalGate result={result} choose={(rule, value) => setDecisions({ ...decisions, [rule]: value })}/>
+            </>
+          ) : <p role="status">Enter a message to start the review.</p>}
+        </div>
+        {/* Changing the draft also invalidates any in-flight clipboard result. */}
+        {result && <Reply key={result.brief} result={result}/>}
+      </div>
+    </section>
   );
 }
