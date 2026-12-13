@@ -5,7 +5,7 @@ import { Breadcrumbs, Intro, NextStep } from "@/components/shared";
 import { experiments } from "@/lib/lab";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("/lab", "The Lab — Try our interactive work", "Explore ClickBoost’s interactive 3D, AI and design experiments. Spin a silver Taycan 4S, style a suit, check a brief or run a pickup order.");
+export const metadata = pageMeta("/lab", "The Lab — Try our interactive work", "Explore ClickBoost’s interactive 3D, AI and design experiments. Spin a Taycan 4S in four paint finishes, style a suit, triage bilingual emails or run a pickup order.");
 
 export default function LabPage() {
   const [showroom, ...studies] = experiments;
@@ -23,7 +23,7 @@ export default function LabPage() {
           <div className="showcase-copy">
             <p className="lab-kicker">01 / {showroom.category}</p>
             <h2>{showroom.title}<em>.</em></h2>
-            <p>One silver Porsche. Two sets of wheels. Take a spin around the car and see how the light moves across the paint.</p>
+            <p>Four paint finishes. Two sets of wheels. Take a spin around the car and see how the light moves across the paint.</p>
             <span className="action action-light">Open the showroom <ArrowUpRight aria-hidden="true" /></span>
           </div>
         </Link>

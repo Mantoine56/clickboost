@@ -160,7 +160,7 @@ export const projects: Project[] = [
       ["Keep the author in charge", "A review point between stages lets the author correct assumptions while they are still easy to change. Each draft remains available as a reference for the next one."],
     ],
     tools: ["LangGraph", "Python", "Next.js", "PostgreSQL"],
-    experiment: { href: "/lab/brief-builder", title: "Find the missing rule", text: "Sort a request with a local text classifier, correct the proposed rule and approve a brief: the review step Spec-Bot is built around." },
+    experiment: { href: "/lab/brief-builder", title: "Triage a bilingual inbox", text: "Extract intent from messy English and French messages, resolve missing rules and approve the reply and staff handoff—the review gate Spec-Bot is built around." },
     cover: "brief", alt: "Studio illustration of a stack of specification sheets", study: true,
   },
   {

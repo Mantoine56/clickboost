@@ -3,8 +3,6 @@
 .lab-entry:last-child { border-bottom: 1px solid var(--rule); }
 .lab-thumb { aspect-ratio: 1.55; background: #e7e5dc; position: relative; overflow: hidden; border-radius: 15px; }
 .lab-thumb img { object-fit: cover; transition: transform .55s var(--ease); }
-.entry-booking-path .lab-thumb { background: var(--tint); }
-.entry-booking-path .lab-thumb img { object-fit: contain; }
 .entry-motion .lab-thumb img { object-position: 85% center; }
 .lab-entry h2 { font-size: clamp(2rem,3.7vw,3.9rem); margin-block: 12px; }
 .lab-entry p:last-child, .lab-caption p { max-width: 38em; color: var(--quiet); font-size: var(--body); }

@@ -396,7 +396,6 @@ async function saveStage(p,name){
   await settleGraphics(p);
   await p.locator(".stage").screenshot({path:out+"/"+name+".png",animations:"disabled"});
 }
-const choose=(p,name,value)=>p.getByRole("combobox",{name,exact:true}).selectOption(value);
 
 await scenario("suit-touch",async p=>{
   await visit(p,"/lab/suit-studio?look=5553");
@@ -456,6 +455,14 @@ for(const forced of [false,true]) {
     assert.equal(await slider.inputValue(),"51");
     await visible(p,".suit-before canvas");
     assert.equal(await p.locator(".suit-divider").evaluate(el=>el.style.left),"51%");
+    await click(p,"Pin current look");
+    await click(p,"Olive");
+    await pressed(p,"Olive");
+    await click(p,"Swap looks");
+    await pressed(p,"Burgundy");
+    await click(p,"Request this look");
+    await p.getByText("look #4231").waitFor();
+    await click(p,"Request this look");
     await checked(p,"Compare suit looks"+suffix);
     await frame.screenshot({path:out+"/suit-comparison"+suffix+".png"});
     await click(p,"Zoom in");
@@ -515,84 +522,40 @@ for(const forced of [false,true]) {
     if(flat)assert.equal(loaded.length,0);
     else {
       assert.equal(new Set(loaded).size,6);
-      await choose(p,"Lighting","night");
+      await click(p,"After dark");
+      await pressed(p,"After dark");
       await click(p,"Spin");
       await pressed(p,"Pause spin");
       await click(p,"Pause spin");
       await click(p,"Turn left");
+      const [png]=await Promise.all([p.waitForEvent("download",{timeout:35000}),click(p,"Save PNG")]);
+      assert.match(png.suggestedFilename(),/^high-ties-.*-night\.png$/);
       await checked(p,"Product controls in dark lighting");
     }
     await saveStage(p,"product"+suffix);
     await checked(p,"Product selection"+suffix);
-  },options);
-
-  await scenario("room-studies"+suffix,async p=>{
-    if(forced)await disableWebGL(p);
-    await visit(p,"/lab/space-tour");
-    if(forced)await p.getByText(/3D is unavailable/).waitFor();
-    const flat=await checkMode(p,"room",forced);
-    for(const [room,views] of [["Klas Studio",["Show kitchen","Tasting island","Dining room"]],["Elysian Wellness",["Cold plunge","Sauna","IV lounge"]]]) {
-      await click(p,room);
-      await pressed(p,room);
-      await p.locator(".room-view[data-player]:not([data-player=loading])").waitFor({timeout:35000});
-      for(const name of views) {
-        const view=p.locator(".room-notes button").filter({hasText:name});
-        await view.press("Enter");
-        assert.equal(await view.getAttribute("aria-pressed"),"true");
-        if(flat) {
-          const img=p.locator(".room-stage img");
-          await img.evaluate(el=>el.decode());
-          assert.ok((await img.getAttribute("alt")).includes(name));
-        } else {
-          await click(p,"Turn left");
-          await click(p,"Turn right");
+    if(!forced) {
+      await click(p,"Motion loops");
+      await pressed(p,"Motion loops");
+      const videos=p.locator("video");
+      const supported=await videos.first().evaluate(el=>el.canPlayType('video/mp4; codecs="avc1.4D401F"'));
+      displays.motion=supported ? "playback" : "posters";
+      if(primary)assert.ok(supported);
+      for(const name of ["Membership card","Glass jar","Widescreen","Portrait"]) {
+        await click(p,name);
+        await pressed(p,name);
+        assert.equal(await videos.count(),2);
+        if(supported) {
+          await click(p,"Play loops");
+          await p.waitForFunction(()=>[...document.querySelectorAll("video")].every(el=>el.currentTime>.08 && el.videoWidth>0));
+          await click(p,"Pause loops");
+          await p.waitForFunction(()=>[...document.querySelectorAll("video")].every(el=>el.paused && !el.error));
         }
+        await checked(p,"Motion "+name);
       }
-      await p.locator(".room-notes button").first().click();
-      if(!flat) {
-        await click(p,"Point cloud");
-        await pressed(p,"Point cloud");
-        await saveStage(p,room.split(" ")[0]+"-points");
-        await click(p,"Solid");
-        await pressed(p,"Solid");
-      }
-      await checked(p,room+" model"+suffix);
     }
   },options);
 }
-
-await scenario("booking-path",async p=>{
-  await visit(p,"/lab/booking-path");
-  const count=()=>p.locator(".booking-report li").count();
-  await pressed(p,"General link");
-  await choose(p,"What are you looking for?","contrast");
-  assert.equal(await count(),2);
-  await click(p,"Book online");
-  await active(p,".booking-sim h2");
-  assert.equal(await count(),3);
-  await click(p,"Physiotherapy");
-  await p.locator(".booking-sim [role=status]").waitFor();
-  await checked(p,"Incorrect treatment prompt");
-  await click(p,"Contrast therapy");
-  await click(p,"Mon, 9 am");
-  await click(p,"Change time");
-  await click(p,"Fri, 3 pm");
-  assert.match(await p.locator(".booking-sim").innerText(),/Fri, 3 pm/);
-  await click(p,"Confirm visit");
-  assert.equal(await count(),4);
-  await checked(p,"Simulated booking confirmation");
-  await click(p,"Try the direct link");
-  await pressed(p,"Direct link");
-  await button(p,"See available times").tap();
-  await p.locator(".booking-sim h2").filter({hasText:"Choose a time"}).waitFor();
-  assert.equal(await count(),3);
-  await click(p,"Wed, 1 pm");
-  await click(p,"Confirm visit");
-  assert.equal(await count(),4);
-  await screenshot(p,"booking-390",true);
-  await click(p,"Restart demo");
-  assert.equal(await count(),2);
-},compact);
 
 await scenario("mobile-lab-controls",async p=>{
   await visit(p,"/lab/suit-studio");
@@ -626,45 +589,13 @@ await scenario("mobile-lab-controls",async p=>{
   await pressed(p,"Sampler tray");
   await inView("Mobile product");
   await screenshot(p,"phone-product");
-  await visit(p,"/lab/space-tour");
-  await p.locator(".room-notes button").last().tap();
-  await p.locator(".room-notes img").evaluate(el=>el.decode());
-  await inView("Mobile room");
-  await screenshot(p,"phone-room");
-  await visit(p,"/lab/motion");
-  await p.locator(".motion-lab").evaluate(el=>el.scrollIntoView());
-  await screenshot(p,"phone-motion");
-  for(const pair of ["Glass jar","Loyalty card","Portrait","Widescreen"]) {
+  await button(p,"Motion loops").tap();
+  await pressed(p,"Motion loops");
+  for(const pair of ["Membership card","Glass jar","Widescreen","Portrait"]) {
     await button(p,pair).tap();
-    const [first,last]=await p.locator("video").evaluateAll(els=>els.map(el=>el.getBoundingClientRect()));
-    assert.ok(last.bottom-first.top<844,pair+" clips cannot be compared on a phone");
     await geometry(p,errors);
   }
 },compact);
-
-await scenario("motion-pairs",async p=>{
-  await visit(p,"/lab/motion");
-  const videos=p.locator("video");
-  const supported=await videos.first().evaluate(el=>el.canPlayType('video/mp4; codecs="avc1.4D401F"'));
-  displays.motion=supported ? "playback" : "posters";
-  if(primary)assert.ok(supported);
-  for(const name of ["Glass jar","Loyalty card","Portrait","Widescreen"]) {
-    await click(p,name);
-    await pressed(p,name);
-    assert.equal(await videos.count(),2);
-    assert.ok(await videos.evaluateAll(els=>els.every(el=>el.controls && el.paused && !el.autoplay && el.muted)));
-    if(supported) {
-      await click(p,"Play both from start");
-      await p.waitForFunction(()=>[...document.querySelectorAll("video")].every(el=>el.currentTime>.08 && el.videoWidth>0));
-      await click(p,"Pause both");
-      assert.ok(await videos.evaluateAll(els=>els.every(el=>el.paused && !el.error)));
-    } else {
-      await videos.evaluateAll(els=>Promise.all(els.map(el=>{const img=new Image();img.src=el.poster;return img.decode();})));
-    }
-    await checked(p,"Motion "+name);
-    if(name==="Portrait" && primary)await p.locator(".motion-lab").screenshot({path:out+"/motion-paused.png"});
-  }
-});
 
 
 await scenario("navigation-and-restoration",async p=>{
@@ -926,40 +857,27 @@ await scenario("flagship-retail-and-ai",async p=>{
 
 await scenario("classifier-to-signoff",async p=>{
   await visit(p,"/lab/brief-builder");
-  await click(p,"Approve brief");
-  await active(p,"#draft-cutoff");
-  await checked(p,"Missing cutoff");
-  await p.locator("#draft-cutoff").selectOption("2 hours before");
-  await click(p,"Approve brief");
-  await active(p,"[data-lab=brief-builder] h2");
-  assert.match(await p.locator("[data-lab] ol").innerText(),/Verify/);
-  await checked(p,"Approved local brief");
+  const approve=button(p,"Approve & copy reply");
+  assert.ok(await approve.isDisabled(),"Reply approval should stay locked until decisions are set");
+  await p.locator('[data-lab=brief-builder] fieldset').nth(0).locator('input[type=radio]').first().check();
+  await p.locator('[data-lab=brief-builder] fieldset').nth(1).locator('input[type=radio]').first().check();
+  await p.waitForFunction(()=>!document.querySelector('[data-lab=brief-builder] button[disabled] span')?.textContent?.includes("Approve"));
+  await p.evaluate(()=>Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>{window.copiedReply=text;}}}));
+  await click(p,"Approve & copy reply");
+  await p.getByText(/Approved/).first().waitFor();
+  await checked(p,"Approved bilingual inbox brief");
   await screenshot(p,"approved-brief",true);
-  const file=p.waitForEvent("download");
-  await click(p,"Save brief");
-  const download=await file;
-  assert.equal(download.suggestedFilename(),"reviewed-appointment-brief.txt");
+  const [download]=await Promise.all([p.waitForEvent("download"),click(p,"Download brief (.txt)")]);
+  assert.equal(download.suggestedFilename(),"ottawa-inbox-brief.txt");
   const text=await readFile(await download.path(),"utf8");
-  assert.match(text,/two hours/);
-  assert.match(text,/preserve the original appointment/);
-  await click(p,"Edit decisions");
-  await active(p,"#draft-topic");
-  await p.locator("#draft-actor").selectOption("A staff member");
-  await p.locator("#draft-cutoff").selectOption("24 hours before");
-  await click(p,"Approve brief");
-  assert.match(await p.locator("[data-lab] ol").innerText(),/staff permissions/);
-  await click(p,"Tickets");
-  assert.equal(await p.locator("#draft-actor").inputValue(),"");
-  assert.equal(await p.locator("#draft-cutoff").inputValue(),"Before check-in");
-  await click(p,"Pickup");
-  assert.equal(await p.locator("#draft-topic").inputValue(),"pickup");
-  await p.locator("#demo-request").fill("A paint calculator.");
-  assert.equal(await p.locator("#draft-topic").inputValue(),"");
-  await click(p,"Approve brief");
-  await active(p,"#draft-topic");
-  await checked(p,"Unclassified local request");
-  await click(p,"Reset");
-  assert.equal(await p.locator("#draft-topic").inputValue(),"appointment");
+  assert.match(text,/FR|French/i);
+  await p.locator('[aria-label="Ottawa inquiries"] button').nth(1).click();
+  assert.ok(await button(p,"Approve & copy reply").isDisabled());
+  await click(p,"Edit message");
+  await p.locator("#demo-request").fill("Hi, can we move our Friday dental booking in Kanata to next Tuesday?");
+  await click(p,"Done editing");
+  await p.locator('[data-lab=brief-builder] fieldset').first().waitFor();
+  await checked(p,"Custom bilingual inquiry triage");
 },compact);
 
 await scenario("retail-pickup",async p=>{
@@ -982,6 +900,13 @@ await scenario("retail-pickup",async p=>{
   await click(p,"Cancel order");
   assert.deepEqual(await counts(),["4","0","4"]);
   await click(p,"Start over");
+  await click(p,"Poppy");
+  await click(p,"Sell 1 at counter");
+  assert.deepEqual(await counts(),["0","0","0"]);
+  await visible(p,"[data-lab] [role=status]");
+  await p.getByText(/-1 counter sale/).waitFor();
+  await checked(p,"Counter sale race condition");
+  await click(p,"Reset demo");
   await click(p,"Poppy");
   await click(p,"Reserve one");
   await click(p,"Mark as packed");
@@ -1019,8 +944,17 @@ await scenario("redesign-comparison",async p=>{
   assert.ok(+await slider.inputValue()>65);
   await click(p,"After");
   await screenshot(p,"after-design",true);
+  await click(p,"2. Booking & tracking");
+  await pressed(p,"2. Booking & tracking");
+  await p.getByText("Confirmed booking").waitFor();
+  await click(p,"Leave the calendar");
+  await pressed(p,"Leave the calendar");
+  assert.equal(await p.getByText("Outgoing click only").count(),2);
+  await checked(p,"Booking tracking comparison");
+  await click(p,"1. Landing page");
   await p.locator('[data-lab] a[href="/search-review/sample"]').click();
   await p.waitForURL(base+"/search-review/sample");
+  await p.getByRole("slider").waitFor();
 });
 
 const showroomState=async p=>{
@@ -1058,7 +992,7 @@ await scenario("showroom-entry-and-contact",async p=>{
   await p.waitForURL(base+"/lab");
   const car=p.locator('.lab-index a[href="/lab/taycan"]');
   await car.waitFor();
-  assert.equal(await p.locator('.lab-index a').count(),9);
+  assert.equal(await p.locator('.lab-index a').count(),6);
   assert.ok(!requested.some(url=>/\.glb$|\.mp4$/.test(url)));
   await car.click();
   await p.waitForURL(base+"/lab/taycan");
@@ -1165,6 +1099,12 @@ for (const forced of [false,true]) {
       }
     }
     const summer=await still();
+    await click(p,"Gentian Blue");await pressed(p,"Gentian Blue");
+    await settleGraphics(p);
+    const bluePaint=await still();
+    assert.ok(!bluePaint.equals(summer),"Paint colour must change in the scene");
+    await click(p,"Dolomite Silver");await pressed(p,"Dolomite Silver");
+    await settleGraphics(p);
     await click(p,season.winter);await pressed(p,season.winter);
     const winter=await still();
     assert.ok(!winter.equals(summer),"Wheel geometry must change in the scene");
@@ -1474,7 +1414,7 @@ await scenario("lab-without-javascript",async p=>{
   p.on("request",r=>requested.push(new URL(r.url()).pathname));
   await p.goto(base+"/lab");
   const paths=await p.locator(".lab-entry").evaluateAll(links=>links.map(link=>link.pathname));
-  assert.equal(paths.length,8);
+  assert.equal(paths.length,5);
   for(const path of paths) {
     await p.goto(base+path);
     const photo=p.locator(".still-demo img");
