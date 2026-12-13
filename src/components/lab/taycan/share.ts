@@ -3,11 +3,20 @@ import { clamp, preset, views, type View, type Wheels, type Pose } from "./camer
 export const minZoom = 0.78;
 export const maxZoom = 3.65;
 export const panLimit = (zoom: number) => Math.max(0, zoom - 1) * 0.47;
-export type Settings = { wheels: Wheels; view: View | null; dusk: boolean; pose?: Pose };
+export const paintNames = {
+  silver: "Dolomite Silver",
+  blue: "Gentian Blue",
+  chalk: "Chalk",
+  red: "Carmine Red",
+} as const;
+export type Paint = keyof typeof paintNames;
+export type Settings = { wheels: Wheels; view: View | null; dusk: boolean; pose?: Pose; paint?: Paint };
 
 const degrees = 180 / Math.PI;
 export function readSettings(search: string): Settings {
   const params = new URLSearchParams(search);
+  const requested = params.get("paint");
+  const paint = (Object.keys(paintNames) as Paint[]).find(key => key === requested) ?? "silver";
   const wheels = params.get("wheels") === "winter" ? "winter" : "summer";
   const dusk = params.get("light") === "dusk";
   const view = (Object.keys(views) as View[]).find(key => key === params.get("view")) ?? "overview";
@@ -29,17 +38,18 @@ export function readSettings(search: string): Settings {
   const limit = pose.zoom > 1 ? panLimit(pose.zoom) + 0.00001 : 0;
   pose.panX = number("x", -limit, limit) ?? 0;
   pose.panY = number("y", -limit, limit) ?? 0;
-  return { wheels, dusk, view: custom ? null : view, pose };
+  return { wheels, dusk, view: custom ? null : view, pose, ...(requested !== null && { paint }) };
 }
 
 // Build a fresh, same-origin link. The incoming URL might carry a referral
 // or private fragment. Only recognized showroom settings belong in a copy.
-export function viewUrl(origin: string, { wheels, view, dusk, pose }: Settings) {
+export function viewUrl(origin: string, { wheels, view, dusk, pose, paint }: Settings) {
   const url = new URL("/lab/taycan", origin);
   const params = url.searchParams;
   if (wheels === "winter") params.set("wheels", wheels);
   if (dusk) params.set("light", "dusk");
   if (view && view !== "overview") params.set("view", view);
+  if (paint && paint !== "silver") params.set("paint", paint);
   const value = (n: number) => Number(n.toFixed(5)).toString();
   if (pose) {
     if (!view) {

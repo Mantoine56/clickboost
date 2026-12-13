@@ -4,7 +4,7 @@
   --overlay: rgb(15 18 25 / .83);
   --edge: clamp(.875rem, 2.1cqi, 2rem);
 }
-.body { width: 100%; }
+.body { position: relative; width: 100%; }
 .stage {
   position: relative;
   isolation: isolate;
@@ -60,14 +60,43 @@
 .actions { flex: 1 0 auto; justify-content: flex-end; }
 .pod, .expand { pointer-events: auto; }
 .pod { gap: 0; padding: 2px; }
-.paint, .hint { padding: .69rem 1rem; }
-.paint > span:first-child {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
+.hint { padding: .69rem 1rem; }
+.paint {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  padding: 2px 1rem 2px 5px;
+  color: white;
+  font-size: .91rem;
+  font-weight: 520;
+  line-height: 1.2;
+}
+.paint > span { width: 7.6em; max-width: 100%; text-align: center; }
+.swatches { display: flex; }
+.swatches button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / .64);
-  background: linear-gradient(151deg,#afb6c3 4%,#fff 37%,#8d94a2 68%,#d2d6da);
+}
+.swatches button::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / .52);
+  box-shadow: inset 0 -2px 4px rgb(0 0 0 / .23), 0 1px 3px rgb(0 0 0 / .22);
+  background: linear-gradient(151deg, var(--sample));
+}
+.swatches [data-paint="silver"] { --sample: #afb6c3 4%, #fff 37%, #8d94a2 68%, #d2d6da; }
+.swatches [data-paint="blue"] { --sample: #173464, #5883bb 34%, #142e5f 65%, #254884; }
+.swatches [data-paint="chalk"] { --sample: #c5c0b8, #ede8df 34%, #b5b0a8 68%, #d1cac0; }
+.swatches [data-paint="red"] { --sample: #8d102b, #e45165 34%, #940923 66%, #ba1835; }
+.swatches [aria-pressed="true"]::before { outline: 2px solid currentColor; outline-offset: 3px; }
+.paint .swatches button:focus-visible { outline: 2px dashed currentColor; outline-offset: -1px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .swatches button:enabled:hover { transform: translateY(-2px); }
 }
 .showroom button { cursor: pointer; border: 0; color: inherit; font: inherit; }
 .showroom button:disabled { cursor: wait; }
@@ -192,6 +221,19 @@
   .views { justify-content: center; }
   .stage { aspect-ratio: 1.71; }
 }
+@container showroom (max-width: 54rem) {
+  .paint {
+    position: static;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    padding: 0;
+    gap: .2rem .6rem;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    color: var(--ink, #151516);
+  }
+}
 @container showroom (max-width: 46rem) {
   .stage button.copy { padding: 0; min-width: 50px; }
   .copy span { display: none; }
@@ -213,29 +255,21 @@
 @container showroom (max-width: 29rem) {
   .showroom .body { --edge: .7rem; }
   .top, .bottom, .actions { gap: .34rem; }
-  .paint { padding: .64rem .76rem; font-size: .81rem; gap: .42rem; }
   .wheels button { flex-direction: column; text-align: center; gap: .42rem; }
   .wheels img { width: 48px; height: 48px; }
   .check { display: block; }
   .pod button.spin { padding-inline: .45rem; min-width: 4.1rem; }
 }
 @container showroom (max-width: 26rem) {
-  .stage:not([data-state="loading"]) .paint { display: none; }
   .actions .pod { margin-right: auto; }
 }
 @container showroom (max-width: 22rem) {
-  .paint { font-size: .72rem; padding-inline: .56rem; }
-  .paint > span:first-child { display: none; }
   .stage button { min-width: 40px; }
   .stage button:is(.expand,.photo,.copy) { min-width: 44px; }
   .pod button.spin { gap: .35rem; font-size: .8rem; min-width: 3.5rem; }
   .views { font-size: .85rem; }
 }
-@container showroom (max-width: 20.5rem) {
-  .paint { display: none; }
-}
 @container showroom (max-width: 18rem) {
-  .paint { display: none; }
   .top { justify-content: end; }
   .top:has(.copy) .actions { gap: 2px; }
   .stage .top:has(.copy) button { min-width: 35px; }
@@ -244,6 +278,10 @@
   .stage button { min-width: 37px; }
   .views { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .wheels img { width: 40px; height: 40px; }
+}
+@container showroom (max-width: 13rem) {
+  .wheels { grid-template-columns: 1fr; }
+  .wheels button { padding: .5rem; gap: .3rem; }
 }
 html:has(.showroom[data-window]) { overflow: hidden; }
 .showroom[data-window] { position: fixed; inset: 0; height: 100dvh; z-index: 100; }
@@ -300,7 +338,7 @@ html:has(.showroom[data-window]) { overflow: hidden; }
       width: 100%;
     }
     .showroom:is(:fullscreen,[data-window]) .views button { padding-inline: .15rem; }
-    .showroom:is(:fullscreen,[data-window]) :is(.paint,.check,.hint,.photo span,.copy span) { display: none; }
+    .showroom:is(:fullscreen,[data-window]) :is(.check,.hint,.photo span,.copy span) { display: none; }
     .showroom:is(:fullscreen,[data-window]) :is(.photo,.copy) { min-width: 50px; padding: 0; }
     .showroom:is(:fullscreen,[data-window]) .actions .pod { margin-right: auto; }
     .showroom:is(:fullscreen,[data-window]) .pod button.spin { padding-inline: .4rem; min-width: 4rem; }

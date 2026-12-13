@@ -7,7 +7,7 @@ import {
   Minus, Moon, Pause, Play, Plus, RotateCcw, Sun,
 } from "lucide-react";
 import { views, type View, type Wheels } from "./camera";
-import { readSettings, viewUrl, type Settings } from "./share";
+import { paintNames, readSettings, viewUrl, type Paint, type Settings } from "./share";
 import { useQuery } from "../use-query";
 import type { Viewer } from "./viewer";
 import s from "./showroom.module.css";
@@ -52,6 +52,7 @@ function Showroom({ initial, mounted }: { initial: Settings; mounted: boolean })
   const [attempt, setAttempt] = useState(0);
   const [view, setView] = useState<View | null>(initial.view);
   const [wheels, setWheels] = useState<Wheels>(initial.wheels);
+  const [paint, setPaint] = useState<Paint>(initial.paint ?? "silver");
   const [spinning, setSpinning] = useState(false);
   const [dusk, setDusk] = useState(initial.dusk);
   const [bounds, setBounds] = useState({ min: false, max: false });
@@ -186,7 +187,7 @@ function Showroom({ initial, mounted }: { initial: Settings; mounted: boolean })
   }, [inWindow]);
 
   function retry() {
-    settings.current = { wheels, view: view ?? "overview", dusk };
+    settings.current = { wheels, view: view ?? "overview", dusk, paint };
     setBounds({ min: false, max: false });
     setMissing("");
     setNotice("");
@@ -226,7 +227,7 @@ function Showroom({ initial, mounted }: { initial: Settings; mounted: boolean })
     const session = viewer.current;
     if (!session && !fallback) return;
     window.clearTimeout(copyTimer.current);
-    const url = viewUrl(location.origin, { wheels, view, dusk, pose: session?.position() });
+    const url = viewUrl(location.origin, { wheels, view, dusk, paint: fallback ? "silver" : paint, pose: session?.position() });
     setManual("");
     setCopied(false);
     try {
@@ -278,7 +279,7 @@ function Showroom({ initial, mounted }: { initial: Settings; mounted: boolean })
           <canvas role="img"
             key={attempt} ref={canvas} className={s.canvas}
             aria-hidden={!ready} tabIndex={ready ? 0 : -1}
-            aria-label={`Interactive 3D view of a Dolomite Silver Taycan 4S with ${selected.label} wheels`}
+            aria-label={`Interactive 3D view of a ${paintNames[paint]} Taycan 4S with ${selected.label} wheels`}
             aria-describedby={help}
             aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown Plus - Home Space"
           />
@@ -297,7 +298,6 @@ function Showroom({ initial, mounted }: { initial: Settings; mounted: boolean })
             </picture>
           ))}
           <div className={s.top}>
-            <span className={s.paint}><span aria-hidden="true" /><span className={s.colour}>Dolomite Silver</span></span>
             <div className={s.actions}>
               {(ready || fallback) && (
                 <div className={s.pod} role="group" aria-label="Lighting">
@@ -361,7 +361,7 @@ function Showroom({ initial, mounted }: { initial: Settings; mounted: boolean })
         <div className={s.status} role="status">
           {fallback && (
             <>
-              <span>{mode === "offline" ? "3D is unavailable here." : "The 3D view couldn’t load."} Explore the studio stills.</span>
+              <span>{mode === "offline" ? "3D is unavailable here." : "The 3D view couldn’t load."} Studio stills show Dolomite Silver only.</span>
               <button type="button" onClick={retry}>Retry 3D</button>
             </>
           )}
@@ -385,6 +385,23 @@ function Showroom({ initial, mounted }: { initial: Settings; mounted: boolean })
           Space toggles spin. Home resets the view.
         </p>
         <div className={s.controls}>
+          {!fallback && (
+            <div className={s.paint} role="group" aria-label="Paint colour">
+              <div className={s.swatches}>
+                {(Object.keys(paintNames) as Paint[]).map(id => (
+                  <button type="button" key={id} data-paint={id} aria-pressed={paint === id}
+                    aria-label={paintNames[id]} title={paintNames[id]} disabled={!ready}
+                    onClick={() => {
+                      setPaint(id);
+                      viewer.current?.setPaint(id);
+                      setManual("");
+                      setCopied(false);
+                    }} />
+                ))}
+              </div>
+              <span aria-live="polite">{paintNames[paint]}</span>
+            </div>
+          )}
           <div className={s.wheels} role="group" aria-label="Wheel set">
             {choices.map(({ id, label, finish }) => (
               <button type="button" key={id} aria-pressed={wheels === id} disabled={mode === "loading"}

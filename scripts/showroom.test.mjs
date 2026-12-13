@@ -1,16 +1,66 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { readSettings, viewUrl } from "../src/components/lab/taycan/share.ts";
+import { paintNames, readSettings, viewUrl } from "../src/components/lab/taycan/share.ts";
+import { paints } from "../src/components/lab/taycan/finish.ts";
 import { preset, views } from "../src/components/lab/taycan/camera.ts";
 
 const origin = "https://local.example";
 
-test("both wheel sets stay aligned and caliper lettering keeps its orientation at every detail level", async () => {
+async function readModel() {
   const glb = await readFile(new URL("../public/lab/taycan/taycan.glb", import.meta.url));
   assert.equal(glb.toString("ascii", 0, 4), "glTF");
   assert.equal(glb.toString("ascii", 16, 20), "JSON");
-  const model = JSON.parse(glb.toString("utf8", 20, 20 + glb.readUInt32LE(12)));
+  return JSON.parse(glb.toString("utf8", 20, 20 + glb.readUInt32LE(12)));
+}
+
+test("paint links preserve presets and free cameras while silver keeps the original URLs", () => {
+  for (const query of ["", "?wheels=winter&light=dusk&view=profile", "?yaw=135&pitch=12&zoom=2&x=0.1"]) {
+    const settings = readSettings(query);
+    const legacy = viewUrl(origin, settings);
+    assert.equal(viewUrl(origin, { ...settings, paint: "silver" }), legacy);
+    assert.equal(new URL(legacy).searchParams.has("paint"), false);
+    for (const paint of ["blue", "chalk", "red"]) {
+      const url = new URL(viewUrl(origin, { ...settings, paint }));
+      assert.equal(url.searchParams.get("paint"), paint);
+      const parsed = readSettings(url.search);
+      assert.deepEqual(parsed, { ...settings, paint });
+      assert.equal(viewUrl(origin, parsed), url.href);
+    }
+  }
+});
+
+test("malformed paint falls back to Dolomite Silver without discarding other settings", () => {
+  for (const paint of ["", "Blue", "green", "red%20", "__proto__", "constructor", "toString"]) {
+    const settings = readSettings("?paint=" + paint + "&view=rear");
+    assert.equal(settings.paint, "silver");
+    assert.equal(viewUrl(origin, settings), origin + "/lab/taycan?view=rear");
+  }
+});
+
+test("the four paint finishes have bounded linear RGB and material parameters", async () => {
+  assert.deepEqual(paintNames, { silver: "Dolomite Silver", blue: "Gentian Blue", chalk: "Chalk", red: "Carmine Red" });
+  assert.deepEqual(Object.keys(paints), Object.keys(paintNames));
+  for (const [id, { rgb, metal, roughness, coat, flake }] of Object.entries(paints)) {
+    assert.equal(rgb.length, 3);
+    for (const value of [...rgb, metal, roughness, coat, flake]) {
+      assert.ok(Number.isFinite(value) && value >= 0 && value <= 1, id);
+    }
+    if (id !== "silver") assert.ok(coat > 0, id);
+  }
+  const model = await readModel();
+  const original = model.materials.find(m => m.name === "silver").pbrMetallicRoughness;
+  assert.deepEqual(paints.silver, {
+    rgb: original.baseColorFactor.slice(0, 3), metal: original.metallicFactor,
+    roughness: original.roughnessFactor, coat: 0, flake: 0.041,
+  });
+  assert.ok(paints.blue.rgb[2] > paints.blue.rgb[0] && paints.blue.flake > paints.red.flake);
+  assert.ok(paints.red.rgb[0] > paints.red.rgb[2] && paints.red.flake > 0);
+  assert.ok(paints.chalk.metal < paints.red.metal && paints.chalk.flake === 0);
+});
+
+test("both wheel sets stay aligned and caliper lettering keeps its orientation at every detail level", async () => {
+  const model = await readModel();
   assert.deepEqual(model.scenes.map(s => s.name), ["Studio", "Movement", "Reflection"]);
   for (const scene of model.scenes) {
     const parts = new Map(scene.nodes.map(index => {

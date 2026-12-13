@@ -1,4 +1,16 @@
 import * as THREE from "three";
+import type { Paint } from "./share";
+
+// Linear RGB. Dolomite uses the original GLB factors and the studio's
+// built-in lacquer. Coat adds a sharper reflection over that baseline.
+export const paints = {
+  silver: { rgb: [0.585972965, 0.605484307, 0.638779461], metal: 0.689999998, roughness: 0.25, coat: 0, flake: 0.041 },
+  blue: { rgb: [0.018, 0.065, 0.245], metal: 0.74, roughness: 0.21, coat: 0.78, flake: 0.064 },
+  chalk: { rgb: [0.565, 0.512, 0.447], metal: 0.04, roughness: 0.18, coat: 0.94, flake: 0 },
+  red: { rgb: [0.51, 0.009, 0.029], metal: 0.22, roughness: 0.19, coat: 0.87, flake: 0.018 },
+} satisfies Record<Paint, {
+  rgb: [number, number, number]; metal: number; roughness: number; coat: number; flake: number;
+}>;
 
 // A compact studio light rig. The lacquer and the base coat see the same
 // emitters at different angular widths. Intersecting rays with their planes
@@ -25,6 +37,8 @@ const fragmentShader = /* glsl */ `
   uniform vec3 tint, emission;
   uniform float metal, roughness, coat, power, opacity, twilight;
   uniform float flake, bright, lightAtDusk;
+  uniform vec3 bodyTint;
+  uniform float silverAmount;
   #ifdef TYRE
     uniform sampler2D sidewall;
   #endif
@@ -106,6 +120,8 @@ const fragmentShader = /* glsl */ `
     float anchor=.048+.078*sky+.101*key+.102*back;
     float base=.17*ceiling+.112*floorBounce+.27*lobe(r.y-.39,.318);
     float roll=.68+.32*smoothstep(-.85,.27,r.x);
+    // Less metallic bases diffuse the long directional reflections.
+    if(silverAmount<1.) base=mix(.19,base,min(1.,metal/.69));
     vec3 result=daylight*(anchor+roll*base);
     // Two long diffusion panels either side, turned slightly towards the car.
     float wall=(5.63-p.z*sign(r.z))/max(.08,abs(r.z));
@@ -131,8 +147,13 @@ const fragmentShader = /* glsl */ `
     float clear=.044+.58*fresnel;
     result+=daylight*(.17*wing+.236*angular+.07*roof+.31*frontBox+.16*fresnel);
     result+=edgeColor*(.128*edge+.076*angular);
+    // Pigment sits below the clearcoat. Keep the strip lights neutral.
+    if(silverAmount<1.) {
+      result*=bodyTint;
+      clear+=coat*(.014+.12*fresnel);
+    }
     result+=clear*(daylight*(1.64*wingEdge+.69*wing+.96*frontBox)+edgeColor*(1.8*edge+angular));
-    result+=boxes(r,p,.19)*(.046+.085*fresnel);
+    result+=boxes(r,p,silverAmount==1. ? .19 : roughness-.06)*(.046+.085*fresnel);
     float horizon=lobe(r.y-.035,.059)*smoothstep(.38,.88,abs(r.z));
     result*=1.-.114*horizon;
     float soft=.804+.124*smoothstep(.25,.91,n.z);
@@ -175,6 +196,7 @@ const fragmentShader = /* glsl */ `
       vec3 glass=vec3(.009,.014,.023)+.028*panels+.027*lobe(h-.024,.092);
       vec3 silver=mix(vec3(.22,.262,.314),vec3(.47,.526,.594),lobe(h+.051,.036));
       silver+=.164*lobe(h+.018,.009);
+      silver*=bodyTint;
       vec3 side=mix(silver,glass,smoothstep(-.009,.001,h));
       side*=1.-.74*lobe(h+.003,.007);
       side*=mix(vec3(1.),vec3(.252,.377,.621),twilight);
@@ -288,7 +310,12 @@ const fragmentShader = /* glsl */ `
       // unpack normalised 8-bit vertex attributes differently.
       float lightness=dot(gl_FragColor.rgb,vec3(.216,.706,.078));
       float cool=clamp((gl_FragColor.b-gl_FragColor.r)*.464,-.054,.039+.139*twilight);
-      gl_FragColor.rgb=clamp(vec3(lightness-cool*.838,lightness,lightness+cool*1.072),0.,1.);
+      vec3 neutral=clamp(vec3(lightness-cool*.838,lightness,lightness+cool*1.072),0.,1.);
+      #ifdef PAINT
+        gl_FragColor.rgb=mix(gl_FragColor.rgb,neutral,silverAmount);
+      #else
+        gl_FragColor.rgb=neutral;
+      #endif
     #endif
   }
 `;
@@ -308,7 +335,6 @@ type Finish = {
 };
 
 const finishes: Record<string, Finish> = {
-  silver: { flake: 0.041 },
   glass: { opacity: 0.972 },
   screen: { opacity: 0.876 },
   lens: { color: 0x526b85, metal: 0.19, coat: 0.7, opacity: 0.24 },
@@ -339,6 +365,18 @@ const finishes: Record<string, Finish> = {
 
 export function dress(model: THREE.Object3D, twilight: THREE.IUniform<number>, sidewall: THREE.Texture) {
   sidewall.wrapS = THREE.RepeatWrapping;
+  // All detail levels, including the reflected car, share these uniforms.
+  // The procedural base already contains the original silver response.
+  const silverRGB = new THREE.Vector3(...paints.silver.rgb);
+  const bodyTint = { value: new THREE.Vector3(1, 1, 1) };
+  const silverAmount = { value: 1 };
+  const body = {
+    bodyTint, silverAmount,
+    metal: { value: paints.silver.metal },
+    roughness: { value: paints.silver.roughness },
+    coat: { value: paints.silver.coat },
+    flake: { value: paints.silver.flake },
+  };
   const palette = new Map<string, THREE.ShaderMaterial>();
   const sources = new Set<THREE.Material>();
   model.traverse((node) => {
@@ -382,10 +420,25 @@ export function dress(model: THREE.Object3D, twilight: THREE.IUniform<number>, s
         opacity: { value: spec.opacity ?? 1 },
         flake: { value: spec.flake ?? 0 },
         emission: { value: new THREE.Color(spec.emission ?? 0).multiplyScalar(spec.intensity ?? 1) },
+        ...(name === "silver" && body),
+        ...(name === "mirror" && { bodyTint }),
       },
     });
     node.material = material;
     palette.set(key, material);
   });
   sources.forEach((source) => source.dispose());
+  const target = new THREE.Vector3();
+  let applied: Paint | undefined = "silver";
+  return function applyPaint(paint: Paint, from: Paint = paint, progress = 1) {
+    // Camera movement alone doesn't change the material.
+    if (applied === paint && progress === 1) return;
+    applied = progress === 1 ? paint : undefined;
+    const a = paints[from], b = paints[paint];
+    bodyTint.value.fromArray(a.rgb).lerp(target.fromArray(b.rgb), progress).divide(silverRGB);
+    silverAmount.value = THREE.MathUtils.lerp(+(from === "silver"), +(paint === "silver"), progress);
+    for (const key of ["metal", "roughness", "coat", "flake"] as const) {
+      body[key].value = THREE.MathUtils.lerp(a[key], b[key], progress);
+    }
+  };
 }

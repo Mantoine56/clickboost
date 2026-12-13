@@ -3,11 +3,14 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { compose, type Pose, type Wheels } from "./camera";
 import { dress } from "./finish";
+import type { Paint } from "./share";
 import { createStage } from "./stage";
 
 export type Frame = {
   width: number; height: number; ratio: number;
   pose: Pose; wheels: Wheels;
+  paint: Paint;
+  transition?: { from: Paint; progress: number };
   quality: "still" | "full" | "light" | "fast";
 };
 
@@ -78,6 +81,7 @@ export async function painter(
   }));
   let renderer: THREE.WebGLRenderer | undefined;
   let stage: ReturnType<typeof createStage> | undefined;
+  let applyPaint: ReturnType<typeof dress>;
   let badShader = false;
   function dispose() {
     stage?.dispose();
@@ -92,7 +96,7 @@ export async function painter(
     renderer.debug.onShaderError = () => { badShader = true; };
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.92;
-    dress(model, twilight, sidewall);
+    applyPaint = dress(model, twilight, sidewall);
     // Both lighter scenes reuse the body, paint and wheel positions.
     // Select a surface per camera without mutating visibility mid-render.
     moving?.traverse(node => node.layers.set(1));
@@ -104,7 +108,7 @@ export async function painter(
     throw error;
   }
   let w = 0, h = 0, cameraSide = 0, selected: Wheels | undefined;
-  function draw({ width, height, ratio, wheels, pose, quality }: Frame) {
+  function draw({ width, height, ratio, wheels, paint, transition, pose, quality }: Frame) {
     const targetW = Math.round(width * ratio), targetH = Math.round(height * ratio);
     if (w !== targetW || h !== targetH) {
       w = targetW;
@@ -126,6 +130,7 @@ export async function painter(
       cameraSide = side;
     }
     twilight.value = pose.dusk;
+    applyPaint(paint, transition?.from, transition?.progress);
     stage!.draw(quick && reflection ? 2 : moving ? 1 : 0);
     if (badShader || gl.isContextLost()) throw new Error("WebGL unavailable");
   }

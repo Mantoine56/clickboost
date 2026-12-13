@@ -1,7 +1,7 @@
 import { clamp, preset, views, type Pose, type View, type Wheels } from "./camera";
 import { openScene } from "../graphics/surface";
 import type { Frame } from "./painter";
-import { maxZoom, minZoom, panLimit, type Settings } from "./share";
+import { maxZoom, minZoom, panLimit, type Paint, type Settings } from "./share";
 
 type Events = {
   changeView: (view: View | null) => void;
@@ -14,6 +14,7 @@ type Events = {
 export type Viewer = {
   select: (view: View) => void;
   setWheels: (wheels: Wheels) => void;
+  setPaint: (paint: Paint) => void;
   setDusk: (dusk: boolean) => void;
   zoom: (factor: number) => void;
   orbit: (horizontal: number, vertical?: number) => void;
@@ -42,6 +43,8 @@ export async function start(
   const current = options.pose ? { ...options.pose } : preset(options.view ?? "overview", +options.dusk);
   const goal = { ...current };
   let wheels = options.wheels;
+  let finish = options.paint ?? "silver";
+  let repaint: { from: Paint; start: number } | undefined;
   let width = 0, height = 0;
   let quality: Frame["quality"] = "full";
   let slowFrames = 0, quickFrames = 0, pauseUpgrade = 0;
@@ -55,7 +58,7 @@ export async function start(
     const ceiling = mode === "still" ? 2.15 : mode === "full" ? 1.65 : mode === "light" ? 1.35 : 1.15;
     const ratio = Math.min(ceiling, Math.max(1.6, devicePixelRatio),
       Math.sqrt(pixels / (width * height)));
-    return { width, height, ratio, pose: current, wheels, quality: mode };
+    return { width, height, ratio, pose: current, wheels, paint: finish, quality: mode };
   }
   let first = true;
   const surface = await openScene({
@@ -98,6 +101,7 @@ export async function start(
   }
   async function photo() {
     if (disposed || !query) return null;
+    // Always export the selected finish, even halfway through a paint change.
     return query({ ...snapshot(false), pose: position() });
   }
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -151,9 +155,15 @@ export async function start(
         ? transitionFrom[field] + (goal[field] - transitionFrom[field]) * blend
         : goal[field];
     }
-    const active = pending || spinning || points.size > 0;
+    const progress = repaint && !motion.matches ? clamp((now - repaint.start) / 240, 0, 1) : 1;
+    if (progress === 1) repaint = undefined;
+    const active = pending || spinning || points.size > 0 || !!repaint;
     try {
-      if (dirty || active || moving) paint(snapshot(active));
+      if (dirty || active || moving) {
+        const frame = snapshot(active);
+        if (repaint) frame.transition = { from: repaint.from, progress };
+        paint(frame);
+      }
       moving = active;
     } catch {
       dispose();
@@ -161,11 +171,17 @@ export async function start(
       return;
     }
     dirty = false;
-    if (pending || spinning) request();
+    if (pending || spinning || repaint) request();
     else previous = 0;
   }
   function setWheels(value: Wheels) {
     wheels = value;
+    invalidate();
+  }
+  function setPaint(value: Paint) {
+    if (value === finish) return;
+    repaint = { from: finish, start: performance.now() };
+    finish = value;
     invalidate();
   }
   function setDusk(dusk: boolean) {
@@ -345,5 +361,5 @@ export async function start(
   intersection.observe(canvas);
   updateBounds();
   paint(snapshot(false));
-  return { select, orbit, spin, zoom, setWheels, setDusk, position, photo, dispose };
+  return { select, orbit, spin, zoom, setWheels, setPaint, setDusk, position, photo, dispose };
 }
