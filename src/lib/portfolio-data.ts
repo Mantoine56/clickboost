@@ -1,386 +1,222 @@
-export interface ProjectData {
+import type { ServiceSlug } from "./site";
+
+export const categories = {
+  web: "Web design", commerce: "E-commerce", apps: "Apps", ai: "AI & automation", seo: "SEO",
+};
+
+export type Project = {
   slug: string;
   title: string;
-  category: string;
-  filterCategory: string;
-  tagline: string;
+  type: (keyof typeof categories)[];
+  service: ServiceSlug;
+  discipline: string;
+  headline: string;
   description: string;
-  challenge: string;
-  solution: string;
-  results: string[];
-  techStack: string[];
-  features: string[];
-  testimonial?: {
-    quote: string;
-    name: string;
-    title: string;
-  };
-  gradient: string;
-}
+  problem: string;
+  decisions: [string, string][];
+  tools: string[];
+  cover: string;
+  alt: string;
+  site?: string;
+  screen?: string;
+  photos?: [string, string][];
+  experiment?: { href: string; title: string; text: string };
+  study?: boolean;
+};
 
-export const projects: ProjectData[] = [
+export const projects: Project[] = [
   {
-    slug: "high-ties",
-    title: "High Ties",
-    category: "E-commerce + POS",
-    filterCategory: "E-commerce",
-    tagline: "Cannabis dispensary platform with custom POS and full e-commerce",
-    description:
-      "A complete digital platform for a cannabis dispensary, including a customer-facing e-commerce store, custom point-of-sale system, inventory management, and compliance-ready reporting.",
-    challenge:
-      "High Ties needed to modernize their entire retail operation — from a dated website with no e-commerce to a fully integrated digital platform. The cannabis industry has strict compliance requirements, and they needed a POS system that could handle age verification, inventory tracking, and tax calculations specific to cannabis retail.",
-    solution:
-      "We built a complete Shopify-powered e-commerce storefront with custom product filtering, age-gate verification, and real-time inventory sync. Alongside this, we developed a custom POS system (Flutter/Dart) for their physical retail locations, featuring barcode scanning, compliance reporting, and seamless inventory management across online and in-store channels.",
-    results: [
-      "Online revenue increased by 340% in the first 6 months",
-      "Inventory discrepancies reduced by 95% with real-time sync",
-      "Average transaction time decreased from 4 minutes to under 90 seconds",
-      "Full compliance with all provincial cannabis regulations",
+    slug: "mariouomo", title: "Mario Uomo", type: ["commerce", "web"], service: "shopify",
+    discipline: "Shopify, Suit Studio prototype",
+    headline: "How does that tie look with this jacket?",
+    description: "A Shopify menswear storefront for Mario Uomo in Ottawa, with a Suit Studio storefront prototype that lets shoppers try colour pairings on a real photograph.",
+    problem: "A tie can look right on its own and feel too close to the colour of a jacket. A shopper looking at two separate product pages has to imagine the combination.",
+    decisions: [
+      ["Begin with a complete look", "Mario Uomo’s Shopify collection gives shoppers a way to explore the clothes and book a fitting. Our storefront prototype starts with a single dressed portrait."],
+      ["Keep the light and folds", "In the Suit Studio, changing the silk leaves the knot, shadows and highlights in place. A split view lets shoppers compare two pairings on the same jacket."],
+      ["Bring the idea to a fitting", "A link reopens the exact combination. Shoppers can also save a photograph to show in store, where the team can confirm cloth and fit."],
     ],
-    techStack: ["Shopify", "Flutter", "Dart", "Firebase", "Node.js", "REST APIs"],
-    features: [
-      "Custom Shopify storefront with age verification",
-      "Real-time inventory sync between online and in-store",
-      "Custom POS with barcode scanning",
-      "Compliance-ready tax calculations and reporting",
-      "Customer loyalty program integration",
-      "Multi-location inventory management",
-    ],
-    testimonial: {
-      quote:
-        "ClickBoost transformed our online presence completely. Our custom e-commerce platform with integrated POS handles thousands of transactions daily, and our revenue has tripled since launch.",
-      name: "Marcus Chen",
-      title: "Owner, High Ties",
-    },
-    gradient: "from-emerald-600 to-teal-700",
+    tools: ["Shopify", "Liquid", "TypeScript", "WebGL 2", "Canvas"],
+    cover: "mario-studio", alt: "Midnight navy jacket with a claret tie and matching pocket square at Mario Uomo",
+    site: "https://mariouomo.com/",
+    experiment: { href: "/lab/suit-studio", title: "Try the Suit Studio", text: "Test 648 jacket, tie, pocket square and shirt combinations on real photography with live depth lighting." },
   },
   {
-    slug: "syndicate-ai",
-    title: "SyndicateAI",
-    category: "AI + Complex App",
-    filterCategory: "AI & Automation",
-    tagline: "NFL analytics platform with predictive AI and real-time data agents",
-    description:
-      "An advanced sports analytics platform using AI/ML models, a custom math engine, and real-time data agents to deliver predictive insights for NFL betting and fantasy sports.",
-    challenge:
-      "The client envisioned a cutting-edge NFL analytics platform that could process vast amounts of statistical data, run predictive models in real-time, and deliver actionable insights through an intuitive interface. The system needed to handle live game data feeds, complex mathematical models, and serve thousands of concurrent users.",
-    solution:
-      "We architected a full-stack platform with a Next.js frontend, Python-based ML pipeline, and custom data ingestion agents. The math engine processes player statistics, game conditions, and historical patterns through multiple AI models to generate predictions. Real-time agents monitor live feeds and update predictions on the fly.",
-    results: [
-      "Prediction accuracy of 67% on player performance metrics",
-      "Processes 50,000+ data points per game in real-time",
-      "Scaled to 5,000+ active users within 3 months of launch",
-      "Average session time of 12+ minutes per user",
+    slug: "high-ties", title: "High Ties", type: ["commerce", "apps", "web"], service: "app-development",
+    discipline: "E-commerce, point of sale, 3D",
+    headline: "One store, on both sides of the counter.",
+    description: "A retail storefront, point-of-sale app and reusable 3D product library for a multi-location Ottawa retailer.",
+    problem: "A shopper sees a product online and chooses a store. The person behind the counter needs to see the same selection and understand what’s available at that location.",
+    decisions: [
+      ["Start with the store", "Location shapes the catalogue and pickup options. The storefront and checkout system share inventory information, so a product has a place as well as a name."],
+      ["Design for busy hands", "We put scanning, inventory lookup and checkout together in one point-of-sale app. Staff can move between products and a sale without switching to a separate inventory tool."],
+      ["Keep membership close to checkout", "A loyalty card has a job at the till. We modelled the member card and payment terminal together so a customer can recognize the same objects from the storefront at checkout."],
+      ["Reuse the same objects", "We built a small library of 3D models: the brand mark, a membership card and a payment terminal. We can light each one for a still, turn it into a short loop or let the viewer rotate it."],
     ],
-    techStack: [
-      "Next.js",
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "Redis",
-      "TensorFlow",
-      "LangChain",
-    ],
-    features: [
-      "AI-powered player performance predictions",
-      "Real-time data ingestion from multiple feeds",
-      "Custom mathematical modeling engine",
-      "Interactive data visualization dashboards",
-      "Automated report generation",
-      "User portfolio tracking and alerts",
-    ],
-    testimonial: {
-      quote:
-        "The AI analytics platform they built gives us a genuine competitive edge. The predictive models and real-time data agents have completely changed how we approach sports analytics.",
-      name: "Jordan Williams",
-      title: "Founder & CEO, SyndicateAI",
-    },
-    gradient: "from-brand-600 to-purple-700",
+    tools: ["Next.js", "Flutter", "Node.js", "Blender", "Three.js"],
+    cover: "loyalty", alt: "Two black and brass My Ties membership cards on a green surface",
+    site: "https://www.highties.ca/",
+    photos: [["point-of-sale", "A model of a countertop payment terminal and card"]],
+    experiment: { href: "/lab/product-viewer", title: "Inspect the 3D collection", text: "Turn the membership card over, save a studio still and see how the same model moves in a campaign." },
   },
   {
-    slug: "darksec",
-    title: "DarkSec",
-    category: "AI Platform",
-    filterCategory: "AI & Automation",
-    tagline: "AI-powered executive tech news pipeline with automated curation",
-    description:
-      "An AI-powered news intelligence platform that automates the ingestion, enrichment, deduplication, and delivery of executive-level technology news using LangGraph, FastAPI, and Supabase.",
-    challenge:
-      "Executives and decision-makers are drowning in tech news from hundreds of sources. The client needed a system that could automatically collect, deduplicate, enrich, and personalize news feeds — delivering only the most relevant and actionable intelligence to each user.",
-    solution:
-      "We built an end-to-end AI pipeline using LangGraph for orchestration, with agents handling source ingestion, content enrichment, semantic deduplication, relevance scoring, and personalized delivery. The system processes thousands of articles daily, using NLP to extract key themes, sentiment, and actionable insights.",
-    results: [
-      "Processes 2,000+ articles daily from 150+ sources",
-      "95% deduplication accuracy across sources",
-      "Personalized feeds with 89% relevance scores from users",
-      "Reduced executive news review time from 2 hours to 15 minutes daily",
+    slug: "ribers-suits", title: "Riber’s Suits", type: ["web", "commerce"], service: "web-development",
+    discipline: "Menswear storefront, fitting calendar",
+    headline: "From the collection to the Ottawa showroom.",
+    description: "Riber’s Suits brings its menswear collection and fitting calendar together so customers can choose a style and book a visit in Ottawa.",
+    problem: "A wedding party may start with a colour in mind and a date on the calendar. They need to see how the suits look together and find a time to try them on.",
+    decisions: [
+      ["Show the suits in context", "We paired a single portrait that shows the cut of the jacket with a groomsmen photograph that shows how the same details carry across a group."],
+      ["Make the next step easy to find", "We connected the collection to the fitting calendar, so visitors go straight from browsing suits to choosing an appointment."],
+      ["Leave room for a fitting", "Photographs narrow down a style; the Ottawa showroom settles fabric, fit and alterations in person. We built the site to get customers to that visit."],
     ],
-    techStack: [
-      "LangGraph",
-      "FastAPI",
-      "Supabase",
-      "Python",
-      "OpenAI",
-      "Next.js",
-      "PostgreSQL",
-    ],
-    features: [
-      "Multi-source automated news ingestion",
-      "AI-powered content enrichment and summarization",
-      "Semantic deduplication across sources",
-      "Personalized relevance scoring per user",
-      "Executive dashboard with trend analysis",
-      "Automated daily digest delivery",
-    ],
-    testimonial: {
-      quote:
-        "DarkSec cut my daily news review from two hours to fifteen minutes. The AI curation is remarkably accurate — it surfaces exactly what I need to know.",
-      name: "Elena Vasquez",
-      title: "CTO, Enterprise Client",
-    },
-    gradient: "from-slate-700 to-zinc-800",
+    tools: ["Next.js", "Collection photography", "Fitting calendar"],
+    cover: "ribers-hero", alt: "A dark green suit from Riber’s menswear collection at golden hour",
+    site: "https://www.riberssuits.ca/", screen: "ribers-site",
+    photos: [["ribers-groomsmen", "Groomsmen wearing coordinated black suits with red boutonnieres"]],
   },
   {
-    slug: "nimbleneedle",
-    title: "NimbleNeedle",
-    category: "Web Design + SEO",
-    filterCategory: "Web Design",
-    tagline: "Tailoring business website with 15+ service pages and local SEO",
-    description:
-      "A comprehensive website for a tailoring business with over 15 service pages, integrated booking system, Google Reviews integration, and a local SEO strategy that dominates neighborhood search results.",
-    challenge:
-      "NimbleNeedle had no web presence and was losing customers to competitors with strong local SEO. They needed a professional website that would showcase their services, enable online bookings, and rank for local search terms in their service area.",
-    solution:
-      "We designed and built a content-rich WordPress website with 15+ individually optimized service pages, each targeting specific local search terms. The site includes an integrated booking system, Google Reviews widget, service area maps, and comprehensive local SEO with Google Business Profile optimization, local citations, and schema markup.",
-    results: [
-      "Ranked in top 3 for 25+ local tailoring keywords within 4 months",
-      "Online bookings increased from 0 to 60% of total appointments",
-      "Organic traffic grew 450% in the first 6 months",
-      "Google Business Profile views up 300%",
+    slug: "klas-studio", title: "Klas Studio", type: ["web", "seo"], service: "seo",
+    discipline: "Web design, local SEO, event inquiries",
+    headline: "A seat at the table, before you book.",
+    description: "A website for an Ottawa culinary studio where guests can find a class, explore the space or ask about hosting an event.",
+    problem: "An office planner arranging a private dinner needs a different answer from a couple choosing a cooking class. Both start by trying to picture an evening in the same room.",
+    decisions: [
+      ["Organize by occasion", "We gave a class, a wedding and a team event their own paths. The page title, photographs and next action match the occasion a guest searched for."],
+      ["Let the room tell the story", "We led with pictures from inside the studio: the welcome area, the kitchen in use and the details on the table. Guests can picture the pace and atmosphere of an evening before they ask."],
+      ["Ask the right question", "For a private event, we start the inquiry with the date and the size of the group. A public class gets a direct route to the schedule and the waitlist instead."],
     ],
-    techStack: ["WordPress", "PHP", "JavaScript", "Google APIs", "Schema.org"],
-    features: [
-      "15+ individually optimized service pages",
-      "Integrated online booking system",
-      "Google Reviews widget and testimonials",
-      "Local SEO with schema markup",
-      "Service area maps and location pages",
-      "Mobile-first responsive design",
-    ],
-    testimonial: {
-      quote:
-        "We went from invisible online to the top of Google in our area. The booking system alone has transformed how we run our business.",
-      name: "Anika Patel",
-      title: "Owner, NimbleNeedle",
-    },
-    gradient: "from-rose-600 to-pink-700",
+    tools: ["Next.js", "TypeScript", "Resend"],
+    cover: "klas-kitchen", alt: "Guests gathering around the counter during an evening at Klas Studio",
+    site: "https://www.klas-studio.ca/", screen: "klas-site",
+    photos: [["klas-cooking", "Freshly chopped herbs on a wooden board at the studio"], ["klas-studio-wide", "A toast at a studio event"]],
   },
   {
-    slug: "spec-bot",
-    title: "Spec-Bot",
-    category: "AI Tool",
-    filterCategory: "AI & Automation",
-    tagline: "AI-powered specification generator with chat-based workflow",
-    description:
-      "A SaaS tool that uses GPT-4.1 and LangGraph to guide users through a 3-phase specification creation process — from requirements gathering to design documentation to task breakdown.",
-    challenge:
-      "Software teams spend weeks writing specification documents that often end up incomplete or misaligned with actual needs. The client wanted an AI tool that could guide non-technical stakeholders through the spec creation process via natural conversation.",
-    solution:
-      "We built a chat-based application using LangGraph for orchestration and GPT-4.1 for generation. The tool walks users through three phases: Requirements (gathering functional and non-functional requirements through guided questions), Design (generating architecture and UI specifications), and Tasks (breaking specs into actionable development tasks with estimates).",
-    results: [
-      "Reduces specification creation time from 2 weeks to 2 hours",
-      "90%+ user satisfaction rating in beta testing",
-      "Generated specs require 40% fewer revisions than manual ones",
+    slug: "elysian-wellness", title: "Elysian Wellness", type: ["web", "seo"], service: "seo",
+    discipline: "Web development, booking flow",
+    headline: "From a treatment page to the right calendar.",
+    description: "A closer connection between an Ottawa clinic’s service pages, mobile experience and appointment system.",
+    problem: "Someone reading about physiotherapy has already made a choice. A general booking link can ask them to make it again, this time in a different interface with a different set of labels.",
+    decisions: [
+      ["Keep the service in context", "We mapped services to the booking system so a visitor picks up where the clinic page leaves off, and we check every handoff on mobile, including the route back to the site."],
+      ["Keep important media close", "The clinic’s homepage leans on images and video. We moved critical media into the site’s own publishing workflow, giving the team control over loading, fallbacks and backups."],
+      ["Separate intent from completion", "Opening a calendar shows interest; confirming an appointment is the result. We track them separately and keep patient details out of the marketing tools."],
     ],
-    techStack: ["Next.js", "LangGraph", "OpenAI GPT-4.1", "Python", "FastAPI", "PostgreSQL"],
-    features: [
-      "Three-phase guided specification workflow",
-      "Natural language requirements gathering",
-      "Automated architecture diagram generation",
-      "Task breakdown with effort estimates",
-      "Export to multiple formats (MD, PDF, Jira)",
-      "Version history and collaboration",
-    ],
-    gradient: "from-orange-600 to-amber-700",
+    tools: ["WordPress", "Juvonno", "Analytics"],
+    cover: "elysian-site", alt: "Elysian Wellness website with its treatment menu and booking link",
+    site: "https://elysianwellnesscentre.com/", screen: "elysian-site",
+    experiment: { href: "/lab/page-redesign?step=booking", title: "Compare two booking paths", text: "Compare a general calendar with a direct service link and see how the scheduler confirms a booking." },
   },
   {
-    slug: "mariouomo",
-    title: "Mariouomo",
-    category: "E-commerce + Design",
-    filterCategory: "E-commerce",
-    tagline: "Luxury men's fashion e-commerce with sophisticated shopping experience",
-    description:
-      "A premium e-commerce platform for a luxury men's fashion brand, featuring curated collections, editorial content, and a seamless shopping experience that matches the brand's high-end positioning.",
-    challenge:
-      "Mariouomo needed an online store that reflected the sophistication and exclusivity of their brand. The existing site felt generic and didn't convey the luxury experience their customers expected.",
-    solution:
-      "We designed and built a custom Shopify Plus storefront with editorial-style product pages, lookbook features, and a refined checkout experience. Every interaction was designed to feel premium — from the smooth page transitions to the carefully crafted product detail pages.",
-    results: [
-      "Online sales increased 180% within 4 months of launch",
-      "Average order value increased by 35%",
-      "Bounce rate decreased by 45% compared to previous site",
+    slug: "nimbleneedle", title: "Nimble Needle", type: ["web", "seo"], service: "seo",
+    discipline: "Service pages, booking, local SEO",
+    headline: "A tailor’s website, organized by garment.",
+    description: "Service-specific search pages and an appointment path for an Ottawa alterations shop.",
+    problem: "A bride asking about a fitting and someone who needs trousers shortened may both search for a tailor, but they arrive with very different questions.",
+    decisions: [
+      ["Write for the item in hand", "We built separate pages by garment and occasion. Each one answers what to bring and how a fitting works before asking the visitor to get in touch."],
+      ["Keep local details close", "We placed the shop’s contact information, appointment links and Google reviews beside its work, so visitors can check the location and book in one place."],
     ],
-    techStack: ["Shopify Plus", "Liquid", "JavaScript", "CSS", "Figma"],
-    features: [
-      "Editorial product pages with lookbook integration",
-      "Custom Shopify Plus checkout experience",
-      "Collection-based navigation and filtering",
-      "Size guide and fit recommendation tool",
-      "Multi-currency support",
-      "Sophisticated animation and transitions",
-    ],
-    gradient: "from-amber-700 to-yellow-800",
+    tools: ["Local search", "Structured data", "Appointment booking"],
+    cover: "needle-site", alt: "Nimble Needle’s Ottawa tailoring homepage with a fitting in progress",
+    site: "https://nimbleneedle.ca/", screen: "needle-site",
   },
   {
-    slug: "elysian-wellness",
-    title: "Elysian Wellness",
-    category: "Healthcare",
-    filterCategory: "Web Design",
-    tagline: "Physiotherapy and wellness clinic website with service booking",
-    description:
-      "A professional healthcare website for a physiotherapy and wellness clinic, featuring service descriptions, practitioner profiles, and an integrated booking system.",
-    challenge:
-      "The clinic needed a modern website that would establish credibility, clearly communicate their range of services, and enable patients to book appointments online.",
-    solution:
-      "We built a clean, accessible WordPress site with detailed service pages, practitioner bios, patient resources, and a HIPAA-aware booking integration. The design emphasizes trust and professionalism while maintaining warmth.",
-    results: [
-      "Online bookings grew to represent 55% of all appointments",
-      "New patient inquiries increased by 200%",
-      "Site load time under 2 seconds on mobile",
+    slug: "syndicate-ai", title: "SyndicateAI", type: ["ai", "apps"], service: "ai-implementation",
+    discipline: "Sports analytics, data modelling",
+    headline: "A closer read on game day.",
+    description: "A football analytics platform that brings incoming data, statistical models and player comparisons into one dashboard.",
+    problem: "Football data changes at different speeds. A season average, an injury update and a current game condition need to be shown together without losing the distinction between them.",
+    decisions: [
+      ["Separate collection from analysis", "We split the system in two: data agents collect updates, and a calculation layer handles statistical comparisons and projections. That lets us update an input without rewriting the dashboard."],
+      ["Show what the model means", "A player view gives the projection context through historical performance and game conditions. A projection is an estimate, and the interface needs to leave room for uncertainty."],
     ],
-    techStack: ["WordPress", "PHP", "JavaScript", "Booking API"],
-    features: [
-      "Detailed service and treatment pages",
-      "Practitioner profiles and credentials",
-      "Integrated appointment booking",
-      "Patient resource center",
-      "Insurance information section",
-      "WCAG 2.1 AA accessible design",
-    ],
-    gradient: "from-cyan-600 to-blue-700",
+    tools: ["Python", "FastAPI", "PostgreSQL", "Next.js"],
+    cover: "football", alt: "Studio illustration of a stitched football", study: true,
   },
   {
-    slug: "highties-pos",
-    title: "HightiesPOS",
-    category: "Custom App",
-    filterCategory: "App Development",
-    tagline: "Custom Flutter/Dart POS system with barcode scanning",
-    description:
-      "A custom-built point-of-sale system for cannabis retail, featuring barcode scanning, inventory management, compliance tracking, and real-time reporting.",
-    challenge:
-      "The dispensary needed a purpose-built POS that could handle cannabis-specific compliance requirements while being fast and intuitive for frontline staff.",
-    solution:
-      "We developed a cross-platform POS application using Flutter and Dart, with barcode scanning, real-time inventory updates, compliance-ready receipt generation, and integration with the e-commerce backend.",
-    results: [
-      "Transaction processing time reduced by 60%",
-      "Zero compliance violations since implementation",
-      "Staff training time reduced to under 30 minutes",
+    slug: "highties-pos", title: "High Ties POS", type: ["apps", "commerce"], service: "app-development",
+    discipline: "Retail app, inventory, integrations",
+    headline: "The checkout behind the storefront.",
+    description: "A Flutter point-of-sale application for scanning items, taking payment and tracking inventory across stores.",
+    problem: "A sale involves more than a payment. The cashier needs the right product, the right store and a reliable record of the stock change.",
+    decisions: [
+      ["Work from a scan", "A scanned barcode identifies a product and adds it to the current transaction. The checkout surface keeps quantities, totals and the next action in view."],
+      ["Give each role the right view", "Store staff work with the current sale. Managers can review inventory and daily reporting. Both views use the same underlying transaction record."],
     ],
-    techStack: ["Flutter", "Dart", "Firebase", "REST APIs", "SQLite"],
-    features: [
-      "Real-time barcode scanning",
-      "Cannabis compliance tracking",
-      "Multi-location inventory sync",
-      "Staff permissions and audit logs",
-      "Receipt generation and printing",
-      "Daily sales reporting dashboard",
-    ],
-    gradient: "from-green-600 to-emerald-700",
+    tools: ["Flutter", "Dart", "REST APIs", "SQLite"],
+    cover: "point-of-sale", alt: "A 3D model of a payment terminal and a High Ties card",
+    experiment: { href: "/lab/product-viewer?model=31", title: "Rotate the terminal", text: "Explore the checkout hardware model from our High Ties product library." },
   },
   {
-    slug: "eventzy",
-    title: "Eventzy",
-    category: "App Development",
-    filterCategory: "App Development",
-    tagline: "Full-featured event management platform with auth and booking",
-    description:
-      "A comprehensive event management platform with user authentication, event creation, ticket booking, and attendee management.",
-    challenge:
-      "The client needed a modern event platform that could handle the full lifecycle from event creation to ticket sales to check-in.",
-    solution:
-      "We built a full-stack event management app with secure authentication, event CRUD, payment processing, QR-code check-in, and organizer dashboards.",
-    results: [
-      "Successfully managed 100+ events in first year",
-      "Processed $200K+ in ticket sales",
-      "95% user satisfaction rating",
+    slug: "spec-bot", title: "Spec-Bot", type: ["ai", "apps"], service: "ai-implementation",
+    discipline: "AI workflow, developer tools",
+    headline: "A conversation that becomes a build plan.",
+    description: "A guided AI workspace that turns product requirements into a design outline and an ordered task list.",
+    problem: "A feature request can sound complete until someone asks who can edit it, what happens offline or how a team will decide it works. A single long prompt tends to hide those gaps.",
+    decisions: [
+      ["Divide the conversation into decisions", "We structured the tool to gather requirements first. It uses the approved requirements to draft a design, then translates the design into individual tasks."],
+      ["Make an assumption testable", "For a booking change, a developer needs a cutoff, an owner and a test for someone arriving too late. Without those choices, a polished task list can send two people in different directions."],
+      ["Keep the author in charge", "A review point between stages lets the author correct assumptions while they are still easy to change. Each draft remains available as a reference for the next one."],
     ],
-    techStack: ["React", "Node.js", "PostgreSQL", "Stripe", "AWS"],
-    features: [
-      "Event creation and management dashboard",
-      "Secure ticket purchasing and payment processing",
-      "QR code-based event check-in",
-      "Attendee management and communication",
-      "Analytics and sales reporting",
-      "Mobile-responsive design",
-    ],
-    gradient: "from-violet-600 to-indigo-700",
+    tools: ["LangGraph", "Python", "Next.js", "PostgreSQL"],
+    experiment: { href: "/lab/brief-builder", title: "Triage a bilingual inbox", text: "Extract intent from messy English and French messages, resolve missing rules and approve the reply and staff handoff—the review gate Spec-Bot is built around." },
+    cover: "brief", alt: "Studio illustration of a stack of specification sheets", study: true,
   },
   {
-    slug: "cashme",
-    title: "CashMe",
-    category: "App Development",
-    filterCategory: "App Development",
-    tagline: "Business cash income tracking application",
-    description:
-      "A mobile application for small businesses to track cash income, generate reports, and maintain financial records for tax purposes.",
-    challenge:
-      "Small business owners who deal primarily in cash needed a simple, fast way to log income and generate reports for their accountants.",
-    solution:
-      "We built a streamlined mobile app with quick-entry cash logging, categorization, daily/weekly/monthly summaries, and PDF report export.",
-    results: [
-      "Used by 500+ small business owners",
-      "Average of 30 seconds to log a transaction",
-      "Tax-season report generation saves hours of manual work",
+    slug: "darksec", title: "DarkSec", type: ["ai"], service: "ai-implementation",
+    discipline: "AI curation, news platform",
+    headline: "A single story from a crowded news feed.",
+    description: "A technology briefing tool that collects articles, groups repeated coverage and prepares summaries for individual readers.",
+    problem: "Several publications can cover the same development in different words. For a busy reader, a longer feed makes the genuinely new information harder to spot.",
+    decisions: [
+      ["Group related reporting", "We built the pipeline to ingest multiple sources and check for overlapping stories. Related coverage can share a place in the feed instead of competing for attention."],
+      ["Keep a way back to the source", "A summary gives the reader a fast first pass. Original reporting stays accessible when the reader needs more context or wants to check the interpretation."],
     ],
-    techStack: ["React Native", "Node.js", "MongoDB", "PDF Generation"],
-    features: [
-      "Quick one-tap income logging",
-      "Category-based transaction organization",
-      "Daily, weekly, and monthly summaries",
-      "PDF report generation for accountants",
-      "Data backup and cloud sync",
-      "Multi-business support",
-    ],
-    gradient: "from-emerald-700 to-green-800",
+    tools: ["LangGraph", "FastAPI", "Supabase"],
+    cover: "press", alt: "Studio illustration of a folded news edition", study: true,
   },
   {
-    slug: "dollar-tracker",
-    title: "DollarTracker",
-    category: "Finance App",
-    filterCategory: "App Development",
-    tagline: "Personal finance management with daily budget tracking",
-    description:
-      "A personal finance application that helps users set daily budgets, track spending, and visualize their financial habits over time.",
-    challenge:
-      "Most budgeting apps are overly complex. Users wanted a simple tool focused on daily spending limits and visual progress tracking.",
-    solution:
-      "We designed a minimal, intuitive app centered around a daily budget concept with visual indicators, spending streaks, and simple categorization.",
-    results: [
-      "4.5 star average rating in app store",
-      "Users report 20% average reduction in discretionary spending",
-      "85% monthly retention rate",
+    slug: "eventzy", title: "Eventzy", type: ["apps"], service: "app-development",
+    discipline: "Events, registration, ticketing",
+    headline: "One event, two very different views.",
+    description: "An event platform that brings publishing, ticket booking and attendee management together.",
+    problem: "The organizer needs to manage capacity and guest lists. The guest needs a date, a place and a straightforward way to reserve a spot.",
+    decisions: [
+      ["Connect tickets to the event", "An organizer creates an event and its ticket options. Guests browse the listing and complete the purchase in a connected checkout."],
+      ["Carry the booking forward", "The resulting registration gives the guest a confirmation and the organizer an attendee record for check-in."],
     ],
-    techStack: ["React Native", "TypeScript", "SQLite", "Chart.js"],
-    features: [
-      "Daily budget setting and tracking",
-      "Visual spending progress indicators",
-      "Category-based expense tracking",
-      "Spending streak gamification",
-      "Monthly and yearly trend charts",
-      "Offline-first with cloud backup",
+    tools: ["React", "Node.js", "PostgreSQL", "Stripe"],
+    cover: "ticket", alt: "Studio illustration of two perforated admission tickets", study: true,
+  },
+  {
+    slug: "cashme", title: "CashMe", type: ["apps"], service: "app-development",
+    discipline: "Mobile app, business reporting",
+    headline: "A record while the sale is still fresh.",
+    description: "A mobile income log for businesses that accept cash and need a clearer end-of-day record.",
+    problem: "A cash payment can happen away from a desk. Reconstructing a day from receipts and notes leaves room for details to get lost.",
+    decisions: [
+      ["Make entry the first action", "The app opens around recording an amount and a category. A business owner can add the context while the transaction is still recent."],
+      ["Turn entries into a handoff", "A reporting view groups the entries by period. A PDF export gives the business a portable summary to share with its bookkeeper."],
     ],
-    gradient: "from-blue-700 to-indigo-800",
+    tools: ["React Native", "Node.js", "MongoDB"],
+    cover: "cash", alt: "Studio illustration of a stack of gold coins", study: true,
+  },
+  {
+    slug: "dollar-tracker", title: "DollarTracker", type: ["apps"], service: "app-development",
+    discipline: "Mobile app, personal finance",
+    headline: "A monthly budget you can use today.",
+    description: "A personal finance app that translates spending and budget goals into a daily view.",
+    problem: "A monthly balance is a poor answer to a daily question. How does a purchase today affect what’s available for the rest of the month?",
+    decisions: [
+      ["Make the day the starting point", "The app turns the remaining budget into a daily amount. Recording an expense updates that figure alongside the longer-term view."],
+      ["Keep a visible history", "Categorized entries and charts show how spending changes through the month. Local storage keeps the log available away from a connection."],
+    ],
+    tools: ["React Native", "TypeScript", "SQLite"],
+    cover: "balance", alt: "Studio illustration of rising columns and a coin", study: true,
   },
 ];
 
-export const filterCategories = [
-  "All",
-  "Web Design",
-  "AI & Automation",
-  "E-commerce",
-  "App Development",
-];
-
-export function getProjectBySlug(slug: string): ProjectData | undefined {
-  return projects.find((p) => p.slug === slug);
+export function projectFor(slug: string) {
+  return projects.find(project => project.slug === slug);
 }

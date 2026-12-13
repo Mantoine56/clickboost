@@ -1,198 +1,108 @@
-export function getOrganizationSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "ClickBoost",
-    url: "https://clickboost.ca",
-    logo: "https://clickboost.ca/logo.png",
-    description:
-      "Modern web development, SEO, AI implementation, and app development agency serving businesses across Canada and the United States.",
-    foundingDate: "2020",
-    areaServed: [
-      { "@type": "Country", name: "Canada" },
-      { "@type": "Country", name: "United States" },
-    ],
-    sameAs: [],
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "sales",
-      email: "antoine@clickboost.ca",
-      telephone: "+1-613-894-4632",
-      availableLanguage: ["English", "French"],
+import { contact, origin, serviceLinks } from "./site";
+
+export const siteUpdated = "2026-12-13";
+
+const areaServed = [
+  ...["Ottawa", "Toronto", "Montreal", "Vancouver", "Calgary"].map(name => ({ "@type": "City", name })),
+  ...["Canada", "United States"].map(name => ({ "@type": "Country", name })),
+];
+const knowsAbout = [
+  "Web design", "Web development", "Next.js", "Technical SEO", "Local SEO",
+  "Conversion rate optimization", "Shopify development", "WordPress development",
+  "Web and mobile app development", "AI workflow implementation",
+  "Bilingual English-French business software", "Interactive 3D web configurators",
+];
+const provider = { "@id": origin + "/#organization" };
+const publisher = {
+  ...provider, "@type": "Organization", name: "ClickBoost", url: origin,
+  slogan: "Make every click count.",
+  logo: { "@type": "ImageObject", url: origin + "/logo.png", width: 512, height: 512 },
+};
+
+export const businessSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      ...publisher, foundingDate: "2020", areaServed, knowsAbout, knowsLanguage: ["en-CA", "fr-CA"],
+      contactPoint: {
+        "@type": "ContactPoint", contactType: "sales", email: contact.email,
+        telephone: contact.tel, availableLanguage: ["English", "French"],
+      },
     },
-    service: [
-      {
-        "@type": "Service",
-        name: "Web Development",
-        description:
-          "Custom websites and web applications built with modern technologies.",
+    {
+      "@type": "ProfessionalService", "@id": origin + "/#studio", parentOrganization: provider,
+      name: "ClickBoost", url: origin, email: contact.email, telephone: contact.tel,
+      image: origin + "/opengraph-image", areaServed, knowsAbout, knowsLanguage: ["en-CA", "fr-CA"],
+      address: { "@type": "PostalAddress", addressLocality: "Ottawa", addressRegion: "ON", addressCountry: "CA" },
+      geo: { "@type": "GeoCoordinates", latitude: 45.4215, longitude: -75.6972 },
+      description: "Independent Ottawa digital studio specializing in websites, technical and local SEO, Shopify and WordPress, custom apps, and practical AI workflows for Canadian and US businesses.",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog", name: "Digital services",
+        itemListElement: [...serviceLinks.map(({ slug, name }) => ({ path: "/services/" + slug, name })),
+          { path: "/search-review", name: "Search & Conversion Review" }].map(({ name, path }) => ({
+            "@type": "Offer", itemOffered: { "@type": "Service", name, url: origin + path },
+          })),
       },
-      {
-        "@type": "Service",
-        name: "SEO",
-        description:
-          "Search engine optimization strategies for local and national visibility.",
-      },
-      {
-        "@type": "Service",
-        name: "AI Implementation",
-        description:
-          "Custom AI agents, workflow automation, and AI business tools.",
-      },
-      {
-        "@type": "Service",
-        name: "App Development",
-        description:
-          "Mobile apps, SaaS platforms, and custom business applications.",
-      },
-    ],
+    },
+    { "@type": "WebSite", name: "ClickBoost", url: origin, publisher: provider, inLanguage: "en-CA" },
+  ],
+};
+
+export function serviceSchema(name: string, description: string, path: string, city?: string, audience?: string) {
+  return {
+    "@context": "https://schema.org", "@type": "Service", name, serviceType: name, description, provider,
+    url: origin + path, inLanguage: "en-CA",
+    areaServed: city ? { "@type": "City", name: city } : areaServed,
+    ...(audience ? { audience: { "@type": "BusinessAudience", audienceType: audience } } : {}),
   };
 }
 
-export function getLocalBusinessSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "ClickBoost",
-    url: "https://clickboost.ca",
-    description:
-      "Web development, SEO, AI implementation, and app development agency.",
-    priceRange: "$$",
-    email: "antoine@clickboost.ca",
-    telephone: "+1-613-894-4632",
-    areaServed: [
-      { "@type": "Country", name: "Canada" },
-      { "@type": "Country", name: "United States" },
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Digital Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: "Web Development" },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: "SEO" },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: "AI Implementation" },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: "App Development" },
-        },
-      ],
-    },
-  };
-}
-
-export function getBreadcrumbSchema(
-  items: { name: string; url: string }[]
+export function itemListSchema(
+  name: string,
+  path: string,
+  items: readonly { name: string; path: string; description?: string }[],
 ) {
   return {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
+    "@type": "ItemList",
+    name,
+    url: origin + path,
+    numberOfItems: items.length,
     itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: item.url,
+      url: origin + item.path,
+      ...(item.description ? { description: item.description } : {}),
     })),
   };
 }
 
-export function getArticleSchema(post: {
-  title: string;
-  description: string;
-  slug: string;
-  publishDate: string;
-  author: string;
-}) {
+export function faqSchema(questions: readonly (readonly [string, string])[]) {
   return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.description,
-    author: { "@type": "Organization", name: post.author },
-    publisher: {
-      "@type": "Organization",
-      name: "ClickBoost",
-      url: "https://clickboost.ca",
-    },
-    datePublished: post.publishDate,
-    mainEntityOfPage: `https://clickboost.ca/blog/${post.slug}`,
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: questions.map(([name, text]) => ({
+      "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text },
+    })),
   };
 }
 
-export function getBlogPostingSchema(post: {
-  title: string;
-  description: string;
-  slug: string;
-  publishDate: string;
-  author: string;
-}) {
+export function postSchema(post: { title: string; excerpt: string; slug: string; publishDate: string; topic?: string }) {
+  const url = origin + "/blog/" + post.slug;
   return {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    author: { "@type": "Organization", name: post.author },
-    publisher: {
-      "@type": "Organization",
-      name: "ClickBoost",
-      url: "https://clickboost.ca",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://clickboost.ca/logo.png",
-      },
-    },
-    datePublished: post.publishDate,
-    dateModified: post.publishDate,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `https://clickboost.ca/blog/${post.slug}`,
-    },
-    image: `https://clickboost.ca/blog/${post.slug}/opengraph-image`,
+    "@context": "https://schema.org", "@type": "BlogPosting",
+    headline: post.title, description: post.excerpt, author: publisher, publisher,
+    datePublished: post.publishDate, dateModified: post.publishDate, inLanguage: "en-CA",
+    ...(post.topic ? { articleSection: post.topic } : {}),
+    mainEntityOfPage: { "@type": "WebPage", "@id": url }, image: url + "/opengraph-image",
   };
 }
 
-export function getServiceSchema(service: {
-  name: string;
-  description: string;
-  slug: string;
-}) {
+export function breadcrumbSchema(items: [string, string][]) {
   return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.name,
-    description: service.description,
-    provider: {
-      "@type": "Organization",
-      name: "ClickBoost",
-      url: "https://clickboost.ca",
-    },
-    url: `https://clickboost.ca/services/${service.slug}`,
-    areaServed: [
-      { "@type": "Country", name: "Canada" },
-      { "@type": "Country", name: "United States" },
-    ],
-  };
-}
-
-export function getFAQSchema(faqs: { question: string; answer: string }[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [["Home", "/"], ...items].map(([name, path], i) => ({
+      "@type": "ListItem", position: i + 1, name, item: origin + path,
     })),
   };
 }

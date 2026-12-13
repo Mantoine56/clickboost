@@ -1,0 +1,89 @@
+.modes, .lights, .collections, .dock, .play, .save, .modes button, .lights button, .dock button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modes, .lights, .collections { gap: 6px; flex-wrap: wrap; justify-content: flex-start; min-width: 0; }
+.modes {
+  background: #e9e8e4;
+  padding: 5px;
+  border-radius: 30px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 22px;
+  gap: 2px;
+}
+.modes button, .lights button, .collections button, .play, .save {
+  min-height: 44px;
+  border-radius: 26px;
+  font-weight: 550;
+  font-size: .96rem;
+  line-height: 1.25;
+  gap: 9px;
+  padding: 9px 17px;
+}
+.modes button { flex: 1 1 auto; }
+.modes button:hover, .collections button:hover { color: var(--blue); }
+.modes button[aria-pressed=true], .play { background: var(--ink); color: var(--paper); }
+/* Leave room for the floating controls even on short phone screens. */
+.surface[data-player] { background-image: none; }
+.surface[data-player] canvas { height: calc(100% - 58px); }
+.dock, .save {
+  position: absolute;
+  padding: 4px;
+  border-radius: 30px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 12px #14152619;
+}
+.dock { bottom: 14px; left: 50%; transform: translateX(-50%); }
+.dock button { width: 44px; height: 44px; border-radius: 50%; }
+.dock button:focus-visible { outline-offset: -3px; }
+.dock button:hover { background: var(--tint); color: var(--blue); }
+.dock button[aria-pressed=true], .save:hover, .play:hover { background: var(--blue); color: white; }
+.save { top: 14px; right: 14px; padding-inline: 15px; font-size: .9rem; }
+.lights button { border: 1px solid var(--rule); padding-inline: 12px 15px; }
+.lights span { width: 23px; height: 23px; border-radius: 50%; box-shadow: inset 0 0 0 1px #0002; }
+.lights button:is(:hover,[aria-pressed=true]) { border-color: var(--blue); color: var(--blue); }
+.lights button[aria-pressed=true] span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.lights button, .collections button { scroll-margin-top: calc(var(--stage-height, 0px) + 30px); }
+.collections { border-bottom: 1px solid var(--rule); }
+.collections button { border-radius: 0; border-bottom: 2px solid transparent; }
+.collections button[aria-pressed=true] { color: var(--blue); border-color: currentColor; }
+.reelIntro { display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.reel .reelIntro { padding-block: 20px; }
+.reelIntro p { color: var(--quiet); max-width: 43em; }
+.reelIntro p:first-child { flex: 1 1 22em; }
+.reelIntro h2 { font-size: clamp(2rem,3.2vw,3.25rem); }
+.films { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(12px,2vw,26px); margin-inline: auto; }
+.films[data-ratio="1 / 1"] { max-width: 1060px; }
+.films[data-ratio="9 / 16"] { max-width: 700px; }
+.films video { width: 100%; border-radius: var(--radius); background: #10382f; }
+.films figcaption { color: var(--quiet); margin-top: 12px; font-size: .96rem; }
+.films strong { display: block; color: var(--ink); font-size: 1.1rem; margin-bottom: 3px; }
+.strip {
+  margin-top: clamp(24px,4vw,66px);
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.35fr);
+  align-items: center;
+  gap: clamp(24px,5vw,80px);
+}
+.strip .reelIntro { display: grid; justify-items: start; }
+.strip .films { width: 100%; }
+@media (max-width: 740px) {
+  .strip, .films[data-ratio="16 / 9"] { grid-template-columns: minmax(0,1fr); }
+  .collections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .collections button { padding-inline: 5px; }
+  .modes { width: 100%; }
+  .modes button, .lights button { font-size: .9rem; gap: 6px; padding-inline: 8px; }
+  .lights { justify-content: center; }
+  .lights span { width: 18px; height: 18px; }
+  .dock { bottom: 8px; }
+  .save { top: 9px; right: 9px; width: 44px; }
+  .save span { display: none; }
+}
+@container page (max-width: 25em) {
+  .modes svg { display: none; }
+  .lights button { flex-direction: column; flex: 1 1 0; border-radius: 13px; padding: 10px 3px; }
+  .lights button[aria-pressed=true] { border-color: var(--rule); }
+}

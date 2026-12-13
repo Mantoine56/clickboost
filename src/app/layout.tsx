@@ -1,89 +1,39 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
-import { ThemeProvider } from "@/components/providers/theme-provider";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { StudioSession, SubmissionUpdates } from "@/components/studio-session";
+import { publicPaths } from "@/lib/paths";
+import { isPreview } from "@/lib/deployment";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { JsonLd } from "@/components/json-ld";
-import {
-  getOrganizationSchema,
-  getLocalBusinessSchema,
-} from "@/lib/structured-data";
+import { businessSchema } from "@/lib/structured-data";
+import { origin } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
+const sans = localFont({ src: "./fonts/sans.woff2", weight: "100 1000", variable: "--sans", display: "swap" });
+const italic = localFont({ src: "./fonts/italic.woff2", weight: "450", style: "italic", variable: "--italic", display: "swap", adjustFontFallback: "Times New Roman" });
+const note = localFont({ src: "./fonts/note.woff2", weight: "515", variable: "--note", display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  title: {
-    default: "ClickBoost — We Build What Others Can't",
-    template: "%s | ClickBoost",
-  },
-  description:
-    "Modern web development, SEO, AI implementation, and app development agency. Custom websites, AI agents, and digital growth strategies for businesses ready to scale.",
-  keywords: [
-    "web development",
-    "SEO",
-    "AI implementation",
-    "app development",
-    "Next.js",
-    "React",
-    "WordPress",
-    "Shopify",
-    "AI agents",
-    "digital marketing",
-  ],
+  metadataBase: new URL(origin),
+  title: "ClickBoost | Ottawa Web Design, SEO, Apps & AI",
+  description: "Independent digital studio in Ottawa. We design websites, build apps, improve search visibility and put AI to work for Canadian and US businesses.",
   authors: [{ name: "ClickBoost" }],
   creator: "ClickBoost",
-  metadataBase: new URL("https://clickboost.ca"),
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_CA",
-    siteName: "ClickBoost",
-    title: {
-      default: "ClickBoost — We Build What Others Can't",
-      template: "%s | ClickBoost",
-    },
-    description:
-      "Modern web development, SEO, AI implementation, and app development agency.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#faf9f6" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <JsonLd data={getOrganizationSchema()} />
-        <JsonLd data={getLocalBusinessSchema()} />
-        <ThemeProvider>
+    <html lang="en-CA" data-scroll-behavior="smooth" className={`${sans.variable} ${italic.variable} ${note.variable}`}>
+      <body id="top">
+        <JsonLd data={businessSchema} />
+        <StudioSession paths={publicPaths} analytics={Boolean(process.env.VERCEL) && !isPreview()}>
           <Header />
-          <main id="main-content">{children}</main>
+          <main id="main-content" tabIndex={-1}><SubmissionUpdates/>{children}</main>
           <Footer />
-        </ThemeProvider>
-        {/* Vercel Web Analytics — auto-tracks page views */}
-        <Analytics />
+        </StudioSession>
       </body>
     </html>
   );

@@ -1,169 +1,82 @@
-import { NextRequest, NextResponse } from "next/server";
+import { createHash } from "node:crypto";
+import { contactIssues, readContact, type Issues } from "@/lib/contact";
+import { submitMail } from "@/lib/mail";
+import { briefReference, publicSource } from "@/lib/paths";
+import { issueReceipt, receiptPage } from "@/lib/receipt";
+import { readBody } from "@/lib/request-body";
+import { isPreview } from "@/lib/deployment";
 
 export const runtime = "nodejs";
 
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_REQUESTS = 5;
-const ipRequestTracker = new Map<string, { count: number; start: number }>();
+const submissions = new Map<string, { count: number; until: number }>();
+const limit = 5;
+const windowMs = 60_000;
 
-interface ContactPayload {
-  name: string;
-  email: string;
-  phone: string;
-  company: string;
-  service: string;
-  budget: string;
-  message: string;
-  website: string;
-}
-
-function toTrimmedString(value: unknown): string {
-  return typeof value === "string" ? value.trim() : "";
-}
-
-function parsePayload(input: unknown): ContactPayload | null {
-  if (!input || typeof input !== "object") return null;
-  const data = input as Record<string, unknown>;
-
-  return {
-    name: toTrimmedString(data.name),
-    email: toTrimmedString(data.email).toLowerCase(),
-    phone: toTrimmedString(data.phone),
-    company: toTrimmedString(data.company),
-    service: toTrimmedString(data.service),
-    budget: toTrimmedString(data.budget),
-    message: toTrimmedString(data.message),
-    website: toTrimmedString(data.website),
-  };
-}
-
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function isRateLimited(ip: string): boolean {
+function limited(request: Request) {
+  const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  const hash = createHash("sha256").update(ip).digest("hex");
   const now = Date.now();
-  const existing = ipRequestTracker.get(ip);
+  const entry = submissions.get(hash);
+  if (entry && entry.until > now) return ++entry.count > limit;
+  // Per-instance backstop. The trusted ingress must replace client IP headers.
+  if (submissions.size >= 5000) {
+    for (const [key, value] of submissions) if (value.until <= now) submissions.delete(key);
+    if (submissions.size >= 5000) return true;
+  }
+  submissions.set(hash, { count: 1, until: now + windowMs });
+  return false;
+}
 
-  if (!existing || now - existing.start > RATE_LIMIT_WINDOW_MS) {
-    ipRequestTracker.set(ip, { count: 1, start: now });
-    return false;
+export function GET(request: Request) {
+  return receiptPage(request);
+}
+
+export async function POST(request: Request) {
+  const type = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+  const native = type === "application/x-www-form-urlencoded";
+  const preview = isPreview();
+  let destination = "/contact";
+  function respond(status: number, message: string, errors?: Issues, outcome?: string) {
+    const headers = { "Cache-Control": "no-store", ...(status === 429 ? { "Retry-After": "60" } : {}) };
+    if (native) {
+      const url = new URL(destination, request.url);
+      url.searchParams.set("status", "failed");
+      return new Response(null, { status: 303, headers: { ...headers, Location: url.pathname + url.search + url.hash } });
+    }
+    return Response.json({ message, errors, preview, outcome }, { status, headers });
   }
 
-  existing.count += 1;
-  ipRequestTracker.set(ip, existing);
+  if (type !== "application/json" && !native) return respond(415, "Unsupported form format.");
+  if (request.headers.get("sec-fetch-site") === "cross-site") return respond(403, "Please use the form on our website.");
+  if (limited(request)) return respond(429, "Too many attempts. Please wait a minute and try again.");
 
-  return existing.count > RATE_LIMIT_MAX_REQUESTS;
-}
-
-function getClientIp(request: NextRequest): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
-
-  return request.headers.get("x-real-ip") ?? "unknown";
-}
-
-export async function POST(request: NextRequest) {
+  const parsed = await readBody(request, 48_000);
+  if (parsed.status === 413) return respond(413, "Please shorten your message.");
+  if (parsed.status !== 200) return respond(400, "Incomplete form.");
+  let input: Record<string, unknown>;
   try {
-    const clientIp = getClientIp(request);
-    if (isRateLimited(clientIp)) {
-      return NextResponse.json(
-        { message: "Too many submissions. Please wait a minute and try again." },
-        { status: 429 }
-      );
-    }
-
-    const payload = parsePayload(await request.json());
-    if (!payload) {
-      return NextResponse.json(
-        { message: "Invalid request payload." },
-        { status: 400 }
-      );
-    }
-
-    // Honeypot: quietly accept bot submissions so bots don't adapt quickly.
-    if (payload.website) {
-      return NextResponse.json({ message: "Message sent successfully." });
-    }
-
-    if (!payload.name || !payload.email || !payload.service || !payload.message) {
-      return NextResponse.json(
-        { message: "Please fill out all required fields." },
-        { status: 400 }
-      );
-    }
-
-    if (!isValidEmail(payload.email)) {
-      return NextResponse.json(
-        { message: "Please provide a valid email address." },
-        { status: 400 }
-      );
-    }
-
-    if (payload.message.length < 10) {
-      return NextResponse.json(
-        { message: "Please provide a bit more detail in your message." },
-        { status: 400 }
-      );
-    }
-
-    const resendApiKey =
-      process.env.RESEND_API_KEY ?? process.env.resend_api_key;
-    if (!resendApiKey) {
-      return NextResponse.json(
-        { message: "Email service is not configured on the server." },
-        { status: 500 }
-      );
-    }
-
-    const fromEmail =
-      process.env.RESEND_FROM_EMAIL ?? "ClickBoost <antoine@clickboost.ca>";
-    const toEmail = process.env.CONTACT_TO_EMAIL ?? "antoine@clickboost.ca";
-
-    const text = [
-      "New contact form submission",
-      "",
-      `Name: ${payload.name}`,
-      `Email: ${payload.email}`,
-      `Phone: ${payload.phone || "Not provided"}`,
-      `Company: ${payload.company || "Not provided"}`,
-      `Service Interest: ${payload.service}`,
-      `Budget: ${payload.budget || "Not provided"}`,
-      "",
-      "Message:",
-      payload.message,
-    ].join("\n");
-
-    const resendResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: payload.email,
-        subject: `New Contact Form Submission: ${payload.name}`,
-        text,
-      }),
-    });
-
-    if (!resendResponse.ok) {
-      const resendError = await resendResponse.text();
-      console.error("Resend API error:", resendError);
-      return NextResponse.json(
-        { message: "Message could not be sent right now. Please try again soon." },
-        { status: 502 }
-      );
-    }
-
-    return NextResponse.json({ message: "Thanks, your message has been sent." });
-  } catch (error) {
-    console.error("Contact form submit error:", error);
-    return NextResponse.json(
-      { message: "Unexpected server error. Please try again." },
-      { status: 500 }
-    );
+    input = native ? Object.fromEntries(new URLSearchParams(parsed.body)) : JSON.parse(parsed.body);
+    if (!input || typeof input !== "object" || Array.isArray(input)) return respond(400, "Incomplete form.");
+  } catch {
+    return respond(400, "We couldn’t read this form. Please try again.");
   }
+
+  const data = readContact(input);
+  const review = data.service === "search-review";
+  const journal = data.service === "journal";
+  if (review) destination += "?service=search-review";
+  if (journal) destination = "/blog?updates=1#updates";
+  // Keep the legacy honeypot separate from the legitimate public URL field.
+  if (input.website) return respond(200, "Please check your answers.", undefined, "ignored");
+  const errors = contactIssues(data);
+  if (Object.keys(errors).length) return respond(400, "Check the highlighted fields.", errors);
+
+  const reference = journal ? undefined : briefReference(input.reference);
+  const source = journal ? "/blog" : publicSource(input.source) ?? reference?.path ?? "/contact";
+  const result = preview ? "preview" : await submitMail(data, input.requestId, source, reference?.label);
+  const unavailable = "We couldn’t send your request. Please try again or email us directly.";
+  if (result === "unconfigured") return respond(503, unavailable);
+  if (result === "failed") return respond(502, unavailable);
+  if (native) return issueReceipt(request, preview ? "preview" : journal ? "journal" : review ? "review" : "project");
+  return respond(200, preview ? "Preview only. No email was sent." : "Thanks. We’ve received your request.", undefined, result);
 }

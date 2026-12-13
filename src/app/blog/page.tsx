@@ -1,13 +1,58 @@
-import type { Metadata } from "next";
-import { BlogListingContent } from "@/components/sections/blog-listing-content";
+import { randomUUID } from "node:crypto";
+import Link from "next/link";
+import { articles, articleTopics } from "@/lib/blog-data";
+import { Breadcrumbs, Intro, NextStep, Action } from "@/components/shared";
+import { JournalRows } from "@/components/journal";
+import { InquiryForm } from "@/components/inquiry-form";
+import { JsonLd } from "@/components/json-ld";
+import { origin, pageMeta } from "@/lib/site";
+import { isPreview } from "@/lib/deployment";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description:
-    "Expert insights on web development, SEO, AI implementation, and digital growth strategies. Actionable advice to help your business thrive online.",
-  alternates: { canonical: "/blog" },
+export const metadata = {
+  ...pageMeta("/blog", "Studio journal — web design, SEO & AI", "Practical advice from the ClickBoost team in Ottawa on choosing an agency, building a website, improving local SEO and using AI responsibly."),
+  alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/feed.xml" } },
 };
 
-export default function BlogPage() {
-  return <BlogListingContent />;
+type Props = { searchParams: Promise<{ topic?: string; status?: string }> };
+
+export default async function Journal({ searchParams }: Props) {
+  const { topic, status } = await searchParams;
+  const active = typeof topic === "string" && Object.hasOwn(articleTopics, topic) ? topic as keyof typeof articleTopics : null;
+  const posts = active ? articles.filter(p => p.topic === active) : articles;
+  return (
+    <>
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "Blog", name: "ClickBoost Studio Journal", url: origin + "/blog",
+        blogPost: posts.map(p => ({ "@type":"BlogPosting", headline:p.title, url:origin + "/blog/" + p.slug, datePublished:p.publishDate })),
+      }}/>
+      <Breadcrumbs items={[["Journal","/blog"]]}/>
+      <Intro label="Ideas & guides" title={<>Studio <em>journal.</em></>}>
+        <p>Field notes for people making decisions about websites, search and software. Start with a question you’re facing.</p>
+      </Intro>
+      <section className="wrap journal-index">
+        <nav aria-label="Filter articles" className="filters">
+          <Link href="/blog" scroll={false} aria-current={!active ? "page" : undefined}>All articles</Link>
+          {Object.entries(articleTopics).map(([key, label]) => (
+            <Link href={"/blog?topic=" + key} key={key} scroll={false} aria-current={active === key ? "page" : undefined}>{label}</Link>
+          ))}
+        </nav>
+        <h2 className="sr-only" aria-live="polite">{posts.length} {active && articleTopics[active]} {posts.length === 1 ? "article" : "articles"}</h2>
+        <JournalRows posts={posts}/>
+        <div className="journal-extra">
+          <Action href="/compare" kind="link">Browse comparison guides</Action>
+          <a className="text-link" href="/blog/feed.xml">RSS feed</a>
+        </div>
+      </section>
+      <section id="updates" className="updates">
+        <div className="wrap split section">
+          <div>
+            <h2>Journal <em>updates.</em></h2>
+            <p>New guides by email—only when we publish something worth reading. Opt out anytime. <Link href="/privacy" className="text-link">Privacy policy</Link></p>
+          </div>
+          <InquiryForm initialService="journal" failed={status === "failed"} requestId={randomUUID()} preview={isPreview()}/>
+        </div>
+      </section>
+      <NextStep/>
+    </>
+  );
 }

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 360" fill="none" stroke="#1c39b2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<title>Dolomite Silver Taycan 4S, illustrated side view, gold 20-inch winter wheels</title>
+<defs>
+<linearGradient id="paint" x2="0" y2="1">
+ <stop stop-color="#f8faff"/><stop offset=".35" stop-color="#d7e1ff"/><stop offset=".49" stop-color="#fff"/>
+ <stop offset=".68" stop-color="#f4f7ff"/><stop offset=".85" stop-color="#d4dcfa"/><stop offset=".92" stop-color="#fbfcff"/><stop offset="1" stop-color="#c5d4fb"/>
+</linearGradient>
+<linearGradient id="glass" x2="1" y2=".8"><stop stop-color="#c8d7ff"/><stop offset="1" stop-color="#f8faff"/></linearGradient>
+<g id="wheel">
+     <circle r="73" fill="#f5f7ff" stroke-width="3"/>
+     <circle r="69" stroke-width=".9"/>
+     <circle r="54" stroke-width="2.8" fill="#cbd5f7"/>
+     <circle r="45" stroke-width="1.2" fill="#f9faff"/>
+     <circle r="41" stroke-width="2" stroke-dasharray="1 6"/>
+     <path d="M-38-25C-50-12-50 16-38 26L-28 18L-28-20Z" fill="#d74838" stroke-width="1"/>
+     <g fill="#c59657" stroke-width="1.6" transform="scale(0.98)"><g transform="rotate(6)"><path d="M-9-5C-9-20-20-34-20-46L-16-46C-13-32 -5-15 0-15C5-15 13-32 16-46L20-46C20-34 9-20 9-5Z"/></g><g transform="rotate(78)"><path d="M-9-5C-9-20-20-34-20-46L-16-46C-13-32 -5-15 0-15C5-15 13-32 16-46L20-46C20-34 9-20 9-5Z"/></g><g transform="rotate(150)"><path d="M-9-5C-9-20-20-34-20-46L-16-46C-13-32 -5-15 0-15C5-15 13-32 16-46L20-46C20-34 9-20 9-5Z"/></g><g transform="rotate(222)"><path d="M-9-5C-9-20-20-34-20-46L-16-46C-13-32 -5-15 0-15C5-15 13-32 16-46L20-46C20-34 9-20 9-5Z"/></g><g transform="rotate(294)"><path d="M-9-5C-9-20-20-34-20-46L-16-46C-13-32 -5-15 0-15C5-15 13-32 16-46L20-46C20-34 9-20 9-5Z"/></g></g>
+     <circle r="12" fill="#eef3ff" stroke-width="1.6"/>
+     <circle r="4.5" fill="#c59657" stroke-width="1"/>
+     <g stroke="none"><circle transform="rotate(0)" cy="-7.6" r="1.5" fill="#1b349d"/><circle transform="rotate(72)" cy="-7.6" r="1.5" fill="#1b349d"/><circle transform="rotate(144)" cy="-7.6" r="1.5" fill="#1b349d"/><circle transform="rotate(216)" cy="-7.6" r="1.5" fill="#1b349d"/><circle transform="rotate(288)" cy="-7.6" r="1.5" fill="#1b349d"/></g>
+    </g>
+</defs>
+<g opacity=".56" stroke-width="1.25">
+<path d="M42 279v42m997-30v30M21 318h1038M20 40h506" stroke-dasharray="4 6"/>
+<path d="M258 243v92m584.3-92v92M258 330h584.3M247 330h-19m625.3 0h19m-627-4 13 4-13 4m610-8-13 4 13 4"/>
+<path d="M21 39v279m-4-265 4-14 4 14m-8 251 4 14 4-14"/>
+</g>
+<path fill="url(#paint)" stroke-width="3.5" d="M46 212Q51 207 54 201L53 166Q54 155 73 151L79 141L69 134Q68 129 88 127L146 119C233 82 312 58 388 48C466 37 541 38 578 46C613 53 678 83 758 123C838 128 911 138 966 156C984 162 999 178 1014 197L1037 219Q1043 224 1035 237L1039 262L1033 282Q1006 295 967 295H926V248C926 140 760 138 760 248V290H340V248C340 139 176 139 176 248V287L107 278C68 275 50 256 41 232Q37 219 46 212Z"/>
+<path d="M70 133L141 143L107 151L74 150L79 140Z" fill="#203fa3"/>
+<path d="M989 168Q975 161 965 159C974 171 979 184 987 188Q997 194 1011 194Z" fill="#e6eeff"/>
+<path d="M73 151L113 153Q150 156 182 177M67 134Q136 145 177 153L211 167M55 166L125 148M43 221Q54 249 164 255M985 192L998 222L1019 236L1034 233M971 240L1021 238L1030 252L1016 265L931 277M922 243Q921 192 878 173M921 181L950 183" stroke-width="1.5"/>
+<path d="M49 242Q67 261 112 266L175 275V288L97 276Q68 272 49 242ZM927 286Q1016 284 1036 261L1033 282Q1014 295 968 295H927Z" fill="#526bc2"/>
+<path d="M84 251l31 5M904 181l33 1" stroke="#d45142" stroke-width="4"/>
+<path d="M137 142Q212 131 332 135L686 141L886 148M342 248Q481 233 689 242L747 251M354 255Q543 251 716 254" stroke="#8e9fd5" stroke-width="1.6"/>
+<path d="M303 98C377 67 468 49 557 58Q602 61 631 78L724 128C576 128 450 127 338 117Q263 111 303 98Z" fill="url(#glass)" stroke-width="4.7"/>
+<path d="M580 47Q647 66 758 123L722 128Q645 77 580 47Z" fill="#b7c7f1"/>
+<path d="M470 58L484 125L514 126L491 57ZM337 85L325 116L330 117L342 83Z" fill="#4058aa" stroke-width="1.3"/>
+<path d="M342 83L330 117L304 132C279 145 321 190 342 274M497 126Q510 142 512 166L514 236Q523 251 514 275M720 128Q739 140 743 163L740 236Q738 262 729 278L341 277" stroke-width="1.65"/>
+<path d="M342 282L719 281L759 285V291H341Z" fill="#4760bf"/>
+<path d="M323 159Q411 165 511 163T740 162M341 265L689 264L727 276" stroke-width="1.45"/>
+<path d="M327 151h45q8 0 10 6h-51q-4 0-4-6ZM523 154h45q8 0 10 6h-51q-4 0-4-6ZM760 152h27q14 0 21 12q2 5-11 14l-13 7h-22q-7 0-8-16q-1-17 6-17Z" fill="#f3f5ff" stroke-width="1.8"/>
+<path d="M705 130Q695 151 677 146L672 137L677 124Z" fill="#344a94"/>
+<path d="M651 126Q646 105 671 105Q698 107 706 125L685 133H659Q653 134 651 126Z" fill="#fff"/>
+<path d="M653 124L706 124L687 131L658 131Z" fill="#344a94"/>
+<path d="M163 220Q186 151 253 155Q325 154 345 222M778 179Q799 151 839 149Q909 149 936 213" stroke-width="1.2"/>
+<use href="#wheel" transform="translate(258 243)"/>
+<use href="#wheel" transform="translate(842.3 243) scale(-1 1)"/>
+</svg>
