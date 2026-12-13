@@ -12,9 +12,6 @@ const players = {
   "page-redesign": dynamic(() => import("./page-redesign")),
   "suit-studio": dynamic(() => import("./suit-studio")),
   "product-viewer": dynamic(() => import("./product-viewer")),
-  "space-tour": dynamic(() => import("./space-tour")),
-  "motion": dynamic(() => import("./motion")),
-  "booking-path": dynamic(() => import("./booking-path")),
 };
 
 export function ExperimentPlayer({ slug }: { slug: Experiment }) {

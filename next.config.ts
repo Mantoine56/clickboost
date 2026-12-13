@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/icon", destination: "/icon.png", permanent: true },
       { source: "/favicon.ico", destination: "/icon.png", permanent: true },
+      { source: "/lab/space-tour", destination: "/lab", permanent: true },
+      { source: "/lab/motion", destination: "/lab/product-viewer", permanent: true },
+      { source: "/lab/booking-path", destination: "/lab/page-redesign", permanent: true },
       { source: "/work", destination: "/portfolio", permanent: true },
       { source: "/work/:project([a-z0-9-]+)", destination: "/portfolio/:project", permanent: true },
       { source: "/services/search-review", destination: "/search-review", permanent: true },

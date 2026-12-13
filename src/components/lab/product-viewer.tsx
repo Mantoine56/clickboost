@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { Box, ChevronLeft, ChevronRight, Download, Film, Minus, Pause, Play, Plus, RotateCcw } from "lucide-react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { cameraState } from "./graphics/camera";
 import { openScene } from "./graphics/surface";
 import { updateQuery, useQuery } from "./use-query";
-import { Choice, Toolbar } from "./controls";
+import { HighTiesReel } from "../high-ties-reel";
+import styles from "./product-viewer.module.css";
 
 const models = [
   ["04", "my-ties-vip-card", "Membership card", "Look for the raised lettering and the fine line running around the edge."],
@@ -20,7 +21,7 @@ const models = [
 ] as const;
 
 const lights = {
-  studio: { name:"Soft daylight", bg:"#e6e4de", key:0xfff5ea, edge:0xeef3ff, intensity:1.45 },
+  studio: { name:"Daylight", bg:"#e6e4de", key:0xfff5ea, edge:0xeef3ff, intensity:1.45 },
   night: { name:"After dark", bg:"#191b2c", key:0xffdbac, edge:0x6c8afe, intensity:.9 },
   jade: { name:"Emerald", bg:"#084434", key:0xe4ffea, edge:0x53ffc2, intensity:1.26 },
 };
@@ -28,7 +29,7 @@ const lights = {
 type Light = keyof typeof lights;
 type Viewer = {
   turn: (radians: number) => void; reset: () => void; zoom: (scale: number) => void; setLight: (light: Light) => void;
-  spin: (enabled: boolean) => void; dispose: () => void;
+  snapshot: () => Promise<Blob | null>; spin: (enabled: boolean) => void; dispose: () => void;
 };
 
 function setup(canvas: HTMLCanvasElement, path: string, ready: (ok:boolean) => void): Viewer | null {
@@ -66,10 +67,13 @@ function setup(canvas: HTMLCanvasElement, path: string, ready: (ok:boolean) => v
   let previous = 0;
   let distance = 6;
   let wide = false;
+  function pose() {
+    return { ...cameraState(camera, canvas.clientWidth, canvas.clientHeight), angle, light: lights[light] };
+  }
   function render() {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (scene && width && height) {
-      scene.draw({ ...cameraState(camera, width, height), angle, light: lights[light] });
+      scene.draw(pose());
     }
   }
   function reset() {
@@ -112,6 +116,9 @@ function setup(canvas: HTMLCanvasElement, path: string, ready: (ok:boolean) => v
   }
   return {
     reset,
+    async snapshot() {
+      return scene?.query?.(pose()) ?? null;
+    },
     turn(delta) { angle += delta; render(); },
     zoom(scale) {
       camera.position.setLength(THREE.MathUtils.clamp(camera.position.length()*scale,2.34,distance*1.6));
@@ -130,6 +137,8 @@ function setup(canvas: HTMLCanvasElement, path: string, ready: (ok:boolean) => v
 function Product({ model, mounted }: { mounted: boolean; model: (typeof models)[number] }) {
   const [id,file,name,description] = model;
   const [status,setStatus] = useState<"loading"|"ready"|"still">("loading");
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [spinning,setSpinning] = useState(false);
   const [light,setLight] = useState<Light>("studio");
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -155,29 +164,67 @@ function Product({ model, mounted }: { mounted: boolean; model: (typeof models)[
     viewer.current?.spin(status === "ready" && spinning);
   }, [light,spinning,status]);
 
+  async function save() {
+    setFailed(false);
+    setSaving(true);
+    try {
+      const blob = await viewer.current?.snapshot();
+      if (!blob) throw new Error("No image");
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "high-ties-" + file + "-" + light + ".png";
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(link.href), 30_000);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
     <div className="lab-visual">
-      <div data-player={status} className="stage product-stage" style={{ backgroundColor:lights[light].bg }}>
+      <div data-player={status} className={"stage product-stage " + styles.surface} style={{ backgroundColor:lights[light].bg }}>
         <canvas ref={canvas} role="img" aria-label={name + " in 3D"} style={{ visibility: status === "ready" ? "visible" : "hidden" }}/>
         {status !== "ready" && <Image src={"/lab/" + id + ".webp"} alt={name} fill loading="eager" fetchPriority="high" unoptimized />}
+        {status === "ready" && <>
+          <div role="group" aria-label="Object view" className={styles.dock}>
+            <button type="button" title="Turn left" aria-label="Turn left" onClick={() => viewer.current?.turn(-Math.PI/4)}>
+              <ChevronLeft aria-hidden="true" size={19}/>
+            </button>
+            <button type="button" title={spinning ? "Pause spin" : "Spin"} aria-label={spinning ? "Pause spin" : "Spin"}
+              aria-pressed={spinning} onClick={() => setSpinning(!spinning)}>
+              {spinning ? <Pause aria-hidden="true" size={18}/> : <Play aria-hidden="true" size={18}/>}
+            </button>
+            <button type="button" title="Turn right" aria-label="Turn right" onClick={() => viewer.current?.turn(Math.PI/4)}>
+              <ChevronRight aria-hidden="true" size={19}/>
+            </button>
+            <button type="button" title="Zoom out" aria-label="Zoom out" onClick={() => viewer.current?.zoom(1.19)}>
+              <Minus aria-hidden="true" size={19}/>
+            </button>
+            <button type="button" title="Zoom in" aria-label="Zoom in" onClick={() => viewer.current?.zoom(.84)}>
+              <Plus aria-hidden="true" size={19}/>
+            </button>
+            <button type="button" title="Reset view" aria-label="Reset view" onClick={() => { setSpinning(false); viewer.current?.reset(); }}>
+              <RotateCcw aria-hidden="true" size={18}/>
+            </button>
+          </div>
+          <button type="button" className={styles.save} onClick={save} disabled={saving} aria-label={saving ? "Saving…" : "Save PNG"} title="Save PNG">
+            <Download size={18} aria-hidden="true"/><span>{saving ? "Saving…" : "Save PNG"}</span>
+          </button>
+        </>}
       </div>
+      {status !== "still" && <fieldset className={styles.lights} disabled={status !== "ready"}>
+        <legend className="sr-only">Lighting</legend>
+        {(Object.keys(lights) as Light[]).map(id =>
+          <button key={id} type="button" aria-pressed={light === id} onClick={() => setLight(id)}>
+            <span style={{ backgroundColor: lights[id].bg }}/>{lights[id].name}
+          </button>)}
+      </fieldset>}
       <div aria-live="polite" className="lab-tip product-tip">
         {status === "still" ? "3D is unavailable here. Showing a studio still." :
-          status === "loading" ? "Loading the model…" : description}
+          status === "loading" ? "Loading the model…" : failed ? "Couldn’t save the image. Try Save PNG again." : description}
       </div>
-      {status !== "still" && <fieldset className="product-tools" disabled={status !== "ready"}>
-        <legend className="sr-only">Product controls</legend>
-        <Toolbar label="Object view">
-          <button onClick={() => setSpinning(!spinning)} aria-pressed={spinning}>{spinning ? "Pause spin" : "Spin"}</button>
-          <button onClick={() => viewer.current?.turn(-Math.PI/4)}>Turn left</button>
-          <button onClick={() => viewer.current?.turn(Math.PI/4)}>Turn right</button>
-          <button onClick={() => viewer.current?.zoom(.84)}>Zoom in</button>
-          <button onClick={() => viewer.current?.zoom(1.19)}>Zoom out</button>
-          <button onClick={() => {setSpinning(false);viewer.current?.reset();}} aria-label="Reset view"><RotateCcw size={17} aria-hidden="true"/></button>
-        </Toolbar>
-        <Choice label="Lighting" options={(Object.keys(lights) as Light[]).map(id => ({ id, name:lights[id].name }))}
-          value={light} onChange={setLight}/>
-      </fieldset>}
     </div>
   );
 }
@@ -186,17 +233,30 @@ export default function ProductViewer() {
   const search = useQuery();
   const id = new URLSearchParams(search ?? "").get("model");
   const current = models.find(model => model[0] === id) ?? models[0];
+  const [motion, setMotion] = useState(false);
   return (
-    <div className="lab-layout product-lab">
-      <Product key={current[0]} model={current} mounted={search !== null} />
-      <fieldset className="control-panel model-grid">
-        <legend className="sr-only">Choose a model</legend>
-        {models.map(model => (
-          <button key={model[0]} onClick={() => updateQuery("model", model[0])} aria-pressed={model === current}>
-            <Image src={"/lab/" + model[0] + ".webp"} alt="" width={220} height={171} unoptimized/>{model[2]}
-          </button>
-        ))}
-      </fieldset>
+    <div data-lab="product-viewer">
+      <div className={styles.modes} role="group" aria-label="Output mode">
+        <button type="button" aria-pressed={!motion} onClick={() => setMotion(false)}>
+          <Box size={18} aria-hidden="true"/>Interactive 3D
+        </button>
+        <button type="button" aria-pressed={motion} onClick={() => setMotion(true)}>
+          <Film size={18} aria-hidden="true"/>Motion loops
+        </button>
+      </div>
+      {motion ? <HighTiesReel/> : (
+        <div className="lab-layout product-lab">
+          <Product key={current[0]} model={current} mounted={search !== null} />
+          <fieldset className="control-panel model-grid">
+            <legend className="sr-only">Choose a model</legend>
+            {models.map(model => (
+              <button type="button" key={model[0]} onClick={() => updateQuery("model", model[0])} aria-pressed={model === current}>
+                <Image src={"/lab/" + model[0] + ".webp"} alt="" width={220} height={171} unoptimized/>{model[2]}
+              </button>
+            ))}
+          </fieldset>
+        </div>
+      )}
     </div>
   );
 }

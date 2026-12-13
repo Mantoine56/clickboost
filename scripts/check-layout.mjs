@@ -7,7 +7,7 @@ const sample=[
   "/","/portfolio","/portfolio/ribers-suits","/portfolio/mariouomo","/portfolio/klas-studio","/portfolio/high-ties","/portfolio/spec-bot","/portfolio/syndicate-ai",
   "/services","/services/app-development","/services/seo","/services/ai-implementation","/services/wordpress","/services/shopify","/services/web-development",
   "/about","/search-review","/search-review/sample","/contact","/contact?service=search-review","/industries/healthcare","/locations","/ottawa","/montreal/web-development",
-  "/lab","/lab/taycan","/lab/brief-builder","/lab/store-pickup","/lab/page-redesign","/lab/space-tour","/lab/suit-studio","/lab/booking-path","/lab/motion","/lab/product-viewer",
+  "/lab","/lab/taycan","/lab/suit-studio","/lab/product-viewer","/lab/store-pickup","/lab/brief-builder","/lab/page-redesign",
   "/blog","/blog/red-flags-hiring-web-design-agency-ottawa","/compare","/compare/shopify-vs-woocommerce","/privacy","/terms",
 ];
 const paths=[...await sitemapPaths(),"/contact?service=search-review"];

@@ -57,7 +57,7 @@ export const projects: Project[] = [
     cover: "loyalty", alt: "Two black and brass My Ties membership cards on a green surface",
     site: "https://www.highties.ca/",
     photos: [["point-of-sale", "A model of a countertop payment terminal and card"]],
-    experiment: { href: "/lab/product-viewer", title: "Inspect the 3D collection", text: "Turn the membership card over, change the lighting and compare models from the same library." },
+    experiment: { href: "/lab/product-viewer", title: "Inspect the 3D collection", text: "Turn the membership card over, save a studio still and see how the same model moves in a campaign." },
   },
   {
     slug: "ribers-suits", title: "Riber’s Suits", type: ["web", "commerce"], service: "web-development",
@@ -90,7 +90,6 @@ export const projects: Project[] = [
     cover: "klas-kitchen", alt: "Guests gathering around the counter during an evening at Klas Studio",
     site: "https://www.klas-studio.ca/", screen: "klas-site",
     photos: [["klas-cooking", "Freshly chopped herbs on a wooden board at the studio"], ["klas-studio-wide", "A toast at a studio event"]],
-    experiment: { href: "/lab/space-tour", title: "Explore a venue in 3D", text: "Move through a venue from a few key positions, alongside photographs of Klas Studio." },
   },
   {
     slug: "elysian-wellness", title: "Elysian Wellness", type: ["web", "seo"], service: "seo",
@@ -106,7 +105,7 @@ export const projects: Project[] = [
     tools: ["WordPress", "Juvonno", "Analytics"],
     cover: "elysian-site", alt: "Elysian Wellness website with its treatment menu and booking link",
     site: "https://elysianwellnesscentre.com/", screen: "elysian-site",
-    experiment: { href: "/lab/booking-path", title: "Compare two booking paths", text: "Follow a booking from a treatment page to a calendar and see which steps can be measured." },
+    experiment: { href: "/lab/page-redesign?step=booking", title: "Compare two booking paths", text: "Compare a general calendar with a direct service link and see how the scheduler confirms a booking." },
   },
   {
     slug: "nimbleneedle", title: "Nimble Needle", type: ["web", "seo"], service: "seo",

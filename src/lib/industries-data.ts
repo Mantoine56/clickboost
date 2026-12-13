@@ -22,7 +22,7 @@ const details: Record<(typeof industryLinks)[number]["slug"], Omit<Industry,"nam
       ["Local discovery", "Match location pages and business listings to the services available at each clinic.", "seo"],
       ["Booking handoffs", "Carry the service choice into a scheduling system where supported. Keep medical details within the clinic’s approved intake tools.", "web-development"],
     ],
-    relevant: ["elysian-wellness"], next: ["Compare two booking paths", "/lab/booking-path"],
+    relevant: ["elysian-wellness"], next: ["Compare two booking paths", "/lab/page-redesign?step=booking"],
   },
   legal: {
     title: ["A first call that", "starts well."], art: "stack",

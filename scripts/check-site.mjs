@@ -9,10 +9,13 @@ const original=await lines("public-paths.txt");
 const bookmarks=await lines("journal-bookmarks.txt");
 const comparisons=["wordpress-vs-nextjs","shopify-vs-woocommerce","custom-vs-template-websites","seo-vs-paid-advertising","ai-chatbots-vs-traditional-support"].map(slug=>"/compare/"+slug);
 const added=["/industries","/compare","/search-review","/search-review/sample","/terms","/privacy","/portfolio/ribers-suits","/portfolio/klas-studio",
-  "/lab","/lab/taycan","/lab/brief-builder","/lab/store-pickup","/lab/page-redesign","/lab/booking-path","/lab/motion","/lab/product-viewer","/lab/space-tour","/lab/suit-studio"];
+  "/lab","/lab/taycan","/lab/suit-studio","/lab/product-viewer","/lab/store-pickup","/lab/brief-builder","/lab/page-redesign"];
 const expected=[...original,...comparisons,...added];
 const redirects = new Map([
   ["/work","/portfolio"],["/services/search-review","/search-review"],["/portfolio/high-ties-pos","/portfolio/highties-pos"],
+  ["/lab/space-tour","/lab"],
+  ["/lab/motion","/lab/product-viewer"],
+  ["/lab/booking-path","/lab/page-redesign"],
   ["/icon","/icon.png"],["/favicon.ico","/icon.png"],
   ...pages.filter(path=>path.startsWith("/portfolio/")).map(path=>[path.replace("/portfolio/","/work/"),path]),
 ]);
@@ -190,7 +193,7 @@ for(const path of [...original,...comparisons]) {
   const entry=inventory.find(record=>record.route===path);
   migration.push([original.includes(path)?"Live sitemap":"Existing comparison",canonical(path),entry?.status??"Missing",entry?.canonical??"",entry?"Direct":"Check"]);
 }
-const shortcuts=["/#services","/#footer-email","/#capabilities-lab","/#lab","/#work","/lab#products","/lab#objects","/lab#spaces","/lab#motion","/lab#conversion",
+const shortcuts=["/#services","/#footer-email","/#capabilities-lab","/#lab","/#work","/lab#products","/lab#objects",
   "/lab#showroom","/lab#briefs","/lab#retail","/lab#redesign","/blog#updates",
   ...["brief","name","email","phone","company","service","budget","message"].map(id=>"/contact#"+id)];
 for(const ref of new Set([...internal,...bookmarks,...shortcuts])) {

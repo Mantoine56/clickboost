@@ -199,7 +199,7 @@ export const articles: Article[] = [
         copy: ["Could you explain the project to a colleague using the proposal alone? If the most reassuring answers are still in meeting notes, have the agency put them in the agreement before you decide."],
       },
     ],
-    links: [["Canadian buyer’s checklist","/blog/how-to-choose-web-development-company-canada-2026"],["Try the booking walkthrough","/lab/booking-path"]],
+    links: [["Canadian buyer’s checklist","/blog/how-to-choose-web-development-company-canada-2026"],["Try the booking walkthrough","/lab/page-redesign?step=booking"]],
     next: ["Meet the Ottawa studio","/about"],
   },
   {

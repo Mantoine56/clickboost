@@ -53,10 +53,9 @@ export async function visit(page,path) {
   const response=await page.goto(base+path,{waitUntil:"load",timeout:45000});
   if(response?.status()!==200)throw new Error("Could not open "+path+" ("+response?.status()+")");
   if (path.startsWith("/lab/")) {
-    await page.locator(".lab-layout,.motion-lab,.booking-lab,.space-lab,[data-lab],[data-experiment=taycan] [data-state]").first().waitFor();
+    await page.locator(".lab-layout,[data-lab],[data-experiment=taycan] [data-state]").first().waitFor();
     if (path.includes("/lab/taycan")) await page.locator('[data-experiment=taycan] [data-state]:not([data-state=loading])').waitFor({timeout:35000});
     if (path.includes("product-viewer")) await page.locator(".lab-tip").filter({hasNotText:/Loading/}).first().waitFor();
-    if (path.includes("space-tour")) await page.locator(".room-view[data-player]:not([data-player=loading])").waitFor({ timeout: 35000 });
   }
   if (path.startsWith("/lab/suit-studio") || path === "/portfolio/mariouomo") {
     await page.locator(".suit-portrait:is([data-renderer=relief],[data-renderer=still]) .suit-live canvas").waitFor({timeout:45000});

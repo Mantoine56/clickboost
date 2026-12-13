@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { Action, Breadcrumbs, Label, NextStep } from "@/components/shared";
 import { ProjectDecision } from "@/components/project-decisions";
+import { HighTiesReel } from "@/components/high-ties-reel";
 import { ProjectCover } from "@/components/projects";
 import { JsonLd } from "@/components/json-ld";
 import { origin, pageMeta, serviceLinks } from "@/lib/site";
@@ -78,6 +79,7 @@ export default async function CaseStudy({ params }: Props) {
         {photos && <div className={`case-photos photos-${photos.length}`}>
           {photos.map(([file, alt]) => <div key={file}><Image src={"/work/" + file + ".webp"} alt={alt} fill sizes="(max-width: 740px) 90vw, 58vw" /></div>)}
         </div>}
+        {slug === "high-ties" && <HighTiesReel compact/>}
         {experiment && (
           <section className="case-experiment">
             <div>

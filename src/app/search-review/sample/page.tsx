@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Breadcrumbs, Intro, NextStep } from "@/components/shared";
+import { BeforeAfterWipe } from "@/components/lab/page-redesign";
 import { SampleReport } from "@/components/sample-report";
 import { pageMeta, reviewUrl } from "@/lib/site";
 
@@ -13,7 +14,9 @@ export default function SampleAudit() {
         <p>Three searches, ranked by what we’d fix first. See the change and how we’d check it.</p>
       </Intro>
       <SampleReport />
-      <div className="wrap cross-link sample-study">Try the first recommendation in the Lab. <Link href="/lab/page-redesign" className="text-link">Compare both designs</Link></div>
+      <section className="wrap cross-link sample-study">
+        <BeforeAfterWipe compact/>
+      </section>
       <NextStep label="Request a review" href={reviewUrl}>What would we find <em>on your site?</em></NextStep>
     </div>
   );

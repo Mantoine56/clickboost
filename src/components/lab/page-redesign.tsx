@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
-import { ArrowLeftRight, ArrowRight, Scissors, Search } from "lucide-react";
+import { ArrowLeftRight, ArrowRight, CalendarCheck, MousePointerClick, Scissors, Search } from "lucide-react";
+import { updateQuery, useQuery } from "./use-query";
 import styles from "./page-redesign.module.css";
 
 const notes = [
@@ -20,11 +21,11 @@ const notes = [
   {
     name: "Next step", title: "Keep the service with the booking.",
     before: "The button leads into a shopping catalogue. To find a tailor, a visitor has to look elsewhere in the navigation.",
-    after: "The main action leads to an alterations fitting. We’d test it on a phone, check the right inbox and count requests the shop can actually serve.",
+    after: "“Request a fitting” takes the visitor straight to available times for suit alterations at the Ottawa shop.",
   },
 ] as const;
 
-function Composition({ after }: { after: boolean }) {
+function Composition({ after, compact }: { after: boolean; compact: boolean }) {
   return (
     <div className={after ? styles.new : styles.old}>
       <div className={styles.mast}>
@@ -34,7 +35,7 @@ function Composition({ after }: { after: boolean }) {
       </div>
       <div className={styles.composition}>
         {after && <Image className={styles.photo} src="/lab/threads.webp"
-          fill unoptimized loading="eager" fetchPriority="high" alt=""/>}
+          fill unoptimized loading={compact ? "lazy" : "eager"} alt=""/>}
         <div className={styles.copy}>
           <span className={styles.tag}>{after ? "In-store fittings" : "The new collection"}</span>
           <span className={styles.headline}>{after ? <>Suit alterations <i>in Ottawa.</i></> : <>Wedding suits <b>for every style</b></>}</span>
@@ -46,14 +47,19 @@ function Composition({ after }: { after: boolean }) {
   );
 }
 
-export default function PageRedesign() {
+function SearchTerm() {
+  return <span className={styles.query}><Search aria-hidden="true" size={18}/> suit alterations ottawa</span>;
+}
+
+export function BeforeAfterWipe({ compact = false }: { compact?: boolean }) {
   const [value, setValue] = useState(47);
   const [topic, setTopic] = useState(0);
   const note = notes[topic];
   return (
-    <div className={styles.board} data-lab="page-redesign">
+    <div className={styles.board}>
+      {compact && <h2 className={styles.sampleTitle}>The alterations page, before and after</h2>}
       <div className={styles.bar}>
-        <span className={styles.query}><Search aria-hidden="true" size={18}/> suit alterations ottawa</span>
+        <SearchTerm/>
         <div role="group" aria-label="Show a design" className={styles.toggle}>
           {([["Before",100],["Compare",47],["After",0]] as const).map(([name,start]) =>
             <button type="button" key={name} aria-pressed={start === 47 ? value > 0 && value < 100 : start === value} onClick={() => setValue(start)}>{name}</button>)}
@@ -61,8 +67,8 @@ export default function PageRedesign() {
       </div>
       <div className={styles.slider} style={{ "--split": value + "%" } as CSSProperties}>
         <div className={styles.mockup} aria-hidden="true">
-          <Composition after={true}/>
-          <Composition after={false}/>
+          <Composition after compact={compact}/>
+          <Composition after={false} compact={compact}/>
           {value > 0 && value < 100 && (
             <div className={styles.rail}><span><ArrowLeftRight size={23}/></span></div>
           )}
@@ -72,8 +78,13 @@ export default function PageRedesign() {
           aria-valuetext={value === 100 ? "Before only" : value === 0 ? "After only" : value + "% before, " + (100-value) + "% after"}
           onChange={event => setValue(Number(event.target.value))}/>
       </div>
-      <p id="comparison-help" className={styles.help}>Drag the divider or use the arrow keys to compare the before and after.</p>
-      <div className={styles.detail}>
+      <p id="comparison-help" className={styles.help}>
+        Drag the divider or use the arrow keys to compare the before and after.
+        <span className="sr-only"> Before, the wedding collection offers “Shop suits”. After, the Ottawa alterations page offers “Request a fitting” for suits from any shop.</span>
+      </p>
+      {compact ? (
+        <Link href="/lab/page-redesign?step=booking" className={styles.continue}>Follow the click to booking <ArrowRight size={18} aria-hidden="true"/></Link>
+      ) : <div className={styles.detail}>
         <div>
           <p className="lab-kicker">What changed</p>
           <div className={styles.points} role="group" aria-label="Compare design decisions">
@@ -88,7 +99,63 @@ export default function PageRedesign() {
           <p><strong>After</strong> {note.after}</p>
           <Link href="/search-review/sample" className="text-link">See the sample findings</Link>
         </div>
+      </div>}
+    </div>
+  );
+}
+
+function BookingComparison() {
+  const [booked, setBooked] = useState(true);
+  return (
+    <div className={styles.board}>
+      <div className={styles.bar}>
+        <SearchTerm/>
+        <div className={styles.toggle} role="group" aria-label="What does the visitor do?">
+          <button type="button" aria-pressed={!booked} onClick={() => setBooked(false)}>Leave the calendar</button>
+          <button type="button" aria-pressed={booked} onClick={() => setBooked(true)}>Confirm a fitting</button>
+        </div>
       </div>
+      <div className={styles.paths} aria-live="polite">
+        {[false, true].map(direct => {
+          const verified = direct && booked;
+          return (
+            <section className={styles.path} key={String(direct)}>
+              <h2>{direct ? "Direct service handoff" : "Generic handoff"}</h2>
+              <h3>What the visitor sees</h3>
+              <ol>
+                <li>Request a fitting</li>
+                {!direct && <li>Find suit alterations in the full service list</li>}
+                <li>Available fitting times in Ottawa</li>
+                <li>{booked ? "Fitting booked for Wednesday at 1 pm" : "Calendar closed without booking"}</li>
+              </ol>
+              <div className={styles.result} data-verified={verified}>
+                <h3>What Analytics measures</h3>
+                <strong>
+                  {verified ? <CalendarCheck aria-hidden="true"/> : <MousePointerClick aria-hidden="true"/>}
+                  {verified ? "Confirmed booking" : "Outgoing click only"}
+                </strong>
+                <p>{!direct ? "Tracking stops when the calendar opens. Both outcomes look the same."
+                  : booked ? "The scheduler sends the booking ID back. Analytics counts one fitting, even if the visitor reloads the confirmation."
+                  : "The scheduler sends no confirmation. Analytics records the click and counts zero bookings."}</p>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export default function PageRedesign() {
+  const search = useQuery();
+  const booking = new URLSearchParams(search ?? "").get("step") === "booking";
+  return (
+    <div data-lab="page-redesign">
+      <div className={styles.steps} role="group" aria-label="Follow the click">
+        <button type="button" aria-pressed={!booking} onClick={() => updateQuery("step", "landing")}>1. Landing page</button>
+        <button type="button" aria-pressed={booking} onClick={() => updateQuery("step", "booking")}>2. Booking &amp; tracking</button>
+      </div>
+      {booking ? <BookingComparison/> : <BeforeAfterWipe/>}
     </div>
   );
 }

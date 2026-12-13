@@ -37,7 +37,7 @@ export default async function ServicePage({ params }: Props) {
   if (!service) notFound();
   const { title, name, summary, art, related, questions, proof, scope } = service;
   const demonstration = {
-    seo: ["Trace a booking", "/lab/booking-path"],
+    seo: ["Trace a booking", "/lab/page-redesign?step=booking"],
     "web-development": ["Compare two designs", "/lab/page-redesign"],
     "app-development": ["Run a pickup order", "/lab/store-pickup"],
     "ai-implementation": ["Try the brief builder", "/lab/brief-builder"],

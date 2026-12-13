@@ -79,3 +79,40 @@
   .points span { display:none; }
   .points button,.toggle button { padding:8px 11px; font-size:.906rem; }
 }
+
+.steps { display: flex; margin-bottom: 22px; border-bottom: 1px solid var(--rule); }
+.steps button {
+  min-height: 48px;
+  padding: 10px clamp(8px,2vw,30px);
+  font-weight: 570;
+  line-height: 1.3;
+  color: var(--quiet);
+  border-bottom: 3px solid transparent;
+}
+.steps button[aria-pressed=true] { border-color: currentColor; }
+.steps button:is(:hover,[aria-pressed=true]) { color: var(--blue); }
+.sampleTitle, .path h2 { font-size: clamp(1.65rem,2.6vw,2.69rem); }
+.sampleTitle { margin-bottom: 24px; }
+.continue { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1rem; font-weight: 570; margin-top: 8px; }
+.continue:hover { text-decoration: underline; text-underline-offset: .2em; }
+.paths { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(14px,2vw,30px); }
+.path { display: grid; grid-template-rows: auto auto 1fr auto; background: var(--paper); border-radius: 15px; overflow: hidden; --pad: clamp(18px,3cqw,38px); }
+.path > :is(h2,h3,ol) { margin-inline: var(--pad); }
+.path h2 { margin-block: var(--pad) 24px; }
+.path h3 { font-size: .98rem; letter-spacing: 0; font-weight: 550; color: var(--quiet); line-height: 1.35; }
+.path ol { margin-block: 18px var(--pad); }
+.path li { position: relative; padding-left: 25px; }
+.path li + li { margin-top: 15px; }
+.path li::before { content: ""; position: absolute; background: currentColor; border-radius: 50%; width: 9px; height: 9px; left: 0; top: calc(.73em - 4px); }
+.path li:not(:last-child)::after { content: ""; position: absolute; width: 1px; top: .73em; bottom: calc(-15px - .73em); left: 4px; background: var(--quiet); }
+.result { padding: var(--pad); background: #232c40; color: white; }
+.result[data-verified=true] { background: #214d36; }
+.result h3 { color: inherit; }
+.result strong { display: flex; align-items: center; gap: 10px; font-size: clamp(1.38rem,2.25vw,2.25rem); letter-spacing: -.035em; line-height: 1.12; margin: 12px 0; }
+.result p { line-height: 1.5; }
+@container redesign (max-width: 43em) {
+  .paths { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 550px) {
+  .steps button { flex: 1 1 0; font-size: .92rem; padding-inline: 4px; }
+}
