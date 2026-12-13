@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { JsonLd } from "@/components/json-ld";
 import { Breadcrumbs, Intro, NextStep } from "@/components/shared";
 import { experiments } from "@/lib/lab";
 import { pageMeta } from "@/lib/site";
+import { itemListSchema } from "@/lib/structured-data";
 
 export const metadata = pageMeta("/lab", "The Lab — Try our interactive work", "Explore ClickBoost’s interactive 3D, AI and design experiments. Spin a Taycan 4S in four paint finishes, style a suit, triage bilingual emails or run a pickup order.");
 
@@ -12,6 +14,8 @@ export default function LabPage() {
   return (
     <>
       <Breadcrumbs items={[["Lab", "/lab"]]}/>
+      <JsonLd data={itemListSchema("ClickBoost Interactive Lab", "/lab",
+        experiments.map(e => ({ name: e.title, path: "/lab/" + e.slug, description: e.intro })))}/>
       <Intro className="lab-intro" label="ClickBoost Lab" title={<>Go ahead. <em>Play.</em></>}>
         <p>Try the things a screenshot can’t show you. Each experiment opens here, in your browser.</p>
       </Intro>

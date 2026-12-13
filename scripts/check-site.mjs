@@ -229,8 +229,15 @@ for(const path of missing) {
 const robots=await (await request("/robots.txt")).text();
 check(robots.includes("Sitemap: "+origin+"/sitemap.xml") && robots.includes("Disallow: /api/") && !robots.includes("Disallow: /_next"),"robots.txt");
 const feed=await request("/blog/feed.xml");
-for (const resource of [feed,await request("/sitemap.xml"),await request("/robots.txt")]) {
-  check(/noindex/i.test(resource.headers.get("x-robots-tag")??"")===preview,"Unexpected feed, sitemap or robots indexing policy");
+const llms=await request("/llms.txt");
+const llmsFull=await request("/llms-full.txt");
+for (const resource of [feed,await request("/sitemap.xml"),await request("/robots.txt"),llms,llmsFull]) {
+  check(/noindex/i.test(resource.headers.get("x-robots-tag")??"")===preview,"Unexpected feed, sitemap, llms or robots indexing policy");
+}
+for (const [label,res] of [["/llms.txt",llms],["/llms-full.txt",llmsFull]]) {
+  check(res.status===200 && (res.headers.get("content-type")||"").includes("text/plain"),label+" status or content type");
+  const text=await res.text();
+  check(text.includes("# ClickBoost") && text.includes(origin+"/search-review") && !/antoine(?!@clickboost\.ca)/i.test(text),label+" content");
 }
 const rss=load(await feed.text(),{xml:true});
 check(feed.headers.get("content-type")?.includes("application/rss+xml"),"RSS content type");

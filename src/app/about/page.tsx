@@ -27,7 +27,7 @@ export default function About() {
           <div><Label>Our starting point</Label><h2>What happens <em>after the click?</em></h2></div>
           <div className="prose">
             <p className="lead-paragraph">A wedding party needs to agree on a suit. A chef needs to know how many people are coming. A shop needs the same item to be in stock online and at the counter.</p>
-            <p>Those are the kinds of problems we’ve worked on at <Link className="text-link" href="/portfolio/ribers-suits">Riber’s Suits</Link>, <Link className="text-link" href="/portfolio/klas-studio">Klas Studio</Link> and <Link className="text-link" href="/portfolio/high-ties">High Ties</Link>.</p>
+            <p>Those are the kinds of problems we’ve worked on at <Link className="text-link" href="/portfolio/mariouomo">Mario Uomo</Link>, <Link className="text-link" href="/portfolio/ribers-suits">Riber’s Suits</Link>, <Link className="text-link" href="/portfolio/klas-studio">Klas Studio</Link> and <Link className="text-link" href="/portfolio/high-ties">High Ties</Link>.</p>
             <p>That’s why search, design and development stay with one team. The words someone types into Google, the page they land on and the tool your staff opens next are one job, and when something breaks between them, nobody has to ask whose problem it is.</p>
           </div>
         </div>

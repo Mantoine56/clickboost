@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Action, Breadcrumbs, Intro, Label, NextStep, Rows } from "@/components/shared";
+import { JsonLd } from "@/components/json-ld";
 import { SelectedWork } from "@/components/projects";
 import { StudioArt } from "@/components/search-feature";
 import { industries } from "@/lib/industries-data";
 import { pageMeta } from "@/lib/site";
+import { serviceSchema } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,6 +29,7 @@ export default async function IndustryPage({ params }: Props) {
   const { title, art, name, summary, example, needs, next, relevant } = industry;
   return <>
     <Breadcrumbs items={[["Industries","/industries"],[name,"/industries/" + slug]]}/>
+    <JsonLd data={serviceSchema("Websites, SEO & apps for " + name, summary, "/industries/" + slug, undefined, name)} />
     <Intro className="service-hero" label={<><Link href="/industries">Industries</Link> / {name}</>}
       title={<>{title[0]} <em>{title[1]}</em></>} art={<StudioArt name={art}/>}
       actions={<Action href="/contact" kind="blue">Plan your project</Action>}>

@@ -40,7 +40,7 @@ export default async function ServicePage({ params }: Props) {
     seo: ["Trace a booking", "/lab/page-redesign?step=booking"],
     "web-development": ["Compare two designs", "/lab/page-redesign"],
     "app-development": ["Run a pickup order", "/lab/store-pickup"],
-    "ai-implementation": ["Try the brief builder", "/lab/brief-builder"],
+    "ai-implementation": ["Try inbox triage", "/lab/brief-builder"],
     wordpress: ["Compare two layouts", "/lab/page-redesign"],
     shopify: ["Try store pickup", "/lab/store-pickup"],
   }[service.slug];

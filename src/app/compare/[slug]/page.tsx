@@ -5,6 +5,7 @@ import { origin, pageMeta } from "@/lib/site";
 import { Action, Breadcrumbs, Intro, Label, NextStep, Questions, Rows } from "@/components/shared";
 import { DecisionGuide } from "@/components/decision-guide";
 import { JsonLd } from "@/components/json-ld";
+import { siteUpdated } from "@/lib/structured-data";
 
 type Props = { params: Promise<{slug:string}> };
 
@@ -32,8 +33,10 @@ export default async function ComparisonPage({ params }: Props) {
       <Breadcrumbs items={[["Comparisons","/compare"],[title,"/compare/"+slug]]}/>
       <JsonLd data={{
         "@context":"https://schema.org", "@type":"Article", headline:title, description:guide.summary,
+        inLanguage:"en-CA", datePublished:siteUpdated, dateModified:siteUpdated,
+        about:guide.names.map(name => ({ "@type":"Thing", name })),
         mainEntityOfPage:origin + "/compare/" + slug, author:{"@id":origin+"/#organization"},
-        publisher:{"@id":origin+"/#organization"}, image:origin+"/opengraph-image",
+        publisher:{"@id":origin+"/#organization"}, image:origin+"/share/compare--" + slug + ".jpg",
       }}/>
       <Intro className="compare-intro" label={<Link href="/compare">Comparison guides</Link>}
         title={<>{a} <em>vs</em> {b}</>}
