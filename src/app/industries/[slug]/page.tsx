@@ -29,12 +29,12 @@ export default async function IndustryPage({ params }: Props) {
     <Breadcrumbs items={[["Industries","/industries"],[name,"/industries/" + slug]]}/>
     <Intro className="service-hero" label={<><Link href="/industries">Industries</Link> / {name}</>}
       title={<>{title[0]} <em>{title[1]}</em></>} art={<StudioArt name={art}/>}
-      actions={<Action href="/contact" kind="blue">Talk to the studio</Action>}>
+      actions={<Action href="/contact" kind="blue">Plan your project</Action>}>
       <p>{summary}</p>
     </Intro>
     <section className="regional-note">
       <div className="wrap section split">
-        <div><Label>One useful test</Label><h2>{example[0]}</h2></div>
+        <div><Label>How we build it</Label><h2>{example[0]}</h2></div>
         <div><p className="lede">{example[1]}</p><Action kind="link" href={next[1]}>{next[0]}</Action></div>
       </div>
     </section>

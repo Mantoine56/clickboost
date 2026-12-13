@@ -3,7 +3,7 @@ import { Breadcrumbs, Intro, NextStep } from "@/components/shared";
 import { SampleReport } from "@/components/sample-report";
 import { pageMeta, reviewUrl } from "@/lib/site";
 
-export const metadata = pageMeta("/search-review/sample", "Sample search & conversion audit", "See a fictional Ottawa tailor’s search audit. Explore priorities, page changes and example checks for completed fitting inquiries.");
+export const metadata = pageMeta("/search-review/sample", "Sample search & conversion audit", "Walk through a search and conversion audit for an Ottawa tailoring shop: ranked priorities, page changes and how each fix is verified against real fitting inquiries.");
 
 export default function SampleAudit() {
   return (

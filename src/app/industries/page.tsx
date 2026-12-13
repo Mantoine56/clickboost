@@ -7,8 +7,8 @@ export const metadata = pageMeta("/industries", "Industries we serve", "See how 
 export default function Industries() {
   return <>
     <Breadcrumbs items={[["Industries", "/industries"]]} />
-    <Intro label="Industries" title={<>What does your <em>customer need?</em></>}>
-      <p>A clinic, a shop and a law firm have very different ideas of a useful first visit. Here’s how we design for each one.</p>
+    <Intro label="Industries" title={<>Built around <em>your customers.</em></>}>
+      <p>A clinic, a shop and a law firm have very different ideas of a good first visit. Here’s how we design for each one.</p>
     </Intro>
     <div className="wrap industry-list">
       <Rows items={industries.map(i => [i.name, "/industries/" + i.slug, i.summary])}/>

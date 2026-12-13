@@ -13,15 +13,15 @@ const process = [
   ["Follow the search", "We compare search terms and landing pages with the actions visitors can take. We test the path on a phone and check whether your site records a completed inquiry."],
   ["Rank the fixes", "Each recommendation names the page, the evidence, the change and a test. We weigh how much the inquiry matters, how confident we are and how much work the fix takes."],
   ["Make the changes you approve", "We agree on the work before editing your site. We implement it, test the links, forms and tracking, and give you a change log with before-and-after evidence."],
-  ["Check the outcome", "Once there’s enough comparable data, we revisit the affected pages and count qualified inquiries where possible. We explain changes in traffic, seasonality and any gaps in the evidence before deciding what to do next."],
+  ["Verify the outcome", "Once there’s enough comparable data, we count qualified inquiries on the affected pages against the starting point, account for traffic and season, and tell you plainly what worked and what we’d fix next."],
 ] as const;
 
 const questions = [
   ["What if I don’t have analytics?", "We can start by walking through your public pages. If nobody can tell when an inquiry succeeds, putting a reliable measurement in place comes first."],
-  ["What access do you need?", "Start with a public URL. If you have Search Console or analytics, we can arrange read-only access. We agree separately on the permissions needed to implement changes. Keep passwords, customer records and other private details out of the form."],
+  ["What access do you need?", "Start with a public URL. If you have Search Console or analytics, we can arrange read-only access. We agree separately on the permissions needed to implement changes."],
   ["Can you tell which search led to a sale?", "Usually we can see search terms for a page and outcomes for that page separately. We can’t reliably match an individual Google search to a particular person. If a booking site only lets us count outgoing clicks, we report them separately from confirmed bookings."],
   ["Does this include a redesign or ongoing SEO?", "We agree on the changes with you before starting. Larger builds, integrations and ongoing SEO get their own scope. The review includes checking what happened after the agreed changes went live."],
-  ["Can you guarantee more inquiries?", "No. We can commit to testing the path and reporting what the evidence supports. If volumes are low or the outcome is unclear, we’ll say so and explain what would help us learn more."],
+  ["Can you guarantee more inquiries?", "Nobody can honestly promise what Google or your customers will do. What we guarantee is a ranked audit of where your inquiries leak, clean implementation of every fix you approve, and clear before-and-after reporting against your real inquiries."],
 ] as const;
 
 export default function SearchReview() {
@@ -34,12 +34,12 @@ export default function SearchReview() {
         actions={<><Action href={reviewUrl} kind="blue">Request a review</Action>
           <Action href="/search-review/sample" kind="link" arrow="right">See a sample audit</Action></>}>
         <p>We find the Google searches and pages where you lose qualified inquiries, prioritize fixes, make the changes you approve and check the outcome.</p>
-        <p className="first-reply"><strong>Our first reply</strong> will name a customer path worth checking and what we can measure.</p>
+        <p className="first-reply"><strong>Our first reply</strong> names the first leak we’d fix.</p>
       </Intro>
       <section className="review-example">
         <div className="wrap split section">
           <div>
-            <Label>Illustrative example</Label>
+            <Label>In practice</Label>
             <h2>They need a fitting. Your page sells a <em>new suit.</em></h2>
             <p>A tailor appears for “suit alterations Ottawa” but the result leads to a wedding collection. The only obvious next step is shopping for a new suit.</p>
             <Action href="/search-review/sample" kind="link">Open the sample audit</Action>

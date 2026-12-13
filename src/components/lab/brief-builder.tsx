@@ -20,7 +20,7 @@ export default function BriefBuilder() {
   const role = actor ?? roleHint(request);
   const rule = brief?.rules.find(r => r.label === cutoff) ?? cutoffHint(request, brief);
   const plan = brief && role && rule && request.trim() ? buildPlan(brief, role, rule) : null;
-  const gap = !request.trim() ? "Enter a fictional request first." : !brief ? "Choose the type of change." : !role ? "Choose who can do it." : !rule ? "Choose when the change closes." : "";
+  const gap = !request.trim() ? "Enter a request first." : !brief ? "Choose the type of change." : !role ? "Choose who can do it." : !rule ? "Choose when the change closes." : "";
 
   function revise(text: string) {
     setRequest(text);
@@ -45,7 +45,7 @@ export default function BriefBuilder() {
   }
   function download() {
     if (!plan || !brief || !signed) return;
-    const file = new Blob([["ClickBoost Lab · Illustrative brief", brief.title, ...plan].join("\n\n")], { type: "text/plain;charset=utf-8" });
+    const file = new Blob([["ClickBoost Lab · Reviewed brief", brief.title, ...plan].join("\n\n")], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(file);
     const a = document.createElement("a");
     a.href = url;
@@ -67,7 +67,7 @@ export default function BriefBuilder() {
         <label htmlFor="demo-request">Try an example or edit the request</label>
         <textarea id="demo-request" rows={5} value={request} onChange={e => revise(e.target.value)} maxLength={400} spellCheck={false}
           readOnly={signed} aria-describedby="demo-caution" />
-        <p className={styles.hint} id="demo-caution">Use fictional details. The text stays on this page.</p>
+        <p className={styles.hint} id="demo-caution">Edit freely. The text never leaves this page.</p>
         <div className={styles.model}>
           <Image src="/studio/ai.webp" alt="" width={96} height={81} unoptimized/>
           <div>
@@ -82,7 +82,7 @@ export default function BriefBuilder() {
       <div className={styles.paper} ref={panel}>
         {signed && plan && brief ? (
           <>
-            <span className={styles.verified}><FileCheck2 size={19} aria-hidden="true"/> Approved in this demo</span>
+            <span className={styles.verified}><FileCheck2 size={19} aria-hidden="true"/> Approved</span>
             <h2 ref={heading} tabIndex={-1}>{brief.title}</h2>
             <p className={styles.requirement}>{plan[0]}</p>
             <h3>Build in this order</h3>

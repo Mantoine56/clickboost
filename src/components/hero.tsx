@@ -18,7 +18,7 @@ export function Hero() {
         <div className="hero-copy">
           <Label>Digital studio in Ottawa, Canada</Label>
           <h1>Make every<br /> <em>click</em> count.</h1>
-          <p className="lede">We pair web design with SEO to help people find you. We build apps and AI tools for the work that follows.</p>
+          <p className="lede">Websites and SEO built to bring in qualified leads—plus the apps, e-commerce and AI tools that handle what comes next. Designed and built in Ottawa.</p>
           <div className="actions">
             <Action href="/contact" kind="blue">Start a project</Action>
             <Action href="#work" arrow="down" kind="link">See our work</Action>

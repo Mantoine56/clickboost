@@ -40,9 +40,9 @@ const details: Record<(typeof industryLinks)[number]["slug"], Omit<Industry,"nam
     summary: "Online stores and retail apps that keep customers and staff working from the same product, location and order information.",
     example: ["Try buying the last one.", "A customer chooses a size online while a cashier sells the last one in store. We map how the systems reserve inventory, how staff resolve an exception and what the shopper sees."],
     needs: [
-      ["Product discovery", "Make the catalogue useful on a phone with filters that match real shopping decisions, detailed product pages and clear pickup options.", "shopify"],
+      ["Product discovery", "Make the catalogue easy to shop on a phone with filters that match real shopping decisions, detailed product pages and clear pickup options.", "shopify"],
       ["Inventory and checkout", "Connect orders, point of sale and fulfilment. Rehearse cancellations, refunds and stock changes as carefully as the successful checkout.", "app-development"],
-      ["Search for collections", "Give important categories stable URLs and useful descriptions. Keep filters from generating a maze of duplicate pages.", "seo"],
+      ["Search for collections", "Give important categories stable URLs and descriptive copy. Keep filters from generating a maze of duplicate pages.", "seo"],
     ],
     relevant: ["high-ties", "mariouomo"], next: ["Compare commerce platforms", "/compare/shopify-vs-woocommerce"],
   },
@@ -52,7 +52,7 @@ const details: Record<(typeof industryLinks)[number]["slug"], Omit<Industry,"nam
     example: ["Keep the property attached.", "A buyer asks about a listing from a mobile browser. Carry the listing reference and preferred viewing time through to the right agent, even when the buyer returns to a saved property later."],
     needs: [
       ["Listing experience", "Plan filtering, map alternatives and accessible viewing requests around the data your brokerage is licensed to display.", "web-development"],
-      ["Neighbourhood guides", "Connect local knowledge to current listings and useful next steps. Decide what happens to a property URL when its status changes.", "seo"],
+      ["Neighbourhood guides", "Connect local knowledge to current listings and clear next steps. Decide what happens to a property URL when its status changes.", "seo"],
       ["Inquiry routing", "Connect the form to the team’s CRM. Send the property reference and requested action to the right person and make duplicates visible.", "app-development"],
     ],
     next: ["Check your inquiry path", "/search-review"],

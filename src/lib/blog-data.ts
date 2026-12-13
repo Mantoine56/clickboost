@@ -30,7 +30,7 @@ export const articles: Article[] = [
       {
         id: "problem", heading: "Borrow the discipline",
         copy: [
-          "A smaller business can borrow a useful habit from a large one. Give every automated task an owner, a clear boundary and a way to stop it. A booking coordinator might welcome a draft summary at the top of each message. The venue manager still controls refunds and dates.",
+          "A smaller business can borrow a smart habit from a large one. Give every automated task an owner, a clear boundary and a way to stop it. A booking coordinator might welcome a draft summary at the top of each message. The venue manager still controls refunds and dates.",
           "Write the task down in a sentence. For the venue, the job is to extract the event type, proposed date and group size from a new inquiry, then flag anything that needs a person. That sentence gives you something to test.",
         ],
       },
@@ -43,7 +43,7 @@ export const articles: Article[] = [
       },
       {
         id: "process", heading: "Five steps for a pilot",
-        copy: ["Start with fictional or properly de-identified examples. Have the people who normally handle the requests decide what counts as a correct answer."],
+        copy: ["Start with sample cases or properly anonymized examples. Have the people who normally handle the requests decide what counts as a correct answer."],
         list: [
           "Write a baseline using the existing process, including corrections and follow-up.",
           "Assemble examples of ordinary inquiries, cancellations, mixed languages and missing details.",
@@ -179,7 +179,7 @@ export const articles: Article[] = [
         id: "ownership", heading: "4. You can’t tell what you’ll own",
         copy: [
           "Find out who registers the domain, pays for hosting, controls the source code and holds the administrative accounts. Ask for a description of the handoff if you change agencies. Subscription tools and stock photography may carry licences that differ from the rest of the build.",
-          "A useful test is to ask whether another developer could restore the site from the files, accounts and instructions you receive.",
+          "A good test is to ask whether another developer could restore the site from the files, accounts and instructions you receive.",
         ],
       },
       {
@@ -212,7 +212,7 @@ export const articles: Article[] = [
         id: "speed", heading: "Measure the page people visit",
         copy: [
           "Start with the pages customers actually enter through, including service pages, listings and articles. Look for field data in Search Console or PageSpeed Insights. When traffic is too low for a report, use a lab test to investigate specific problems and label it as a simulation.",
-          "Google’s Core Web Vitals give you three useful questions. How quickly does the main content appear? How promptly does the page respond to an interaction? How much does the layout shift unexpectedly? The recommended good thresholds apply at the 75th percentile, split by device.",
+          "Google’s Core Web Vitals give you three practical questions. How quickly does the main content appear? How promptly does the page respond to an interaction? How much does the layout shift unexpectedly? The recommended good thresholds apply at the 75th percentile, split by device.",
         ],
         list: [
           "Largest Contentful Paint (LCP) at or below 2.5 seconds.",
@@ -254,7 +254,7 @@ export const articles: Article[] = [
     slug: "ai-implementation-for-small-business", topic: "ai", publishDate: "2026-01-08", art: "mail",
     title: "How to start using AI in a small business",
     excerpt: "Three everyday jobs where a draft can help, plus a small experiment to see whether the extra review is worth it.",
-    opening: "Open your team’s sent folder with the people who use it. What did they write five times this morning? What needed a judgement call? The difference is a useful starting point for deciding where AI belongs.",
+    opening: "Open your team’s sent folder with the people who use it. What did they write five times this morning? What needed a judgement call? The difference is a solid starting point for deciding where AI belongs.",
     sections: [
       {
         id: "task", heading: "Find a job with a clear finish",
@@ -278,7 +278,7 @@ export const articles: Article[] = [
         id: "documents", heading: "Extract a few fields from a document",
         copy: [
           "For a supplier quote, ask for a reference number, currency, expiry date and total. Make sure each value points to a page or passage. A blank field can be more useful than a confident guess.",
-          "Include quotes that show both a subtotal and a final amount, quotes in different currencies and a document with an illegible date. Use fabricated documents while evaluating tools. Keep approvals and payments with the designated person.",
+          "Include quotes that show both a subtotal and a final amount, quotes in different currencies and a document with an illegible date. Use sample cases while evaluating tools. Keep approvals and payments with the designated person.",
         ],
       },
       {
@@ -306,7 +306,7 @@ export const articles: Article[] = [
   },
   {
     slug: "local-seo-strategies-that-actually-work", topic: "seo", publishDate: "2025-12-20", art: "search",
-    title: "Local SEO that leads to a useful inquiry",
+    title: "Local SEO that leads to a qualified inquiry",
     excerpt: "Connect your Google Business Profile, local service pages and booking links so people reach the right location and team.",
     opening: "Try searching for a service you sell in the neighbourhood where you offer it. Follow the result all the way to the appointment calendar. Does the address change? Does the service disappear? Those small disconnects are a good place to start a local SEO review.",
     sections: [
@@ -350,7 +350,7 @@ export const articles: Article[] = [
         ],
       },
     ],
-    links: [["Google Business Profile guidelines","https://support.google.com/business/answer/3038177"],["Local business structured data","https://developers.google.com/search/docs/appearance/structured-data/local-business"],["Read a fictional tailoring audit","/search-review/sample"]],
+    links: [["Google Business Profile guidelines","https://support.google.com/business/answer/3038177"],["Local business structured data","https://developers.google.com/search/docs/appearance/structured-data/local-business"],["Read a sample tailoring audit","/search-review/sample"]],
     next: ["Request a search review","/contact?service=search-review"],
   },
   {

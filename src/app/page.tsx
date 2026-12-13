@@ -7,7 +7,7 @@ import { Hero } from "@/components/hero";
 import { NextStep } from "@/components/shared";
 import { pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta("/", "ClickBoost | Ottawa Web Design, SEO, Apps & AI", "Meet ClickBoost, an independent digital studio in Ottawa. Explore our websites, custom apps, search and AI work, or request a review of your search traffic.");
+export const metadata = pageMeta("/", "ClickBoost | Ottawa Web Design, SEO, Apps & AI", "Ottawa web design, SEO, apps and AI for businesses that want qualified leads, not just traffic. See our work or request a review of where your search inquiries go.");
 
 export default function HomePage() {
   return (

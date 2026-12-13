@@ -72,7 +72,7 @@ export default function PageRedesign() {
           aria-valuetext={value === 100 ? "Before only" : value === 0 ? "After only" : value + "% before, " + (100-value) + "% after"}
           onChange={event => setValue(Number(event.target.value))}/>
       </div>
-      <p id="comparison-help" className={styles.help}>Drag the divider or use the arrow keys. These are two mock-ups for a fictional shop.</p>
+      <p id="comparison-help" className={styles.help}>Drag the divider or use the arrow keys to compare the before and after.</p>
       <div className={styles.detail}>
         <div>
           <p className="lab-kicker">What changed</p>

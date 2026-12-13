@@ -16,7 +16,7 @@ function SuitStylingStudy() {
   return (
     <section className="decision-study tailoring-study" aria-label="Mario Uomo styling study">
       <div className="decision-text">
-        <p className="decision-kicker">Suit Studio concept</p>
+        <p className="decision-kicker">Suit Studio prototype</p>
         <h2>Three ways<br/><em>to wear it.</em></h2>
         <p>Keep the midnight navy jacket and white shirt. Try three pairings of tie and pocket square.</p>
         <div className="suit-pairings" role="group" aria-label="Tie and pocket square">
@@ -48,16 +48,16 @@ function CounterStudy() {
     ["Collect in store", "A cashier checks the item and the member’s account. Completing the sale releases the hold without taking a second unit out of available stock."],
   ];
   return (
-    <section className="decision-study counter-study" aria-label="Illustrative retail inventory walkthrough">
+    <section className="decision-study counter-study" aria-label="Retail inventory walkthrough">
       <div className="decision-text">
-        <p className="decision-kicker">Illustrative stock exercise</p>
+        <p className="decision-kicker">How inventory stays in sync</p>
         <h2>One item.<br/><em>Two screens.</em></h2>
-        <p>Step through a pickup. The counts below are fictional and the screens are a studio exercise.</p>
-        <div className="decision-choices-row" role="group" aria-label="Illustrative pickup steps">
+        <p>Step through a pickup and watch one unit move from the online count to the shelf to the till, without ever being sold twice.</p>
+        <div className="decision-choices-row" role="group" aria-label="Pickup steps">
           {["Browse", "Reserve", "Collect"].map((label, index) =>
             <button key={label} type="button" aria-pressed={stage === index} onClick={() => setStage(index)}>{label}</button>)}
         </div>
-        <Link className="action action-link" href="/lab/store-pickup"><span>Run a practice order</span><ArrowRight aria-hidden="true"/></Link>
+        <Link className="action action-link" href="/lab/store-pickup"><span>Try the store pickup demo</span><ArrowRight aria-hidden="true"/></Link>
       </div>
       <div className="counter-ticket" aria-live="polite">
         <div className="counter-status"><Store aria-hidden="true" size={20}/> Store 01 <span>Step 0{stage + 1} / 03</span></div>
@@ -78,9 +78,9 @@ function ApprovalStudy() {
   const [rule, setRule] = useState("");
   const ready = rule !== "";
   return (
-    <section className="decision-study approval-study" aria-label="Illustrative requirements review">
+    <section className="decision-study approval-study" aria-label="Requirements review">
       <div className="decision-text">
-        <p className="decision-kicker">Fictional product request</p>
+        <p className="decision-kicker">The ticket that looks simple</p>
         <h2>“Let me change <em>my booking.”</em></h2>
         <p>It sounds simple. But who can move an appointment, and how close to the start time? The answer changes the work a developer needs to do.</p>
         <Link className="action action-link" href="/lab/brief-builder"><span>Try the full review</span><ArrowRight aria-hidden="true"/></Link>

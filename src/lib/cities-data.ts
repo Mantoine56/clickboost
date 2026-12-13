@@ -66,7 +66,7 @@ export const cities: City[] = [
     },
     examples: {
       "web-development": ["A schedule that remembers the branch", "For a studio with classes in the Annex and North York, show the next suitable sessions at the location someone chose. Preserve the selection if they view a teacher profile and return.", "Check that the date, address and cancellation instructions all refer to the same class."],
-      seo: ["Separate service areas from offices", "A business might travel to Scarborough while taking appointments only in Midtown. Make that distinction explicit on the page and in listings so searchers understand where to go.", "Review how many useful requests reach each team and check for recurring service-area confusion."],
+      seo: ["Separate service areas from offices", "A business might travel to Scarborough while taking appointments only in Midtown. Make that distinction explicit on the page and in listings so searchers understand where to go.", "Review how many qualified requests reach each team and check for recurring service-area confusion."],
       "app-development": ["A dispatch view for the GTA", "A field team needs a workable order for visits, room for travel and a visible way to assign an urgent request. Let dispatch see confirmed stops alongside proposed changes.", "Simulate a late customer, a rescheduled visit and a temporary loss of signal."],
       "ai-implementation": ["Triage for a shared inbox", "Help an intake coordinator group inquiries by practice area, office and language. Missing information should go to a person for review.", "Compare suggested routes with staff decisions, especially when the neighbourhood and requested office differ."],
       wordpress: ["Shared content for several offices", "Build a location directory with editable hours, transit information and staff. Reuse shared service descriptions and display local exceptions beside them.", "Have an editor publish holiday hours for a single branch and inspect the directory and service pages."],
@@ -88,11 +88,11 @@ export const cities: City[] = [
     },
     proof: {
       "web-development": ["klas-studio", "A visitor looking at a private event needs to stay with that event as they explore. The same requirement applies when the visitor switches languages."],
-      seo: ["nimbleneedle", "People describe alterations by garment and by task. That distinction gives a translator a more useful starting point than a list of isolated search terms."],
+      seo: ["nimbleneedle", "People describe alterations by garment and by task. That distinction gives a translator a far stronger starting point than a list of isolated search terms."],
       "app-development": ["highties-pos", "Product names, modifiers and receipts have to stay readable during a sale. Look at the decisions behind a compact checkout interface."],
       "ai-implementation": ["spec-bot", "An approval step gives a reviewer room to catch a policy that changed in only one language. Explore the handoff from draft to reviewed instructions."],
       wordpress: ["elysian-wellness", "A service page has a lot of moving parts. A bilingual editing checklist would pair its practitioner links, booking destination and treatment details."],
-      shopify: ["mariouomo", "A shopper moving from a collection to an appointment needs the same sizing and fit information throughout. That’s a useful path to check in each language."],
+      shopify: ["mariouomo", "A shopper moving from a collection to an appointment needs the same sizing and fit information throughout. We check that path in each language."],
     },
     examples: {
       "web-development": ["A language switch that keeps your place", "Connect equivalent French and English service pages. If a visitor switches languages halfway through a venue search, keep the venue and selected date in context.", "Check both routes through a short inquiry, including validation messages and the reply."],
@@ -128,7 +128,7 @@ export const cities: City[] = [
       "web-development": ["A tour booked from another time zone", "Show the Vancouver departure time and meeting spot before asking for a reservation. Let the guest keep those details even if they open the page on another device.", "Check the calendar invite around daylight saving changes with a device set to Eastern time."],
       seo: ["Local searches across the Lower Mainland", "Review queries that mention Vancouver, Burnaby and the North Shore. Explain which areas receive delivery, where customers can visit and what changes by destination.", "Compare completed serviceable requests with calls asking whether a suburb is covered."],
       "app-development": ["A field checklist away from reception", "For a crew moving between properties, let staff save work offline and see which entries are waiting to sync. Make conflicting edits visible when the device reconnects.", "Take a test device offline, edit a record on another device and reconnect in a different order."],
-      "ai-implementation": ["A useful handoff after hours", "An assistant can collect booking questions overnight and prepare a short queue for a Vancouver team. Keep dates and time zones explicit and leave availability to the live scheduler.", "Check examples sent across midnight, ambiguous dates and requests that need urgent human review."],
+      "ai-implementation": ["An after-hours handoff that holds up", "An assistant can collect booking questions overnight and prepare a short queue for a Vancouver team. Keep dates and time zones explicit and leave availability to the live scheduler.", "Check examples sent across midnight, ambiguous dates and requests that need urgent human review."],
       wordpress: ["Seasonal event publishing", "Give a tourism editor one place to update a seasonal schedule, meeting location and cancellation notice. Feed that information into listings and event detail pages.", "Make a weather-related change and confirm that caches and translated pages show the latest notice."],
       shopify: ["Delivery beyond a local pickup area", "Separate local pickup, Lower Mainland delivery and shipped orders. Show the available options early enough for a shopper to plan around a ferry or a trip into the city.", "Use test addresses from different zones and confirm the promised delivery methods carry into checkout."],
     },
@@ -137,7 +137,7 @@ export const cities: City[] = [
     slug: "calgary", name: "Calgary", province: "Alberta",
     intro: "We help Calgary businesses turn service requests, estimates and orders into work their teams can schedule, track and complete.",
     theme: "Start with the request a crew can use.",
-    focus: "For a service team working across Calgary’s quadrants, an address, type of job and preferred time can be more useful than a long description. We design the handoff around what dispatch needs next.",
+    focus: "For a service team working across Calgary’s quadrants, an address, type of job and preferred time can matter more than a long description. We design the handoff around what dispatch needs next.",
     summaries: {
       "web-development": "We build mobile websites and quote forms for Calgary service businesses. Get the job details and location your team needs to prepare an estimate.",
       seo: "We help Calgary service teams separate seasonal search demand from changes in inquiry quality, then improve the pages that customers find.",

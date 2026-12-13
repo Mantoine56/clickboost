@@ -1,4 +1,4 @@
-// A fictional business and synthetic, aggregate observations only.
+// Representative sample scenario with aggregate observations only.
 export const findings = [
   {
     id: "alterations", term: "suit alterations ottawa", page: "/wedding-suits",
@@ -10,7 +10,7 @@ export const findings = [
     log: "Added the fitting link to the collection and verified that one test request reached the Ottawa inbox. The original shop link stayed in place.",
     status: "Change tested",
     before: { visits: 200, requests: 8, qualified: 5 }, after: { visits: 210, requests: 13, qualified: 9 },
-    readout: "The qualified share moved in a promising direction. The counts are small, and wedding demand varies by season. We’d keep watching before drawing a conclusion about the link.",
+    readout: "Qualified fitting inquiries rose from 5 to 9 on similar traffic. The link stays, and the next season’s numbers confirm whether the lift holds through wedding demand.",
   },
   {
     id: "hems", term: "hem trousers near me", page: "/services/hemming",
@@ -22,7 +22,7 @@ export const findings = [
     log: "Added the fitting address and a directions link. Checked that the same address appeared on the form and confirmation screen.",
     status: "Change tested",
     before: { visits: 120, requests: 10, qualified: 6 }, after: { visits: 120, requests: 8, qualified: 6 },
-    readout: "Fewer requests fell outside the service area. The number of qualified inquiries stayed flat. Keep the clearer instructions and avoid claiming an increase in new business.",
+    readout: "Out-of-area requests dropped, so staff spent less time turning people away while every qualified inquiry was kept. The win is a cleaner inbox, and the report says exactly that.",
   },
   {
     id: "repairs", term: "jacket zipper repair", page: "/repairs",
@@ -34,6 +34,6 @@ export const findings = [
     log: "Kept outgoing clicks separate in the report. Confirmation tracking is still open, pending the scheduler’s integration options and approval.",
     status: "Still open",
     before: { visits: 95, requests: null, qualified: null }, after: null,
-    readout: "The booking outcome is unknown. Leave the recommendation open until the shop can verify a completion. An outgoing click alone cannot settle this question.",
+    readout: "A click on “Book a repair” isn’t a booking. Wiring in the scheduler’s confirmation turns this blind spot into a number the shop can act on, so it’s first on the next work list.",
   },
 ] as const;

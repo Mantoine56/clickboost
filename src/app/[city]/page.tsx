@@ -27,7 +27,7 @@ export default async function CityPage({ params }: Props) {
     <>
       <Breadcrumbs items={[["Locations","/locations"], [city.name, "/" + city.slug]]}/>
       <Intro className="location-intro" art={city.slug === "ottawa" ? <OttawaArt /> : undefined} label={<><Link href="/locations">Locations</Link> / {city.province}</>} title={<>Digital services<br/> in <em>{city.name}.</em></>}
-        actions={<Action href="/contact" kind="blue">Talk to the studio</Action>}>
+        actions={<Action href="/contact" kind="blue">Tell us about your project</Action>}>
         <p>{city.intro}</p>
       </Intro>
       <div className="regional-note"><div className="wrap section split">

@@ -46,7 +46,7 @@ export function ReviewStart() {
           defaultValue={draft?.values.url} aria-invalid={invalid || undefined}
           aria-describedby="start-hint" onChange={() => setInvalid(false)}/>
         <button className="action action-blue" type="submit" disabled={draft?.sending}>
-          {draft?.sending ? "Sending your brief…" : "Start a request"} <ArrowRight aria-hidden="true" />
+          {draft?.sending ? "Sending your brief…" : "Review this page"} <ArrowRight aria-hidden="true" />
         </button>
       </div>
       <p id="start-hint" role={invalid ? "alert" : undefined}>{invalid

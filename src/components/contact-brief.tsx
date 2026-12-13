@@ -21,7 +21,7 @@ export function ContactBrief({ initialService, failed, preview, requestId, refer
         <h1 className={review ? "review-title" : undefined}>{review ? <>Request a <em>search review.</em></> : <>Let’s <em>talk.</em></>}</h1>
         <p className="lede">
           {review
-            ? "Show us the page, tell us who it’s for and describe a good inquiry. We’ll reply with a customer path we’d investigate and what we can measure."
+            ? "Show us the page, tell us who it’s for and describe a good inquiry. Our first reply names the first leak we’d fix."
             : "An idea, a stubborn problem or a full project brief. Tell us where you are and we’ll work out the next step together."}
         </p>
         {review ? <>
@@ -32,7 +32,7 @@ export function ContactBrief({ initialService, failed, preview, requestId, refer
         <div className="contact-details">
           <a href={"mailto:" + contact.email}>{contact.email} <ArrowUpRight aria-hidden="true" /></a>
           <a href={"tel:" + contact.tel}>{contact.phone} <ArrowUpRight aria-hidden="true" /></a>
-          <p>Ottawa, Ontario<br/> Monday to Friday, 9 am – 6 pm Eastern</p>
+          <p>Ottawa, Ontario<br/> Monday to Friday, 9 am – 6 pm Eastern<br/> English or French works.</p>
         </div>
         <Image className="contact-buddy" src="/studio/buddy.webp" alt="" width={163} height={163} unoptimized />
       </div>

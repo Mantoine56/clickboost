@@ -53,7 +53,7 @@ export default async function LabDetail({ params }: Props) {
           <div>
             <h2>{slug === "taycan" ? <>From the <em>photographs.</em></> : "Behind the demo"}</h2>
             <p>{item.note}</p>
-            {slug === "taycan" && <p>This independent visual study approximates the car’s shape and finish. Porsche has no affiliation with this experiment.</p>}
+            {slug === "taycan" && <p>Independent 3D study; unaffiliated with Porsche.</p>}
           </div>
           {slug === "taycan" && <figure className="showroom-profile">
             <Image src="/lab/profile-winter.svg" unoptimized alt="Illustration of the Taycan’s side profile, sloping roofline and gold wheels" width={1080} height={360}/>

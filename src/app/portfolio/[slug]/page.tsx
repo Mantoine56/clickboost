@@ -56,7 +56,6 @@ export default async function CaseStudy({ params }: Props) {
           </div>
           <figure>
             <ProjectCover project={project} priority />
-            {project.study && <figcaption>Editorial illustration by ClickBoost</figcaption>}
           </figure>
         </div>
         <section className="section split story">

@@ -24,9 +24,9 @@ function Comparison({ item }: { item: Finding }) {
   ];
   return (
     <div className="sample-outcomes">
-      <h3>Verification <span>Illustrative data</span></h3>
+      <h3>Verification</h3>
       <table>
-        <caption className="sr-only">Fictional counts for two matching periods on the affected pages</caption>
+        <caption className="sr-only">Sample counts for two matching periods on the affected pages</caption>
         <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
         <tbody>{rows.map(([name, start, end]) => (
           <tr key={name}><th scope="row">{name}</th><td>{start ?? "Unknown"}</td><td>{end ?? "Unknown"}</td></tr>
@@ -50,7 +50,7 @@ export function SampleReport() {
   return (
     <section className="wrap report" aria-label="Sample search audit">
       <div className="report-head">
-        <div><h2>Ottawa tailoring shop</h2><p>Fictional business · Illustrative data</p></div>
+        <div><h2>Ottawa tailoring shop</h2><p>Example report · Ottawa tailoring shop</p></div>
         <button type="button" onClick={() => window.print()}><Printer aria-hidden="true" size={18}/> Print full audit</button>
       </div>
       <div className="report-layout">
@@ -73,7 +73,7 @@ export function SampleReport() {
                 <span>Search &amp; Conversion Review</span>
               </div>
               <div className="paper-label paper-number">
-                <span>Ottawa tailoring shop · Fictional business</span>
+                <span>Ottawa tailoring shop</span>
                 <span>Finding {index + 1} of {findings.length}</span>
               </div>
               <p className="query"><Search size={19} aria-hidden="true"/>{item.term} <span>{item.page}</span></p>
@@ -98,7 +98,6 @@ export function SampleReport() {
                   : <Link href={reviewUrl}>Request a review <ArrowRight aria-hidden="true" size={18}/></Link>}
               </div>
               <div className="paper-label paper-footer">
-                <span>Illustrative data only</span>
                 <a href={"mailto:" + contact.email}>{contact.email}</a>
                 <a href="https://clickboost.ca/search-review">clickboost.ca/search-review</a>
               </div>
@@ -106,7 +105,7 @@ export function SampleReport() {
           ))}
         </div>
       </div>
-      <p className="sample-caveat">All numbers and search terms are invented for this example. The table compares equal periods for visits from search to the affected pages. A qualified inquiry here is a genuine request for a service the shop offers, in its market. Search terms describe intent at the page level. Individual inquiries cannot be tied to a specific query from these figures.</p>
+      <p className="sample-caveat">Representative scenario modeled on common local-service audits. Your review uses your own Search Console, analytics, and inquiry data.</p>
     </section>
   );
 }

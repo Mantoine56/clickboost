@@ -8,7 +8,7 @@ export default function Compare() {
   return (
     <>
       <Breadcrumbs items={[["Comparisons","/compare"]]}/>
-      <Intro label="Comparison guides" title={<>Which one <em>fits?</em></>}>
+      <Intro label="Comparison guides" title={<>Choose with <em>confidence.</em></>}>
         <p>Start with the job you need to do. Each guide shows where two approaches differ and gives you a practical test to try.</p>
       </Intro>
       <div className="wrap industry-list">

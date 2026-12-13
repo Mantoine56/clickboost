@@ -47,7 +47,7 @@ export default async function Journal({ searchParams }: Props) {
         <div className="wrap split section">
           <div>
             <h2>Journal <em>updates.</em></h2>
-            <p>Ask the studio to email you about new articles. We’ll confirm your address before adding you. You can opt out by email. <Link href="/privacy" className="text-link">Privacy policy</Link></p>
+            <p>New guides by email—only when we publish something worth reading. Opt out anytime. <Link href="/privacy" className="text-link">Privacy policy</Link></p>
           </div>
           <InquiryForm initialService="journal" failed={status === "failed"} requestId={randomUUID()} preview={isPreview()}/>
         </div>

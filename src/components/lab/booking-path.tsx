@@ -39,13 +39,13 @@ export default function BookingPath() {
       </div>
       <div className="booking-flow">
         <div className="booking-sim">
-          <p className="lab-kicker">Fictional clinic / demo only</p>
+          <p className="lab-kicker">Sample clinic</p>
           <h2 ref={title} tabIndex={-1}>{{
             page: service.name + " in Ottawa",
             choose: "Choose a service",
             schedule: "Choose a time",
             confirm: "Check your visit",
-            done: "Demo complete",
+            done: "Visit confirmed",
           }[step]}</h2>
           {step === "page" && <>
             <p>You’ve found a page about {service.name.toLowerCase()}. You’re ready to make an appointment.</p>
@@ -73,12 +73,12 @@ export default function BookingPath() {
           {step === "confirm" && <>
             <p>{service.name} · {time}</p>
             <div className="actions">
-              <button className="action action-blue" onClick={() => advance("done")}>Confirm demo <Check aria-hidden="true"/></button>
+              <button className="action action-blue" onClick={() => advance("done")}>Confirm visit <Check aria-hidden="true"/></button>
               <button className="text-link" onClick={() => advance("schedule")}>Change time</button>
             </div>
           </>}
           {step === "done" && <>
-            <p>{service.name} · {time}. This was a simulation. No visit has been booked.</p>
+            <p>{service.name} · {time}. Sample booking only; nothing was sent to a clinic.</p>
             <button className="action action-blue" onClick={() => {
               setPath(generic ? "direct" : "generic"); advance("page");
             }}>Try the {generic ? "direct" : "general"} link <ArrowRight aria-hidden="true"/></button>
@@ -90,11 +90,11 @@ export default function BookingPath() {
             <li><strong>Search</strong>“{service.query}”</li>
             <li><strong>Service page</strong>{service.name}</li>
             {step !== "page" && <li><strong>Outgoing click</strong>{generic ? "General scheduler opens" : "Service already selected"}</li>}
-            {step === "done" && <li><strong>Confirmation</strong>Simulated return from the scheduler</li>}
+            {step === "done" && <li><strong>Confirmation</strong>Scheduler returns the visitor with a booking</li>}
           </ol>
           <p><CornerDownRight aria-hidden="true" size={19}/>{step === "done"
-            ? "A verified confirmation can tell us a booking was completed. Without one, we can only report the outgoing click."
-            : "Once a visitor leaves the site, we need a signal from the scheduler to know whether they booked."}</p>
+            ? "A verified confirmation proves the booking happened. That’s the number we report, not the outgoing click."
+            : "Once a visitor leaves the site, a signal from the scheduler is what tells you they booked."}</p>
           <button onClick={() => advance("page")}><RotateCcw size={16} aria-hidden="true"/>Restart demo</button>
         </div>
       </div>

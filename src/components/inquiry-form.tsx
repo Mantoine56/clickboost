@@ -256,19 +256,19 @@ export function InquiryForm({ initialService, requestId, reference, failed = fal
               </div>
               {field("budget", "Budget in mind", false)}
             </details>
-            <p className="form-note">Leave out passwords, customer names and private records. We’ll use your details to respond to this inquiry. <Link href="/privacy" target="_blank" rel="noopener" className="text-link">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p>
+            <p className="form-note">We’ll use your details to respond to this inquiry. <Link href="/privacy" target="_blank" rel="noopener" className="text-link">Privacy policy<span className="sr-only"> (opens in a new tab)</span></Link></p>
           </>
         )}
         <button type="submit" className="action action-blue" disabled={sending}>
           {sending ? <>Sending…<LoaderCircle className="spinner" aria-hidden="true" /></>
-            : <>{journal ? "Request updates" : review ? "Request a review" : "Send message"}<ArrowUpRight aria-hidden="true" /></>}
+            : <>{journal ? "Get updates" : review ? "Request a review" : "Send message"}<ArrowUpRight aria-hidden="true" /></>}
         </button>
       </fieldset>
       <div role="alert">
         {failure && <p className="form-error">{failure} <a className="text-link" href={"mailto:" + contact.email}>{contact.email}</a></p>}
       </div>
       {draft && !sending && <div className="draft-note">
-        <span>{confirmDiscard ? "Clear your answers?" : "Draft kept in this tab until you reload."}</span>
+        <span>{confirmDiscard ? "Clear your answers?" : "Draft saved in this tab."}</span>
         <button type="button" className="text-link" onClick={() => {
           if (!confirmDiscard) return setConfirmDiscard(true);
           clear();

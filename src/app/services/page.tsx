@@ -9,7 +9,7 @@ export default function ServicesPage() {
   return (
     <>
       <Breadcrumbs items={[["Services", "/services"]]} />
-      <Intro label="Services" title={<>What can we <em>build?</em></>} actions={<Action href="/contact" kind="blue">Talk to the studio</Action>}>
+      <Intro label="Services" title={<>What we <em>build.</em></>} actions={<Action href="/contact" kind="blue">Talk to the studio</Action>}>
         <p>Start with the part that needs to work better. We can help someone find your business, book a visit or do a whole day’s work in an app.</p>
       </Intro>
       <ServiceList all />

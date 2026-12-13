@@ -57,11 +57,15 @@ export default async function ComparisonPage({ params }: Props) {
           </tbody>
         </table>
         <div className="guide-exercise">
-          <Label>Try this</Label>
+          <Label>How to decide</Label>
           <div><h3>{guide.test[0]}</h3><p>{guide.test[1]}</p>
             <Action href={guide.service[1]} kind="link">{guide.service[0]}</Action>
           </div>
         </div>
+      </section>
+      <section className="wrap section split">
+        <div><Label>Our take</Label><h2>Where we <em>land.</em></h2></div>
+        <div className="prose"><p className="lead-paragraph">{guide.ourTake}</p></div>
       </section>
       <Questions entries={guide.faqs}/>
       <section className="wrap section split regional-links">

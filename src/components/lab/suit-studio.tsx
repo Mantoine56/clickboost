@@ -123,7 +123,7 @@ function Styling({ initial }: { initial: string }) {
             </div>
           </fieldset>
         ))}
-        <p className="lab-tip">Colours are illustrative studies based on Mario Uomo photography. Confirm fabrics and fit in store.</p>
+        <p className="lab-tip">648 combinations rendered from a single Mario Uomo photograph. Confirm final cloth and fit in store.</p>
       </div>
     </div>
   );

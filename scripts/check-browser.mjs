@@ -345,10 +345,10 @@ await scenario("journal-request",async p=>{
   await visit(p,"/blog#updates");
   await p.waitForFunction(()=>document.querySelector(".journal-form").noValidate);
   await field(p,"email").fill("invalid");
-  await click(p,"Request updates");
+  await click(p,"Get updates");
   await active(p,"#email");
   await field(p,"email").fill(person.email);
-  await click(p,"Request updates");
+  await click(p,"Get updates");
   await active(p,".form-success");
   assert.equal(interactions.at(-1).service,"journal");
   assert.deepEqual(interactions.at(-1).fields.sort(),["email","requestId","service","source","website"]);
@@ -578,7 +578,7 @@ await scenario("booking-path",async p=>{
   await click(p,"Change time");
   await click(p,"Fri, 3 pm");
   assert.match(await p.locator(".booking-sim").innerText(),/Fri, 3 pm/);
-  await click(p,"Confirm demo");
+  await click(p,"Confirm visit");
   assert.equal(await count(),4);
   await checked(p,"Simulated booking confirmation");
   await click(p,"Try the direct link");
@@ -587,7 +587,7 @@ await scenario("booking-path",async p=>{
   await p.locator(".booking-sim h2").filter({hasText:"Choose a time"}).waitFor();
   assert.equal(await count(),3);
   await click(p,"Wed, 1 pm");
-  await click(p,"Confirm demo");
+  await click(p,"Confirm visit");
   assert.equal(await count(),4);
   await screenshot(p,"booking-390",true);
   await click(p,"Restart demo");
@@ -872,7 +872,7 @@ await scenario("limited-crypto",async p=>{
   await p.addInitScript(()=>Object.defineProperty(Crypto.prototype,"randomUUID",{value:undefined}));
   await visit(p,"/");
   await p.locator("#start-page").fill("example.ca/start");
-  await click(p,"Start a request");
+  await click(p,"Review this page");
   await p.waitForURL(base+"/contact?service=search-review");
   const first=await field(p,"requestId").inputValue();
   assert.match(first,/^[0-9a-f-]{36}$/);

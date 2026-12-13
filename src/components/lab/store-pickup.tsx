@@ -43,7 +43,7 @@ export default function StorePickup() {
   return (
     <div className={styles.demo} data-lab="store-pickup">
       <div className={styles.bar}>
-        <div><span className={styles.dot}/> Good Light <span className={styles.sub}>Fictional store</span></div>
+        <div><span className={styles.dot}/> Good Light <span className={styles.sub}>Demo shop</span></div>
         <button type="button" onClick={() => act("reset")}><RotateCcw aria-hidden="true" size={16}/> Reset demo</button>
       </div>
       <div className={styles.desks}>

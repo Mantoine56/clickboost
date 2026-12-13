@@ -60,7 +60,7 @@ export default async function CityService({ params }: Props) {
           <div><Label>Local example</Label><h2>{example[0]}</h2></div>
           <div className="prose">
             <p>{example[1]}</p>
-            <h3>What we’d test</h3>
+            <h3>How we prove it works</h3>
             <p>{example[2]}</p>
           </div>
         </section>
