@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { StudioSession, SubmissionUpdates } from "@/components/studio-session";
+import { gaMeasurementId } from "@/lib/analytics";
 import { publicPaths } from "@/lib/paths";
 import { isPreview } from "@/lib/deployment";
 import { Header } from "@/components/layout/header";
@@ -25,11 +26,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#faf9f6" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const analytics = Boolean(process.env.VERCEL) && !isPreview();
+  const gaId = analytics ? gaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID) : undefined;
   return (
     <html lang="en-CA" data-scroll-behavior="smooth" className={`${sans.variable} ${italic.variable} ${note.variable}`}>
       <body id="top">
         <JsonLd data={businessSchema} />
-        <StudioSession paths={publicPaths} analytics={Boolean(process.env.VERCEL) && !isPreview()}>
+        <StudioSession paths={publicPaths} analytics={analytics} gaId={gaId}>
           <Header />
           <main id="main-content" tabIndex={-1}><SubmissionUpdates/>{children}</main>
           <Footer />

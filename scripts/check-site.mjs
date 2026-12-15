@@ -9,6 +9,7 @@ const original=await lines("public-paths.txt");
 const bookmarks=await lines("journal-bookmarks.txt");
 const comparisons=["wordpress-vs-nextjs","shopify-vs-woocommerce","custom-vs-template-websites","seo-vs-paid-advertising","ai-chatbots-vs-traditional-support"].map(slug=>"/compare/"+slug);
 const added=["/industries","/compare","/search-review","/search-review/sample","/terms","/privacy","/portfolio/ribers-suits","/portfolio/klas-studio",
+  "/blog/ottawa-local-seo-google-maps-and-ai-search","/blog/why-canadian-business-websites-stay-unindexed-in-google",
   "/lab","/lab/taycan","/lab/suit-studio","/lab/product-viewer","/lab/store-pickup","/lab/brief-builder","/lab/page-redesign"];
 const expected=[...original,...comparisons,...added];
 const redirects = new Map([

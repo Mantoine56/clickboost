@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, LoaderCircle } from "lucide-react";
 import { track } from "@vercel/analytics";
+import { attributionEventParams, readAttribution, trackEvent } from "@/lib/analytics";
 import { contact } from "@/lib/site";
 import { topics, readContact, contactIssues, type Field, type Issues, limits, websiteUrl } from "@/lib/contact";
 import { newRequestId, useStudio, type Draft, type Reference } from "./studio-session";
@@ -139,6 +140,12 @@ export function InquiryForm({ initialService, requestId, reference, failed = fal
       if (analytics && !preview && data.outcome === "accepted") {
         track(journal ? "Journal request accepted" : "Inquiry accepted", {
           service: topic, source: entry.source,
+        });
+        trackEvent("generate_lead", {
+          service: topic,
+          source_page: entry.source,
+          form_kind: kind,
+          ...attributionEventParams(readAttribution()),
         });
       }
     } catch {

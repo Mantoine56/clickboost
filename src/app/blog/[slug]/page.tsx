@@ -28,6 +28,7 @@ export default async function JournalPost({ params }: Props) {
   const post = articleBySlug(slug);
   if(!post) notFound();
   const path = "/blog/" + slug;
+  const updated = post.publishDate > "2026-12-12" ? post.publishDate : "2026-12-12";
   const contents = <ol>{post.sections.map(s => <li key={s.id}><a href={"#"+s.id}>{s.heading}</a></li>)}</ol>;
   return (
     <>
@@ -61,7 +62,7 @@ export default async function JournalPost({ params }: Props) {
             <p className="lead-paragraph">{post.opening}</p>
             {post.sections.map(s => (
               <section key={s.id} id={s.id}>
-                <h2 id={legacyHeadings[slug][s.id]}>{s.heading}</h2>
+                <h2 id={legacyHeadings[slug]?.[s.id]}>{s.heading}</h2>
                 {s.copy.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 {s.list && <ul>{s.list.map(line => <li key={line}>{line}</li>)}</ul>}
               </section>
@@ -69,7 +70,7 @@ export default async function JournalPost({ params }: Props) {
             <div className="story-sources">
               <h2>Further reading</h2>
               {post.links.map(([title,href]) => <Link key={href} href={href} className="text-link">{title}</Link>)}
-              <p>Updated <time dateTime="2026-12-12">December 12, 2026</time></p>
+              <p>Updated <time dateTime={updated}>{formatDate(updated)}</time></p>
             </div>
             <Action kind="blue" href={post.next[1]}>{post.next[0]}</Action>
           </div>

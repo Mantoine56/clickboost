@@ -22,6 +22,142 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "ottawa-local-seo-google-maps-and-ai-search", topic: "seo", publishDate: "2026-12-14", art: "ottawa",
+    title: "Ottawa local SEO for Google Maps and AI search",
+    excerpt: "A practical guide for Ottawa service businesses on Google Business Profile, local service pages, bilingual EN/FR signals, structured data and AI search.",
+    opening: "Consider an example: a resident in Westboro opens Google Maps to find a dental clinic, while a business owner in Kanata asks ChatGPT or Google AI Overviews to recommend an Ottawa accounting firm that works in both English and French. Both people skip generic homepages. They want clear proof of what you offer, which neighbourhood or service area you cover, whether staff can help in their language and how to book.",
+    sections: [
+      {
+        id: "google-maps", heading: "Align Google Business Profile with your site",
+        copy: [
+          "Google Maps and the local pack start with your Google Business Profile, yet many Ottawa service businesses treat the profile as a one-time setup. Your primary category carries the strongest relevance signal, followed by accurate secondary categories, itemized services, current hours and genuine photographs of your space or work. Keep the business name faithful to your real-world signage rather than stuffing extra city or service keywords that can trigger a profile suspension.",
+          "Check where the profile’s website and appointment buttons actually land. As an example, a physiotherapy clinic with one office in the Glebe and another in Orléans should link each profile to its dedicated location page rather than sending everyone to a general homepage. Pair that accuracy with a steady, policy-compliant review habit: ask customers consistently after completed visits without incentives or selective gating, and answer recurring questions from reviews—such as parking, OC Transpo access or a side-street entrance—directly on your location page.",
+        ],
+      },
+      {
+        id: "bilingual-signals", heading: "Handle Ottawa and Gatineau bilingual signals cleanly",
+        copy: [
+          "Across Ottawa, Orléans, Vanier and Gatineau, potential customers search in English, French or a mix of both. Combining both languages inside one mixed heading or dropping a single translated paragraph at the bottom of an English page makes it harder for search engines and visitors to tell which language the page serves. If you market actively in both languages, give French service pages their own clean, crawlable URLs, pair equivalent English and French pages with reciprocal hreflang tags for en-CA and fr-CA, and ensure each language version carries its own self-referencing canonical.",
+          "Carry the chosen language through the whole conversion path. A French search result that hands a Gatineau visitor to an English-only intake form, validation error or booking confirmation creates immediate friction. Review how local residents actually phrase queries in each language instead of relying on word-for-word machine translation, and make bilingual availability explicit on both your website and your Google Business Profile attributes.",
+        ],
+      },
+      {
+        id: "service-pages", heading: "Build distinct local service pages",
+        copy: [
+          "A single catch-all “Services” page rarely competes against local businesses that give each core offering its own focused landing page. In a local service market, someone searching for emergency furnace repair in Barrhaven has different intent from someone comparing annual maintenance plans. Separate high-intent services into dedicated pages that explain scope, what happens at a first visit, realistic preparation steps and how to request a quote or appointment.",
+          "Be honest about location structure. Create separate location pages only when a business operates distinct branches with different addresses, hours, practitioners or booking calendars. If you operate from one Ottawa base and travel to surrounding neighbourhoods, a single well-structured Ottawa service page that states your coverage area plainly performs better—and avoids doorway-page duplication—than ten thin pages where only the suburb name changes.",
+        ],
+      },
+      {
+        id: "nap-consistency", heading: "Keep NAP and local citations consistent",
+        copy: [
+          "Consistent name, address and phone details (NAP) still matter because both local map algorithms and AI retrieval pipelines cross-check facts across multiple sources. Audit your website footer, contact page, Google Business Profile, Apple Business Connect, Bing Places, local business associations and industry directories for mismatches.",
+          "Pay special attention to retired phone numbers, old suite numbers after an office move and outdated booking links left on third-party listings. Store canonical business details in one place inside your website’s data model so a change to holiday hours or a suite number updates the visible page and its metadata together.",
+        ],
+      },
+      {
+        id: "structured-data", heading: "Publish verifiable structured data",
+        copy: [
+          "Structured data in JSON-LD helps Google and automated answer engines interpret who you are, where you operate and which services you sell without guessing. Use the most specific accurate LocalBusiness subtype for your company—paired with Service, BreadcrumbList and FAQPage markup where visible questions and answers exist on the page.",
+          "Every field in structured data must match the visible page copy. Include verified address or service-area details, phone numbers, languages supported through knowsLanguage or availableLanguage, and links to your primary service pages. Clean, validated markup never guarantees a specific search feature, but it removes ambiguity when machines extract business facts.",
+        ],
+      },
+      {
+        id: "ai-search", heading: "Make your facts legible to AI search engines",
+        copy: [
+          "Tools such as ChatGPT, Gemini, Perplexity and Google AI Overviews assemble local recommendations from live search indexes, business directories, customer reviews and crawlable pages on your own domain. You can’t force an AI system to cite your business, but you can remove the technical and editorial blockers that keep your site out of the candidate set.",
+        ],
+        list: [
+          "Allow reputable search and AI crawlers to fetch public service pages in robots.txt while keeping private forms, staging sites and admin tools restricted.",
+          "Place clear, direct answers near the top of every core service page—what the service covers, where in Ottawa or Gatineau it is delivered, languages offered and how to book—in server-rendered HTML rather than hidden tabs or image-only graphics.",
+          "State practical boundaries plainly, such as which garment alterations, clinical treatments or commercial project sizes you accept, so AI summaries match you with qualified inquiries instead of poor-fit requests.",
+          "Corroborate key facts across your site, Google Business Profile and trusted local directories so answer engines encounter consistent details rather than conflicting addresses or hours.",
+          "Maintain an up-to-date XML sitemap and consider a concise Markdown overview such as /llms.txt so automated systems can locate flagship services, worked examples and comparison guides directly.",
+        ],
+      },
+      {
+        id: "measurement", heading: "Measure qualified inquiries, not just clicks",
+        copy: [
+          "Impressions, map views and click-through rates tell you whether people saw your listing, not whether your team earned useful work. Pair Google Search Console query and landing-page data with Google Business Profile call and direction trends, then review those alongside actual qualified requests in your inbox, phone log or booking system.",
+          "Separate outgoing clicks—such as opening a third-party scheduler or tapping a phone link—from confirmed appointments and scoped quotes. Keep personal customer details out of analytics tools, log the date of each profile or page update, and compare equivalent time windows so Ottawa’s seasonal shifts—like winter weather spikes or summer slowdowns—don’t get mistaken for SEO gains or losses.",
+        ],
+      },
+    ],
+    links: [
+      ["Ottawa SEO services", "/ottawa/seo"],
+      ["Search & Conversion Review", "/search-review"],
+      ["Sample Ottawa search audit", "/search-review/sample"],
+      ["Technical & local SEO approach", "/services/seo"],
+      ["Compare SEO and paid advertising", "/compare/seo-vs-paid-advertising"],
+    ],
+    next: ["Request a Search & Conversion Review", "/search-review"],
+  },
+  {
+    slug: "why-canadian-business-websites-stay-unindexed-in-google", topic: "web", publishDate: "2026-12-14", art: "search",
+    title: "Why Canadian business websites stay unindexed in Google",
+    excerpt: "How to diagnose Canadian sites stuck in “Discovered – currently not indexed” or deep page rankings: internal links, city pages, 308 redirects and rendering.",
+    opening: "Imagine a Canadian service business that launches a redesigned website with dedicated pages for Ottawa, Toronto and Montréal. Two weeks later, the XML sitemap reports zero errors in Google Search Console, yet dozens of URLs sit in “Discovered – currently not indexed” and key service pages stall back on page six or seven. A valid sitemap tells Google a page exists; it doesn’t prove the page deserves crawl priority or index space.",
+    sections: [
+      {
+        id: "crawl-vs-index", heading: "Read what Search Console is really telling you",
+        copy: [
+          "Start by separating the two most common exclusion buckets in Search Console. “Discovered – currently not indexed” means Google knows the URL—usually from a sitemap or a link—but chose not to crawl it yet because of perceived priority, weak internal signals or site-wide crawl pacing. “Crawled – currently not indexed” means Googlebot fetched the page, evaluated its content and decided it didn’t add enough unique value to keep in the index right now.",
+          "Timing matters after a launch or structural rebuild. Google’s discovery, recrawl and re-ranking cycle commonly takes two to three weeks per batch of changes, and Search Console reporting itself lags by a few days. Rewriting titles, headings and body copy every couple of days resets that evaluation window and makes it nearly impossible to isolate which fix actually helped.",
+        ],
+      },
+      {
+        id: "internal-links", heading: "Audit crawl depth and internal linking",
+        copy: [
+          "An XML sitemap is a fallback discovery mechanism, not a substitute for internal architecture. When a high-intent service or city page sits three or four clicks away from the homepage—reachable only through a nested dropdown, a footer index or a closed loop of sibling links—crawlers treat it as secondary compared with pages surfaced prominently across your site.",
+          "Inspect both link count and anchor context. In many multi-service builds, city pages receive only boilerplate navigation links labelled with a bare city name or generic service title, while zero editorial guides, case studies or comparison pages ever link to them. Adding relevant contextual links with descriptive phrasing from authoritative hub pages and practical articles shortens crawl depth and clarifies which queries each destination is meant to answer.",
+        ],
+      },
+      {
+        id: "city-pages", heading: "Differentiate multi-city pages without doorway duplication",
+        copy: [
+          "One of the fastest ways for a Canadian business website to stall in Google’s index is cloning a single service template across Ottawa, Toronto, Montréal, Vancouver and Calgary and swapping only the city name and headline. Search engines recognize thin location swaps as near-duplicate doorway pages—either refusing to index the variants or parking them deep in the results where searchers rarely look.",
+          "Earn separate city URLs with genuine local differentiation. As an example, a website serving multiple Canadian markets should reflect real operational differences: bilingual English and French continuity in Montréal and the Ottawa–Gatineau region, multi-branch or GTA service-area boundaries in Toronto, Pacific time scheduling and regional delivery zones in Vancouver, or quadrant-based dispatch and seasonal demand in Calgary. Tie each page to relevant project proof and the right local intake step—and when two markets require identical information, consolidate them into one stronger regional page rather than multiplying thin URLs.",
+        ],
+      },
+      {
+        id: "redirects-canonicals", heading: "Check 308 redirects and canonical hygiene",
+        copy: [
+          "Redesigns and domain cleanups frequently leave behind subtle routing friction that dilutes crawl budget and splits historical link equity. Watch for multi-hop redirect chains, temporary 307 or 302 redirects where a permanent redirect belongs—such as a www subdomain redirecting temporarily instead of using a permanent 308—or retired service and portfolio slugs returning soft 404 errors.",
+          "Map every retired URL with a single permanent 308 or 301 redirect straight to its closest live equivalent while preserving useful query parameters. Confirm that every indexable route returns HTTP 200, emits exactly one absolute self-referencing canonical tag matching the URL listed in sitemap.xml, and carries no leftover preview noindex header in production.",
+        ],
+      },
+      {
+        id: "rendering-speed", heading: "Deliver fast, server-rendered HTML",
+        copy: [
+          "Google can execute JavaScript, but client-side rendering still adds crawl cost and delay compared with clean server-rendered HTML. When primary headings, service copy, internal links or structured data only appear after heavy scripts hydrate—or when slow server responses force Googlebot to throttle crawl rate—newer pages stay queued behind faster, clearer competitors.",
+          "Verify what Google actually receives using Search Console’s URL Inspection tool. Check the raw HTML response for your title, unique H1, core copy, JSON-LD and crawlable anchor tags, then review mobile Core Web Vitals so large unoptimized hero assets or layout shifts aren’t degrading the mobile experience that Google primarily evaluates.",
+        ],
+      },
+      {
+        id: "diagnostic-checklist", heading: "A six-step indexation audit before rewriting copy",
+        copy: [
+          "Before tearing up page copy on URLs that haven’t even been crawled yet, work through a structured diagnostic pass so every fix addresses a verified bottleneck.",
+        ],
+        list: [
+          "Export all unindexed URLs from Search Console and group them by template—city pages, articles, case studies or comparison guides—to reveal systemic architecture gaps rather than isolated glitches.",
+          "Inspect five representative URLs in URL Inspection to confirm HTTP 200 status, clean response headers, matching self-canonical tags and complete server-rendered content.",
+          "Count contextual inbound links and click depth from the homepage to every stalled cluster, prioritizing commercial pages that already earn impressions on pages five through eight.",
+          "Compare overlapping city and service pages side by side; merge thin near-duplicates or expand deserving pages with concrete local context, proof and a clear inquiry path.",
+          "Audit legacy URLs, apex versus www redirects and sitemap last-modified dates so crawlers spend effort on canonical live pages instead of temporary redirects or chains.",
+          "Ship fixes in clean, dated batches and allow two to three weeks between edits on the same URL so Search Console reflects cause and effect reliably.",
+        ],
+      },
+    ],
+    links: [
+      ["Ottawa web design & development", "/ottawa/web-development"],
+      ["Toronto web design & development", "/toronto/web-development"],
+      ["Toronto SEO services", "/toronto/seo"],
+      ["Montréal SEO services", "/montreal/seo"],
+      ["Search & Conversion Review", "/search-review"],
+    ],
+    next: ["Explore our Search & Conversion Review", "/search-review"],
+  },
+  {
     slug: "enterprise-ai-for-small-business-playbook-2026", topic: "ai", publishDate: "2026-03-20", art: "ai",
     title: "Enterprise AI for small business, one workflow at a time",
     excerpt: "How a small team can test an AI assistant, check the cost of corrections and decide who gets the final say.",

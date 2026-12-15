@@ -1,21 +1,15 @@
 import type { NextConfig } from "next";
+import { buildContentSecurityPolicy, gaMeasurementId } from "./src/lib/analytics";
+import { isPreview } from "./src/lib/deployment";
 
 // Static pages need Next's inline bootstrap. Shaders and the local mesh
 // decoders use WebAssembly and blob workers, without a third-party CDN.
-const productionPolicy = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self' data:",
-  "media-src 'self' blob:",
-  "connect-src 'self' blob: data:",
-  "worker-src 'self' blob:",
-  "object-src 'none'",
-  "base-uri 'none'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join("; ");
+// When a valid GA4 measurement ID is configured outside preview mode,
+// allow only the minimal Google Analytics origins.
+function productionPolicy() {
+  const enableGa4 = Boolean(gaMeasurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID)) && !isPreview();
+  return buildContentSecurityPolicy(enableGa4);
+}
 
 const nextConfig: NextConfig = {
   devIndicators: false,
@@ -42,7 +36,7 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: [
-          ...(process.env.NODE_ENV === "production" ? [{ key: "Content-Security-Policy", value: productionPolicy }] : []),
+          ...(process.env.NODE_ENV === "production" ? [{ key: "Content-Security-Policy", value: productionPolicy() }] : []),
           {
             key: "X-Frame-Options",
             value: "DENY",

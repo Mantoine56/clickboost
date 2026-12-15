@@ -7,6 +7,8 @@ import Link from "next/link";
 import { X } from "lucide-react";
 import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
 import { track } from "@vercel/analytics";
+import { GoogleAnalytics } from "./google-analytics";
+import { trackEvent } from "@/lib/analytics";
 import type { ContactData } from "@/lib/contact";
 
 export type Reference = { id: string; label: string; path: string };
@@ -80,8 +82,8 @@ export function SubmissionUpdates() {
 
 // This provider lives as long as the open document. It never serializes a
 // draft to the URL, browser storage, a cookie or a server component.
-export function StudioSession({ paths, analytics, children }: {
-  paths: string[]; analytics: boolean; children: ReactNode;
+export function StudioSession({ paths, analytics, gaId, children }: {
+  paths: string[]; analytics: boolean; gaId?: string; children: ReactNode;
 }) {
   const [drafts, setDrafts] = useState<Drafts>({});
   const [updates, setUpdates] = useState<Updates>({});
@@ -130,8 +132,14 @@ export function StudioSession({ paths, analytics, children }: {
         forwardPath.current = url.pathname;
       }
       if (!analytics || !paths.includes(pathname)) return;
-      if (url.protocol === "mailto:") track("Email intent", { page: pathname });
-      if (url.protocol === "tel:") track("Phone intent", { page: pathname });
+      if (url.protocol === "mailto:") {
+        track("Email intent", { page: pathname });
+        trackEvent("click_email", { page_path: pathname });
+      }
+      if (url.protocol === "tel:") {
+        track("Phone intent", { page: pathname });
+        trackEvent("click_phone", { page_path: pathname });
+      }
     }
     function interact(e: Event) {
       if (!analytics || explored || !paths.includes(pathname) || !pathname.startsWith("/lab/")) return;
@@ -139,6 +147,7 @@ export function StudioSession({ paths, analytics, children }: {
       if (e instanceof KeyboardEvent && !["Enter", " ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
       explored = true;
       track("Lab interaction", { demo: pathname });
+      trackEvent("lab_interaction", { demo_path: pathname });
     }
     document.addEventListener("click", visit, true);
     document.addEventListener("pointerdown", interact, true);
@@ -165,6 +174,7 @@ export function StudioSession({ paths, analytics, children }: {
     <Context.Provider value={{ drafts, setDrafts, analytics, updates, report, source: () => referrer.current || "/contact" }}>
       {children}
       {analytics && <Analytics beforeSend={beforeSend} />}
+      {analytics && gaId && <GoogleAnalytics measurementId={gaId} paths={paths} enabled={analytics} />}
     </Context.Provider>
   );
 }
