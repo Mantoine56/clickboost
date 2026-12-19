@@ -30,11 +30,30 @@ export function JournalRows({ posts }: { posts: Article[] }) {
   );
 }
 
+function featuredArticles(limit: number) {
+  const picked: Article[] = [];
+  const seen = new Set<Article["topic"]>();
+  for (const post of articles) {
+    if (picked.length === limit) break;
+    if (!seen.has(post.topic)) {
+      seen.add(post.topic);
+      picked.push(post);
+    }
+  }
+  for (const post of articles) {
+    if (picked.length === limit) break;
+    if (!picked.includes(post)) picked.push(post);
+  }
+  return picked;
+}
+
 export function RecentArticles({ current }: { current?: Article }) {
   const related = articles.filter(post => current !== post);
+  const idx = current ? articles.indexOf(current) : -1;
+  const rotated = idx >= 0 ? [...articles.slice(idx + 1), ...articles.slice(0, idx)] : related;
   const sorted = current
-    ? [...related.filter(p => p.topic === current.topic), ...related.filter(p => p.topic !== current.topic)]
-    : [articles[0], articles[1], articles[5]];
+    ? [...rotated.filter(p => p.topic === current.topic), ...rotated.filter(p => p.topic !== current.topic)]
+    : featuredArticles(3);
   return (
     <section className="wrap section recent-articles">
       <SectionHead link="All articles" href="/blog">

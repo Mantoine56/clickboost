@@ -22,6 +22,150 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "booking-flow-leaks-canadian-clinics-and-venues", topic: "web", publishDate: "2026-12-19", art: "mail",
+    title: "Where Canadian clinic and venue booking flows lose inquiries",
+    excerpt: "How Canadian wellness clinics and event venues fix booking handoffs, mobile friction, bilingual EN/FR continuity and search-to-appointment leaks.",
+    opening: "Consider an example: a patient in Ottawa searches on their phone for physiotherapy near Kanata, reads a detailed treatment page and taps “Book now.” Instead of opening a physiotherapy schedule, the link drops them onto a generic third-party portal listing forty services across three clinics under unfamiliar clinical labels. Meanwhile, an event planner in Toronto looks for a private room for a twenty-person team dinner and finds only a single contact box that asks neither for the date nor the occasion. Both websites earned the right search visitor—and both quietly lost the booking before anyone saw an inquiry.",
+    sections: [
+      {
+        id: "search-to-handoff", heading: "Trace the path from search result to calendar",
+        copy: [
+          "Most clinic and venue websites treat search landing pages and booking as two separate systems. Service copy lives on WordPress or Next.js, while appointment calendars, intake forms or private-event requests live inside an outside tool. When those two halves don’t share context, visitors have to repeat decisions they already made—re-selecting a treatment, guessing which practitioner handles an initial assessment or hunting for the right branch address.",
+          "Look at how public architectural choices close that gap. On our work with Elysian Wellness in Ottawa, we mapped treatment pages directly into Juvonno so someone reading about physiotherapy enters the scheduler with that choice intact rather than starting from a blank menu. We also check the route back on mobile, because visitors routinely jump back from a calendar to confirm parking, hours or preparation notes before committing.",
+        ],
+      },
+      {
+        id: "occasion-and-intake", heading: "Match the intake path to the occasion",
+        copy: [
+          "Event venues and culinary studios face a different version of the same leak. A couple signing up for a Friday cooking class wants a live schedule and a waitlist link; an office planner arranging a private dinner or wedding needs room photographs, capacity cues and a direct way to check a date. Routing both guests through one generic contact form creates slow email ping-pong for staff and stalls visitors who are ready to commit.",
+          "With Klas Studio in Ottawa, we organized classes, weddings and team events into distinct paths where the page title, photographs and next action match the occasion the guest searched for. Private-event inquiries start directly with the date and group size—the two operational facts a coordinator needs first—while public classes route straight to the schedule and waitlist.",
+        ],
+      },
+      {
+        id: "third-party-schedulers", heading: "Keep context across third-party schedulers",
+        copy: [
+          "Third-party schedulers save clinic and venue staff hours of manual administration, yet the cross-domain handoff is where qualified leads quietly disappear. Imagine a multi-branch Toronto wellness practice with offices in North York and Midtown: if every booking button points to one top-level portal URL, a searcher who intentionally opened the North York page can land on an availability view for the wrong office and leave.",
+          "Treat external booking links as part of your website architecture. Use deep links by branch and service wherever the scheduler supports them, align service labels between your website headings and calendar menus, and test what happens when a treatment changes or a practitioner updates hours. Keep key homepage and service media inside your own publishing workflow rather than pulling heavy third-party widgets onto the initial load, so mobile visitors reach the booking control cleanly.",
+        ],
+      },
+      {
+        id: "mobile-friction", heading: "Eliminate mobile friction before the final tap",
+        copy: [
+          "Many Canadian clinic and venue inquiries start on a phone—on transit, during a lunch break or directly from Google Maps. Desktop previews routinely miss real mobile friction: floating chat widgets covering the submit button, banners shifting layout mid-tap, cramped date pickers or validation errors that wipe entered details when someone mistypes a phone number.",
+          "Test the full booking path with one hand on a phone. Enlarge the text size, rotate the screen and deliberately submit an incomplete form to verify focus moves straight to the first error with clear instructions. Place the branch address and phone link beside the primary action so visitors who want to confirm an accessibility detail or room question don’t have to hunt through the footer.",
+        ],
+      },
+      {
+        id: "bilingual-continuity", heading: "Preserve English and French continuity end to end",
+        copy: [
+          "Across Ottawa, Gatineau, Orléans and bilingual communities in Toronto and Montréal, sudden language switches break trust right at the finish line. A clinic may publish polished French treatment pages only to send visitors into an English-only booking portal, English validation prompts or an English confirmation email. Even when a visitor reads both languages, a broken handoff signals that service may not carry through in French.",
+          "Check bilingual booking paths as complete loops rather than isolated page translations. Confirm that French service pages link to French scheduler screens where supported, review error messages, reminder emails and cancellation notices in both languages, and pass the visitor’s chosen language with venue inquiries so staff reply cleanly without making the guest repeat themselves.",
+        ],
+      },
+      {
+        id: "booking-audit-checklist", heading: "Six booking-flow checks to run before redesigning",
+        copy: [
+          "Before funding a visual redesign or increasing ad spend, walk through your live booking path in a private mobile browser as a first-time visitor.",
+        ],
+        list: [
+          "Open a real Google search for one specific treatment or event type and confirm the landing page matches that exact service and city.",
+          "Tap the primary booking button and verify that your chosen branch, service and language survive the handoff into the calendar or form.",
+          "Use the browser back button from the scheduler to check whether visitors can review hours, parking or preparation steps without losing their place.",
+          "Submit an intentionally incomplete form on a narrow phone screen to confirm errors keep entered text intact and point clearly to what needs fixing.",
+          "Run a clearly labelled test inquiry or sandbox booking to inspect confirmation wording, expected reply timing and internal staff routing.",
+          "Audit booking links across your Google Business Profile, location pages and older articles to replace outdated or generic portal URLs.",
+        ],
+      },
+      {
+        id: "measuring-bookings", heading: "Measure confirmed bookings without exposing private data",
+        copy: [
+          "Many clinic and venue dashboards count a tap on “Book now” as a finished conversion. Opening a calendar only signals intent; someone who encounters an unfamiliar portal or no clear next slot still leaves unbooked. Tracking outgoing scheduler clicks separately from confirmed appointments—or scoped, qualified event inquiries—shows whether a leak lives on the landing page or inside the booking tool.",
+          "Keep privacy boundaries strict while improving measurement. Patient names, health concerns, contact details and private event notes belong inside your clinic’s approved scheduling system or inbox, never in marketing analytics parameters. Pair Google Search Console landing-page trends with clean conversion milestones and regular check-ins with your front desk or event coordinator so every website fix is judged by booked work.",
+        ],
+      },
+    ],
+    links: [
+      ["Ottawa web design & development", "/ottawa/web-development"],
+      ["Toronto web design & development", "/toronto/web-development"],
+      ["Healthcare & wellness websites", "/industries/healthcare"],
+      ["Sample Ottawa search audit", "/search-review/sample"],
+      ["Ottawa local SEO guide", "/blog/ottawa-local-seo-google-maps-and-ai-search"],
+    ],
+    next: ["Request a Search & Conversion Review", "/search-review"],
+  },
+  {
+    slug: "shopify-local-pickup-and-pos-inventory-sync-canada", topic: "business", publishDate: "2026-12-19", art: "bag",
+    title: "Shopify local pickup and POS inventory sync for Canadian retail",
+    excerpt: "How Canadian multi-location retailers align Shopify online pickup, POS inventory sync, peak-hour stock reservations, bilingual notices and local search.",
+    opening: "Consider an example: a shopper in Toronto checks a retailer’s Shopify store on a Saturday morning, sees a jacket marked in stock and chooses local pickup at the downtown branch. Ten minutes earlier, a cashier rang up the last medium at the counter, yet the point-of-sale system only syncs stock every half hour. Now a store associate has to call the customer, cancel the pickup and explain why the storefront disagreed with the shelf. Across Ottawa, Toronto and Montréal, multi-location retail works online only when the website and the counter read from the same stock picture.",
+    sections: [
+      {
+        id: "store-first-catalogue", heading: "Make store location a first-class part of the catalogue",
+        copy: [
+          "Too many Canadian stores treat local pickup as a checkbox buried inside Shopify checkout. A shopper picks a size, fills a cart and only learns on the payment screen that their preferred branch is out of stock—or that the item only ships from a central stockroom. When pickup drives local visits, store selection and branch-level availability belong right beside the variant controls on the product page.",
+          "Keep shelf stock clearly separated from warehouse stock and in-person appointments. On Mario Uomo’s Shopify menswear storefront in Ottawa, shoppers can purchase an accessory directly while booking an in-person fitting for a suit where cloth and tailoring happen in store. Separating immediate pickup, shipped delivery and booked visits on the product page prevents wasted trips and reduces repetitive phone calls to the counter.",
+        ],
+      },
+      {
+        id: "shared-inventory-ledger", heading: "Unify Shopify and point-of-sale inventory around one ledger",
+        copy: [
+          "Delayed batch syncs, manual SKU spreadsheets and stacked third-party inventory plugins are the main cause of phantom availability. When an e-commerce store and in-store tills hold separate counts and reconcile on a timer, busy afternoons turn every low-stock variant into an overselling trap.",
+          "Look at how shared retail architecture removes that gap. On our work with High Ties and High Ties POS for a multi-location Ottawa retailer, store location shapes the catalogue from the first screen: the storefront and Flutter point-of-sale app share inventory information so every product carries a place as well as a name. Staff scan barcodes, verify stock and complete sales inside one counter interface without switching tools, while managers review branch inventory and daily reporting from the same underlying transaction record.",
+        ],
+      },
+      {
+        id: "peak-hour-overselling", heading: "Handle peak-hour race conditions without overselling",
+        copy: [
+          "Peak retail windows—holiday weekends, Friday evenings and seasonal sales—test every weak link in an inventory sync. Imagine one unit left on the shelf in Ottawa’s Glebe neighbourhood: an online shopper reserves it for pickup at the exact moment a walk-in customer carries it to the register. Without explicit states separating on-hand stock, reserved pickup stock and available-to-sell stock, both orders go through and staff inherit an avoidable conflict.",
+          "Dependable pickup flows make every stock transition explicit. Ringing up a counter sale deducts available stock immediately; reserving an online pickup moves the unit into a held state until staff pack and release it; cancelling a pickup or letting an uncollected hold expire puts the unit back on the shelf automatically. When one branch hits zero, the product page should point calmly to another nearby location with stock—or offer shipping. You can test that exact shared-ledger behaviour, including last-unit counter sales and cancelled holds, in our Store Pickup demo in the ClickBoost Lab.",
+        ],
+      },
+      {
+        id: "split-orders-and-exceptions", heading: "Design for split carts, cancellations and cross-branch returns",
+        copy: [
+          "A single-item pickup order is the easy path. Multi-location Canadian retailers quickly hit operational exceptions: a Toronto shopper puts one in-stock branch item and one warehouse-only item into the same cart, calls to switch pickup branches an hour later or brings an online pickup purchase back to a different store for a refund.",
+          "Resolve those exceptions before customizing a Shopify theme or choosing a POS integration. Decide whether mixed carts split into pickup plus shipping or ask the customer to choose one fulfilment option, define per-branch pickup holding windows and daily cutoff times, and verify how a return at Store B updates stock so Store A doesn’t publish a phantom unit. Rehearse every exception on a staging store with the floor staff who actually pack pickups and work the register.",
+        ],
+      },
+      {
+        id: "bilingual-pickup-experience", heading: "Carry English and French across pickup flows and notices",
+        copy: [
+          "For Montréal retailers and Ottawa–Gatineau shops serving both languages, local pickup creates more customer messages than a shipped order—and every message needs consistent language. Translating product titles and collection navigation is only the start.",
+          "Walk through a complete French test order from product selection to store handoff. Inspect the branch picker, variant availability labels, cart warnings, Shopify checkout pickup instructions, “ready for pickup” emails, cancellation notices and printed counter slips. Third-party Shopify pickup apps frequently inject untranslated English phrases or awkward date formats into French checkout flows unless each template is checked end to end before launch.",
+        ],
+      },
+      {
+        id: "pos-sync-checklist", heading: "A six-point launch check for Canadian local pickup",
+        copy: [
+          "Before turning on Shopify local pickup across multiple branches—or repairing an unreliable POS sync—walk through a disciplined pre-launch rehearsal on both sides of the counter.",
+        ],
+        list: [
+          "Confirm SKU and barcode parity across every Shopify location and POS terminal so variants map cleanly without duplicate inventory records.",
+          "Run the last-unit test: ring up the final item at the register and verify that the storefront removes pickup availability for that branch immediately.",
+          "Place and cancel a test pickup order to confirm reserved stock returns automatically to available inventory without manual edits.",
+          "Test a mixed cart with one local-pickup item and one ship-only item so checkout messaging matches what store staff can fulfil.",
+          "Set branch-specific hours, holiday exceptions, pickup cutoff times and arrival instructions rather than relying on one chain-wide note.",
+          "Audit every English and French notification template, pickup reminder and error message—including copy injected by third-party Shopify apps.",
+        ],
+      },
+      {
+        id: "local-search-and-pickup", heading: "Connect local pickup inventory to Canadian local search",
+        copy: [
+          "Clean pickup sync does more than prevent overselling; it reinforces how local shoppers discover your stores in search. Customers searching across Ottawa, Toronto and Montréal want immediate clarity on which branch is nearest, when it is open and whether an item can be picked up today.",
+          "Give each physical store its own crawlable location page with verified address details, hours, parking or transit notes, pickup instructions and matching LocalBusiness structured data—and link each store’s Google Business Profile directly to that location page. Keep collection and product URLs stable so store-filter parameters don’t spawn duplicate indexed pages, helping local searchers move cleanly from Google straight to an accurate Canadian storefront.",
+        ],
+      },
+    ],
+    links: [
+      ["Ottawa Shopify development", "/ottawa/shopify"],
+      ["Toronto Shopify development", "/toronto/shopify"],
+      ["Montréal SEO services", "/montreal/seo"],
+      ["Shopify development services", "/services/shopify"],
+      ["Try the store pickup & POS demo", "/lab/store-pickup"],
+    ],
+    next: ["Explore our Shopify services", "/services/shopify"],
+  },
+  {
     slug: "ottawa-local-seo-google-maps-and-ai-search", topic: "seo", publishDate: "2026-12-14", art: "ottawa",
     title: "Ottawa local SEO for Google Maps and AI search",
     excerpt: "A practical guide for Ottawa service businesses on Google Business Profile, local service pages, bilingual EN/FR signals, structured data and AI search.",

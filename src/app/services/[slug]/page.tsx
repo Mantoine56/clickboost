@@ -44,6 +44,14 @@ export default async function ServicePage({ params }: Props) {
     wordpress: ["Compare two layouts", "/lab/page-redesign"],
     shopify: ["Try store pickup", "/lab/store-pickup"],
   }[service.slug];
+  const regionalLabel = {
+    seo: "SEO",
+    "web-development": "Web development",
+    "app-development": "App development",
+    "ai-implementation": "AI implementation",
+    wordpress: "WordPress",
+    shopify: "Shopify",
+  }[service.slug];
   const seo = slug === "seo";
   const contact = "/contact?service=" + slug;
 
@@ -76,7 +84,7 @@ export default async function ServicePage({ params }: Props) {
       <Questions entries={questions}/>
       <section className="wrap section split regional-links">
         <h2>Where we <em>work.</em></h2>
-        <Rows items={cities.map(city => [city.name, "/" + city.slug + "/" + slug])} />
+        <Rows items={cities.map(city => [`${regionalLabel} in ${city.name}`, "/" + city.slug + "/" + slug])} />
       </section>
       <NextStep href={contact} />
     </>

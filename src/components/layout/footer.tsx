@@ -12,7 +12,8 @@ const groups = [
     ...serviceLinks.map(s => ["/services/" + s.slug, s.name]), ["/search-review", "Search & Conversion Review"],
   ] },
   { title: "Industries", links: [
-    ...industryLinks.map(s => ["/industries/" + s.slug, s.name]), ["/locations", "Locations"], ["/ottawa", "Ottawa"],
+    ...industryLinks.map(s => ["/industries/" + s.slug, s.name]), ["/locations", "Locations"],
+    ["/ottawa", "Ottawa"], ["/toronto", "Toronto"], ["/montreal", "Montréal"], ["/vancouver", "Vancouver"], ["/calgary", "Calgary"],
   ] },
 ];
 
