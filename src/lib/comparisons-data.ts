@@ -142,4 +142,30 @@ export const comparisons: Comparison[] = [
     ],
     service: ["Explore AI implementation","/services/ai-implementation"],
   },
+  {
+    slug: "shopify-pos-vs-custom-retail-app", names: ["Shopify POS","Custom retail app"],
+    summary: "Compare Shopify POS and a custom retail app for multi-location Canadian stores across inventory sync, pickup holds, counter workflows, offline use and upkeep.",
+    question: "What breaks down first at the counter?",
+    choices: [
+      ["Standard store retail","Start with Shopify POS", "If your online store already runs on Shopify and your counters follow standard retail rules, start with Shopify POS. Test split returns, local pickup holds, barcode scanning and English and French receipts before adding third-party apps."],
+      ["Custom counter rules","Evaluate a custom retail app", "When store location shapes the catalogue, staff need custom pickup reservations or loyalty flows, or multi-branch reporting outgrows stacked plugins, a custom retail app in Flutter, React Native or Next.js gives both sides of the counter one shared inventory ledger."],
+      ["One floor bottleneck","Keep Shopify POS and build one tool", "If checkout itself works well but one operational step slows staff down—such as fitting appointments, inter-branch stock transfers or a pick-and-pack queue—keep Shopify POS at the till and build a focused companion app around that bottleneck."],
+    ],
+    rows: [
+      ["Core job","Shopify’s built-in point-of-sale app connected to your hosted storefront and admin.","A purpose-built counter and floor application tailored to your store’s catalogue, roles and checkout rules."],
+      ["Inventory sync","Tracks branch counts inside Shopify. Multi-store transfers, pickup holds or external ERPs often require add-on apps.","Reads and writes directly to one shared inventory ledger across the storefront, registers and back office."],
+      ["Counter workflow","Fast setup for standard sales, discounts, exchanges and gift cards; custom screens are bounded by POS extensions.","Built around your staff’s exact sequence—barcode scanning, location lookup, pickup queues, loyalty and manager views."],
+      ["Hardware & offline","Uses Shopify-supported readers, scanners and receipt printers; offline mode limits certain payment and sync actions.","Pairs with chosen payment terminals, scanners and printers; local storage can queue offline activity around your exact fallback rules."],
+      ["Bilingual & tax rules","Handles Canadian provincial taxes out of the box; check every app-generated French receipt, pickup notice and email end to end.","Controls English and French screens, printed slips, pickup alerts and regional tax rules inside one codebase with no third-party copy leaks."],
+      ["Upkeep & cost drivers","Platform and POS tier subscriptions, per-location licences, payment processing fees and recurring third-party app subscriptions.","Initial design and engineering, terminal integration, hosting, device OS updates and ongoing product support."],
+    ],
+    ourTake: "Default to Shopify POS when standard retail checkout and native Shopify catalogue rules cover how your branches actually sell. You keep hardware setup predictable and avoid maintaining custom till software you don’t need. Invest in a custom retail app—like the Flutter point-of-sale and shared-ledger storefront we built for High Ties—when store location drives the catalogue, live pickup reservations race counter sales, or stacked POS plugins keep breaking under multi-branch volume. Rehearse your busiest floor workflow before paying for bespoke code.",
+    test: ["Run the last-unit Saturday test", "Leave one unit in stock at a single branch. Reserve it online for local pickup at the same moment a cashier rings it up at the counter, then cancel a second hold and process a cross-branch return. Check English and French receipts, stock counts and daily branch reporting on both sides of the till before committing."],
+    faqs: [
+      ["Can a custom retail app work alongside an existing Shopify store?", "Yes. A custom floor or counter app can connect to Shopify’s APIs or sit beside a shared inventory service so your online catalogue, orders and customer records stay in sync without replacing the storefront."],
+      ["How does multi-location inventory stay accurate during peak hours?", "Avoid timer-based batch syncs. Use one authoritative stock record with explicit states for on-hand, reserved-for-pickup and available-to-sell counts so a counter scan and an online reservation update the same balance immediately—the model demonstrated in our Store Pickup lab."],
+      ["When should a retailer move from Shopify POS and plugins to a custom app?", "When staff spend more time reconciling mismatched counts, working around app limits or re-entering orders across separate tools than serving customers. If overlapping POS plugins still leave gaps in your daily counter workflow, compare their combined upkeep and error rate against a focused custom build."],
+    ],
+    service: ["Explore custom app development","/services/app-development"],
+  },
 ];
