@@ -22,6 +22,78 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "toronto-gta-multi-location-local-seo-architecture", topic: "seo", publishDate: "2026-12-22", art: "stack",
+    title: "Multi-location local SEO architecture for Toronto and GTA businesses",
+    excerpt: "Multi-location SEO for Toronto, Etobicoke, North York, Scarborough and the GTA: distinct branch pages, GBP alignment, internal links and inquiry tracking.",
+    opening: "Consider an example: a healthcare group runs clinics in Downtown Toronto, North York and Etobicoke, while a mobile restoration company dispatches crews across Scarborough, Mississauga and Markham from one depot. Both want stronger visibility across the Greater Toronto Area, yet many copy the same flawed blueprint—publishing fifteen near-identical neighbourhood pages that swap only the suburb name. In a crowded market, local Toronto SEO depends less on page count and more on clean architecture proving where branches exist, where crews travel and how visitors take the next step.",
+    sections: [
+      {
+        id: "branches-vs-service-areas", heading: "Separate real physical branches from GTA service-area hubs",
+        copy: [
+          "Start by deciding which locations genuinely earn separate URLs. Staffed storefronts, clinics or showrooms with distinct addresses, local phone numbers, hours, practitioners or booking calendars across Downtown Toronto, North York, Etobicoke, Scarborough, Mississauga or Markham justify dedicated branch pages. Someone booking near Etobicoke faces different transit and scheduling constraints than someone downtown, so giving each real branch its own page matches local search intent.",
+          "Single-base GTA operators—such as a mobile trades or commercial maintenance team working from one Scarborough or Mississauga yard—face the opposite risk. Spinning up fifteen thin suburb doorway pages where only the municipality name changes creates near-duplicate content Google often leaves unindexed or parks deep in results. Build one strong Toronto and GTA service-area hub paired with focused service pages stating coverage boundaries and response expectations plainly.",
+        ],
+      },
+      {
+        id: "borough-page-differentiation", heading: "Differentiate borough and GTA pages with real operational facts",
+        copy: [
+          "Effective on-page optimization across Toronto relies on operational facts that cannot be cloned across addresses. Imagine a multi-branch Toronto clinic with offices in Midtown, Etobicoke and Scarborough: each page should explain what actually changes at that door—nearest TTC stations, streetcar stops or GO Transit links, parking notes, step-free entrances, local practitioners and any treatments or hours unique to that office.",
+          "Multi-store retailers and hybrid e-commerce brands have equally concrete facts to publish. Showing branch-level local pickup availability, same-day pickup cutoffs, in-store consultations and real storefront photographs gives shoppers clarity before crossing the city. When every borough page reflects real operations rather than find-and-replace city swaps, visitors and crawlers both see why the URL deserves to exist.",
+        ],
+      },
+      {
+        id: "gbp-and-nap-alignment", heading: "Align multi-location Google Business Profiles and NAP records",
+        copy: [
+          "Local business optimization in Toronto breaks down quickly when Google Business Profiles and website pages contradict each other. Link every physical branch’s Google Business Profile website and booking buttons directly to its matching branch page—never send five GTA profiles to one generic homepage. Align primary and secondary categories with the services delivered at that door, maintain branch-specific holiday hours and keep public names faithful to real signage without keyword stuffing.",
+          "Keep one canonical source of truth for name, address and phone details (NAP) inside your site’s data model so each location page outputs matching visible facts and branch-level LocalBusiness JSON-LD structured data. When your website, Google Maps, Apple Business Connect and Canadian directories corroborate identical suite numbers, hours and booking links, search engines and AI tools extract accurate branch facts reliably.",
+        ],
+      },
+      {
+        id: "internal-links-and-urls", heading: "Structure internal links and URLs to prevent cannibalization",
+        copy: [
+          "Multi-location sites often cannibalize their own rankings when URL structure and internal links grow ad hoc. Build a clean hierarchy from a central /locations hub to each branch page and onward to core service pages, with reciprocal links from services back to the branches delivering them. Use descriptive city-and-service anchor text—linking directly to North York services or Etobicoke pickup details—rather than repeating identical bare links across boilerplate footers.",
+          "Watch URL hygiene closely for e-commerce SEO in Toronto when running multi-branch catalogues on Shopify or custom storefronts. Store-filter query strings, pickup toggles and sorted collection parameters can spawn thousands of near-duplicate crawlable URLs that dilute signals across identical products. Keep canonical product and collection URLs stable, handle store availability without indexing filter combinations and anchor local intent to dedicated store pages.",
+        ],
+      },
+      {
+        id: "mobile-speed-and-handoffs", heading: "Protect on-page speed, mobile conversion and redirect hygiene",
+        copy: [
+          "Many Toronto and GTA local searches start on a phone—on transit, during a lunch break or directly from Google Maps. Deliver branch titles, addresses, hours, service links and JSON-LD in fast, server-rendered HTML rather than hiding details behind heavy client-side scripts or map embeds that slow mobile rendering. Test each branch page on a narrow phone with enlarged text and keyboard navigation so accessibility holds across locations.",
+          "Thoughtful custom web development pays off at the handoff: keep a visitor’s chosen Downtown Toronto, North York or Scarborough branch pre-selected as they enter an appointment calendar, quote form or pickup selector instead of resetting them to a chain-wide picker. Whenever you merge or retire old suburb doorway pages, map each retired URL with a single permanent 308 redirect straight to its closest live equivalent.",
+        ],
+      },
+      {
+        id: "gta-location-audit-checklist", heading: "Six checks before publishing a new GTA location page",
+        copy: [
+          "Before adding another Toronto borough or GTA suburb URL—or restructuring an existing multi-branch site—verify each location against six practical checks.",
+        ],
+        list: [
+          "Confirm the location has a staffed address, distinct hours or materially different services—otherwise strengthen a shared Toronto and GTA service-area hub.",
+          "Verify that each branch page includes real local facts—TTC or GO Transit notes, parking access, branch practitioners or pickup cutoffs—not city-swapped boilerplate.",
+          "Check that every Google Business Profile website and booking link opens its matching branch page and preserves that branch inside the scheduler or form.",
+          "Inspect raw server-rendered HTML to confirm a unique title, H1, self-referencing canonical URL, crawlable internal links and matching LocalBusiness structured data.",
+          "Audit e-commerce store pickers and pickup filter parameters so inventory updates cleanly without creating duplicate indexed product or collection URLs.",
+          "Map retired or merged suburb URLs with permanent 308 redirects straight to their closest live destination instead of leaving redirect chains or soft 404s.",
+        ],
+      },
+      {
+        id: "branch-inquiry-measurement", heading: "Measure qualified local inquiries branch by branch",
+        copy: [
+          "Site-wide totals easily hide whether strong demand in North York is masking a broken booking link in Etobicoke or Scarborough. Segment Google Search Console landing pages by branch URL, pair them with per-location Google Business Profile call and direction trends and review both alongside real branch outcomes—booked appointments, fulfilled pickups and scoped quotes.",
+          "Separate generic clicks from completed work: tapping a phone link or opening a third-party calendar records intent, while confirmed bookings and qualified inquiries measure business impact. Keep personal customer details—names, contact info, health notes or private quote requests—out of analytics parameters, and log every structural or redirect update so seasonal GTA swings aren’t misread as SEO shifts.",
+        ],
+      },
+    ],
+    links: [
+      ["Toronto SEO services", "/toronto/seo"],
+      ["Toronto web design & development", "/toronto/web-development"],
+      ["Toronto Shopify development", "/toronto/shopify"],
+      ["Technical & local SEO approach", "/services/seo"],
+      ["Search & Conversion Review", "/search-review"],
+    ],
+    next: ["Request a Search & Conversion Review", "/search-review"],
+  },
+  {
     slug: "booking-flow-leaks-canadian-clinics-and-venues", topic: "web", publishDate: "2026-12-19", art: "mail",
     title: "Where Canadian clinic and venue booking flows lose inquiries",
     excerpt: "How Canadian wellness clinics and event venues fix booking handoffs, mobile friction, bilingual EN/FR continuity and search-to-appointment leaks.",
