@@ -22,6 +22,150 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "bilingual-seo-canada-hreflang-and-french-search-intent", topic: "seo", publishDate: "2026-12-28", art: "search",
+    title: "Bilingual SEO in Canada: hreflang, URLs and French search intent",
+    excerpt: "Bilingual SEO for Montréal, Ottawa–Gatineau and Québec businesses: separate URLs, reciprocal en-CA and fr-CA hreflang, local French phrasing and forms.",
+    opening: "Consider a worked example: a clinic or B2B firm serving Montréal and Ottawa–Gatineau wants more French search inquiries, so it adds a translation overlay to its English site and waits. Months later, French queries barely appear in Search Console, and visitors who do click get dropped into an English contact form. Across Québec, Montréal and Ottawa–Gatineau, bilingual SEO only works when English and French each have separate crawlable URLs, clean hreflang signals, real local phrasing and end-to-end bilingual handoffs.",
+    sections: [
+      {
+        id: "why-widgets-and-mixed-pages-fail", heading: "Why translation widgets and mixed pages fail in Canadian search",
+        copy: [
+          "Client-side translation widgets look convenient during a launch, yet they leave search engines with little to index. When French copy only renders in the browser after someone taps a switcher—or shares the exact same URL as the English page—Googlebot crawls one English document and rarely indexes a stable French equivalent for Montréal or Québec queries. Even when overlays output crawlable text, machine phrasing misses how local buyers actually search.",
+          "Mixing both languages on a single page creates a similar visibility ceiling. Dropping one French paragraph beneath English copy, or combining English and French inside one title tag, muddies relevance for both audiences. Crawlers struggle to classify the page’s language, AI summaries pull mismatched snippets and a searcher in Gatineau has to scan past English sections just to inquire. Give each language its own URL whenever you actively market in both.",
+        ],
+      },
+      {
+        id: "clean-bilingual-url-structure", heading: "Build clean, crawlable URLs without auto-redirect traps",
+        copy: [
+          "Dependable bilingual SEO starts with distinct, permanent URLs for every language pair. For most Canadian businesses, dedicated subdirectories such as /services/seo paired with /fr/services/referencement—or clean ASCII French slugs under /fr/*—keep authority consolidated on one domain while letting Search Console and editors segment each language cleanly. Avoid storing language choice only in cookies or unindexed parameters, and use lowercase ASCII slugs without accented characters that break when shared across tools.",
+          "Just as critical: never auto-redirect visitors based on IP address or browser Accept-Language headers. Search crawlers routinely fetch Canadian sites from US servers with English defaults, so forced redirects can trap Googlebot on English URLs, block verification of French pages or trigger redirect loops. Keep every English and French URL directly accessible with HTTP 200, link each page to its exact partner via a visible language switcher and publish a self-referencing canonical tag on both versions.",
+        ],
+      },
+      {
+        id: "reciprocal-hreflang-and-canonicals", heading: "Implement reciprocal en-CA, fr-CA and x-default hreflang cleanly",
+        copy: [
+          "Once both versions live on clean URLs, hreflang tells Google which page belongs in front of Canadian English and French searchers. Pair every translated URL with reciprocal en-CA and fr-CA annotations—including a self-referencing tag for the current page—plus an x-default fallback pointing to your default version or language chooser. Output those references in server-rendered HTML head links or your XML sitemap, keeping both sources completely aligned.",
+          "Most hreflang implementations break during routine edits rather than initial setup. Imagine a Montréal company that translates its core service pages while leaving older articles English-only: if a template outputs a French hreflang link pointing to a 404, a redirected URL or a page canonicalized back to English, Google ignores the signal. Never canonicalize a French URL to its English counterpart—every hreflang target must return HTTP 200, self-canonicalize and point reciprocally back.",
+        ],
+      },
+      {
+        id: "canadian-french-search-intent", heading: "Match real Canadian French phrasing instead of literal translation",
+        copy: [
+          "Word-for-word translation of English agency copy is one of the quickest ways to miss real demand in Québec and Ottawa–Gatineau. Local customers rarely search using awkward literal copies of English slogans. Depending on the sector, Canadian French buyers reach for everyday local phrasing—terms such as référencement local for local search, conception de site web for web builds, prise de rendez-vous for online booking and succursales when checking multi-branch stores.",
+          "Treat French search research as its own brief before locking page layouts. Review real Canadian French queries in Search Console, check Québec phrasing against European French habits and listen to how your bilingual staff describe services by phone. Test responsive headers, comparison tables and buttons with real French titles and labels—French text routinely runs longer than English, so clean layout planning avoids awkward wrapping or clipped navigation.",
+        ],
+      },
+      {
+        id: "bilingual-forms-and-checkout-continuity", heading: "Keep bilingual continuity through forms, bookings and emails",
+        copy: [
+          "Earning a French click in Montréal or Orléans accomplishes little if the conversion path snaps back to English after the landing page. Audit the whole journey end to end: contact forms, inline validation prompts, external booking calendars, Shopify cart and local pickup notices, receipts and confirmation emails. Third-party WordPress plugins, schedulers and Shopify apps frequently inject untranslated English errors or date formats unless each template is verified directly.",
+          "Carry language context into your internal workflow as well. Pass the visitor’s selected language alongside inquiry and booking records so staff reply immediately in French or English without making the customer repeat details. Keep branch hours, pickup cutoffs and cancellation policies synchronized across both languages so French visitors never encounter stale operational notices.",
+        ],
+      },
+      {
+        id: "bilingual-seo-checklist", heading: "Six checks before launching a bilingual Canadian site",
+        copy: [
+          "Before publishing a French section—or repairing an existing bilingual site—verify six structural checks across both languages in raw HTML and on a phone.",
+        ],
+        list: [
+          "Confirm every localized page lives on its own crawlable URL returning HTTP 200 with zero IP or Accept-Language auto-redirects.",
+          "Verify reciprocal en-CA, fr-CA and x-default hreflang links paired with matching self-referencing canonical tags on every translated pair.",
+          "Check that the language switcher moves visitors between equivalent English and French pages instead of resetting them to the homepage.",
+          "Review French titles, H1s, headings and button labels for natural Canadian French phrasing rather than literal translations of English jargon.",
+          "Test every form validation state, booking calendar, Shopify pickup notice and confirmation email in French from start to finish.",
+          "Map retired or renamed bilingual slugs with permanent 308 redirects straight to their matching language equivalent to preserve link equity.",
+        ],
+      },
+      {
+        id: "separate-language-measurement", heading: "Measure English and French search and inquiries separately",
+        copy: [
+          "Site-wide totals easily hide when steady English traffic in Ottawa masks unindexed French pages or a broken French form in Montréal. Filter Google Search Console by URL prefix—comparing /fr/ routes directly against English counterparts—to monitor indexed counts, impressions and real French queries separately. Pair landing-page trends with language-segmented conversion milestones so you can spot whether French visitors convert reliably once they arrive.",
+          "Keep privacy boundaries clean while comparing both languages. Record structural milestones—such as which language page started the session and whether a qualified inquiry or confirmed booking completed—without sending names, emails or private message details into analytics parameters. Date every structural release and review both languages alongside your team’s real inbox outcomes.",
+        ],
+      },
+    ],
+    links: [
+      ["Montréal SEO services", "/montreal/seo"],
+      ["Montréal bilingual web development", "/montreal/web-development"],
+      ["Ottawa SEO services", "/ottawa/seo"],
+      ["Technical & local SEO approach", "/services/seo"],
+      ["Search & Conversion Review", "/search-review"],
+    ],
+    next: ["Request a Search & Conversion Review", "/search-review"],
+  },
+  {
+    slug: "clinic-website-seo-and-booking-audit-walkthrough", topic: "web", publishDate: "2026-12-28", art: "notebook",
+    title: "Clinic website SEO and booking audit walkthrough",
+    excerpt: "A worked SEO and booking audit for Canadian physiotherapy, dental and wellness clinics: treatment intent, mobile scheduler handoffs and clean tracking.",
+    opening: "Consider a worked conceptual walkthrough, built on the same method behind our sample Ottawa search audit: imagine an Ottawa physiotherapy and dental clinic with offices in Kanata and Westboro. Patients searching on their phones for a specific treatment in Kanata land on a generic homepage instead of a matching service and branch page, then stall inside an external calendar. Before paying for a redesign, a disciplined clinic audit traces one real patient search from Google straight to a confirmed booking.",
+    sections: [
+      {
+        id: "start-with-one-patient-search", heading: "Start the audit with one real patient search",
+        copy: [
+          "Automated SEO scorecards rarely show why a clinic’s calendar stays quieter than its search impressions. Start instead in a private mobile browser with one specific patient query—for example, pelvic floor physiotherapy in Kanata or an emergency dental exam in Westboro. Check which URL Google actually serves, what appears on the first screen before scrolling and how many taps separate that search result from an open appointment slot.",
+          "This conceptual walkthrough mirrors the evidence-first process in our interactive sample Ottawa audit: rank real search-to-booking bottlenecks by inquiry impact, define concrete page and handoff fixes and establish how the clinic will verify whether booked visits improve once changes go live.",
+        ],
+      },
+      {
+        id: "treatment-intent-and-local-pack", heading: "Finding 1: Treatment-page intent and local pack alignment",
+        copy: [
+          "In our conceptual clinic audit, the first gap appears before a patient ever reaches the scheduler. Both the Kanata and Westboro Google Business Profiles send website and appointment clicks to one general homepage, while individual treatments sit buried inside collapsed accordion tabs without dedicated URLs, unique titles or clear headings. Searchers comparing physiotherapy or dental options have to guess which office provides that care.",
+          "Fixing local intent starts with focused, server-rendered treatment and branch pages. Give each core treatment clear scope, preparation notes and direct branch availability; give each real office its own page with neighbourhood cues, OC Transpo or parking details, step-free access notes and matching LocalBusiness structured data. Then point each branch’s Google Business Profile website and booking links directly to its own page.",
+        ],
+      },
+      {
+        id: "mobile-scheduler-handoff-leak", heading: "Finding 2: The mobile scheduler handoff leak",
+        copy: [
+          "Even when a clinic ranks cleanly, qualified patients routinely drop off at the jump into third-party booking software such as Juvonno or Jane. Imagine a Westboro visitor reading a detailed physiotherapy page and tapping “Book now,” only to land on a chain-wide portal listing forty treatments across two clinics under unfamiliar clinical codes. Asking someone on a phone to re-choose branch, discipline and visit type from scratch breaks momentum immediately.",
+          "Public architectural work shows how cleanly that handoff can be tightened. On our work with Elysian Wellness in Ottawa, we mapped clinic treatment pages directly into Juvonno so visitors reading about physiotherapy pick up inside the booking system without starting over, tested the mobile route back to the site for hours or directions and brought critical homepage media into the clinic’s own publishing workflow for reliable loading and fallbacks.",
+        ],
+      },
+      {
+        id: "bilingual-accessibility-and-forms", heading: "Finding 3: Bilingual continuity, accessibility and mobile form errors",
+        copy: [
+          "Across Ottawa, Gatineau, Orléans and Montréal, language breaks and mobile form bugs often surface right when a patient is ready to commit. Our conceptual audit checks for French treatment pages routing patients into English-only booking screens, English error prompts or English appointment reminders—subtle breaks that make bilingual patients doubt whether care carries through in French.",
+          "Test accessibility and form recovery on a real narrow phone with enlarged text and keyboard navigation. Verify that tap targets work comfortably one-handed, contrast holds cleanly across buttons and labels, and submitting an incomplete intake form preserves entered details while moving focus straight to the first error with plain correction instructions. Keep the clinic phone link and branch address beside the main action for patients who need to confirm an accessibility question first.",
+        ],
+      },
+      {
+        id: "prioritize-repairs-before-redesign", heading: "Prioritize high-impact repairs before funding a redesign",
+        copy: [
+          "Clinics rarely need a full visual rebuild to plug their biggest booking leaks. Whether the website runs on WordPress or Next.js, order fixes by qualified inquiry impact first: launch clear treatment pages, update Google Business Profile links, connect deep scheduler URLs by branch and service, repair mobile form errors and optimize heavy hero media before spending months on new brand layouts.",
+          "Guard existing organic visibility throughout every update. Before merging overlapping pages or retiring legacy treatment slugs, inventory every live URL earning impressions or local directory links and map each retired path with a single permanent 308 redirect straight to its closest live treatment or branch page—avoiding redirect chains and soft 404s.",
+        ],
+      },
+      {
+        id: "clinic-audit-checklist", heading: "Six checks for a clinic SEO and booking audit",
+        copy: [
+          "Before approving a clinic redesign or increasing ad spend, walk through six practical checks in a private mobile browser.",
+        ],
+        list: [
+          "Run one real neighbourhood-and-treatment search on a phone and verify Google opens a focused treatment or branch page instead of a generic homepage.",
+          "Check every branch’s Google Business Profile links and confirm visible hours, addresses and LocalBusiness structured data agree exactly.",
+          "Tap the main booking link from a treatment page to verify branch, treatment and practitioner filters carry cleanly into Juvonno, Jane or your scheduler.",
+          "Test the back button, enlarged text, one-handed tap targets and an incomplete form submission to confirm errors preserve typed details.",
+          "Follow a French booking journey from landing page through scheduler screens, validation prompts and reminders wherever your clinic serves bilingual patients.",
+          "Map retired or consolidated treatment URLs with permanent 308 redirects straight to their live equivalents so returning patients never hit broken links.",
+        ],
+      },
+      {
+        id: "privacy-safe-booking-verification", heading: "Verify before-and-after bookings while protecting patient privacy",
+        copy: [
+          "Never count a tap on “Book now” as a finished clinic booking. Clicking out to a third-party calendar only shows initial intent on your website, whereas confirmed appointments inside your scheduling system show real business impact. Keeping outgoing scheduler clicks separate from confirmed visits tells you immediately whether a remaining leak lives on your treatment page or inside appointment availability.",
+          "Protect patient privacy strictly during every verification pass. Names, contact details, symptoms, insurance notes and clinical requests belong exclusively inside your approved scheduling system—never inside marketing analytics events, pixels or URL parameters. Log every dated site change, compare equivalent seasonal windows alongside Search Console landing-page trends and measure success by booked appointments.",
+        ],
+      },
+    ],
+    links: [
+      ["Ottawa SEO services", "/ottawa/seo"],
+      ["Healthcare & wellness websites", "/industries/healthcare"],
+      ["Sample Ottawa search audit", "/search-review/sample"],
+      ["Where clinic booking flows lose inquiries", "/blog/booking-flow-leaks-canadian-clinics-and-venues"],
+      ["Search & Conversion Review", "/search-review"],
+    ],
+    next: ["Preview our sample search audit", "/search-review/sample"],
+  },
+  {
     slug: "toronto-gta-multi-location-local-seo-architecture", topic: "seo", publishDate: "2026-12-22", art: "stack",
     title: "Multi-location local SEO architecture for Toronto and GTA businesses",
     excerpt: "Multi-location SEO for Toronto, Etobicoke, North York, Scarborough and the GTA: distinct branch pages, GBP alignment, internal links and inquiry tracking.",
